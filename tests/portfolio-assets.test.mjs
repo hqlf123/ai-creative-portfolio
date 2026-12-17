@@ -33,3 +33,16 @@ test("LibTV public workflow references",()=>{
  }
  new vm.Script(fs.readFileSync('docs/process.js','utf8'));
 })
+test("OiiOii scripts, frame sets and public fields",()=>{
+ const src=fs.readFileSync("docs/oiioii.js","utf8");
+ const cases=vm.runInNewContext(src+"\noiiProjects");
+ assert.doesNotMatch(src,/hogi:|https?:|spaceId|projectId/i);
+ for(const [key,count] of [["shishanju",5],["headphones",7]]){
+  const f=cases[key];
+  assert.equal(f.sections[0][1].length,3);
+  assert.equal(f.sections[1][1].length,count);
+  assert.ok(fs.statSync("docs/commercial/"+f.file).size);
+  assert.equal(f.time.length,6);
+  for(const t of f.time)assert.ok(fs.statSync("docs/media/"+key+"-"+t+".webp").size);
+ }
+})

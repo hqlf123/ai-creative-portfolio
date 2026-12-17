@@ -3,10 +3,12 @@ const films={
  arena:{file:'fantasy-arena.mp4',name:'虚幻竞技场 · 烬土回响',time:[6,30,78],parts:[['arena',46,'竞技场']],steps:['先确定竞技场的尺度和机甲三视图，用导演台安排两台机甲的站位。','将前一段的尾帧、机位参考和动作片段接到下一镜，拆开处理发射、冲刺和近身撞击。','剪辑时用驾驶舱视角连接外部攻防，结合画布中的高清处理、背景音和无声片段完成声画合成。']},
  sword:{file:'hanging-sword.mp4',name:'悬剑劫',time:[9,66,123],parts:[['sword1',56,'画布一 · 问天宗与天罚之剑'],['sword2',30,'画布二 · 第一视角补镜']],steps:['为少年林轩、白衣青年和师尊分别建立角色参考。以锈剑与天罚巨剑的尺度差异连接现实和回忆。','主画布将宗门覆灭、师徒诀别与拔剑分镜化。逐镜指定开始姿态、视线方向和摄影机运动。','另一张画布拆解第一视角的受击、坠落和从废墟中撑起身体。对照成片，看主观视角怎样过渡到人物近景。']}}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+Object.assign(films,oiiProjects)
 function renderFilm(key){
  const {time,parts,steps:story}=films[key]
- box.insertAdjacentHTML('beforeend','<h3>成片截图 · 点击跳转</h3><div class="shots">'+time.map(t=>`<button data-jump="${t}"><img loading="lazy" src="media/${key}-${t}.webp" alt="成片截图">▶ ${formatTime(Math.floor(t))}</button>`).join('')+'</div>'+steps(story)+'<h3>LibTV 工作流</h3><p>按原画布连线整理，含创作备选方案。选择镜头可查看提示词，也可沿连线切换节点。编号为本站索引，下载清单不含私有素材，不能直接导入 LibTV。</p>')
+ box.insertAdjacentHTML('beforeend','<h3>成片截图 · 点击跳转</h3><div class="shots">'+time.map(t=>`<button data-jump="${t}"><img loading="lazy" src="media/${key}-${t}.webp" alt="成片截图">▶ ${formatTime(Math.floor(t))}</button>`).join('')+'</div>'+steps(story)+(oiiProjects[key]?'':'<h3>LibTV 工作流</h3><p>按原画布连线整理，含创作备选方案。选择镜头可查看提示词，也可沿连线切换节点。编号为本站索引，下载清单不含私有素材，不能直接导入 LibTV。</p>'))
  box.querySelectorAll('[data-jump]').forEach(btn=>btn.onclick=()=>{const v=box.querySelector('video');v.currentTime=+btn.dataset.jump;v.scrollIntoView({block:'center'});v.play().catch(()=>{})})
+ if(oiiProjects[key])return renderOii(key)
  for(const [id,start,label] of parts){
  const {nodes,edges}=boards[id], panel=document.createElement('article')
  panel.className='board';box.append(panel)
@@ -29,7 +31,16 @@ function renderFilm(key){
 for(const [i,[key,f]] of Object.entries(films).entries()){
  const index=archive.findIndex(x=>x.src===f.file)
  const btn=document.createElement('button');btn.className='row';btn.dataset.film=key
- btn.innerHTML='<span class="num">0'+(7+i)+'</span>LibTV<span>'+f.name+'</span>↗'
+ btn.innerHTML='<span class="num">'+String(7+i).padStart(2,'0')+'</span>'+(oiiProjects[key]?'OiiOii':'LibTV')+'<span>'+f.name+'</span>↗'
  btn.onclick=()=>playCommercial(index,true);$('#rows').append(btn)
  if(location.hash==='#'+key)playCommercial(index,true)
 }
+window.addEventListener('hashchange',()=>{
+ const key=location.hash.slice(1)
+ if(!Object.hasOwn(films,key)&&key!=='seaside')return
+ if(dialog.open){dialog.addEventListener('close',openLinkedCase,{once:true});dialog.close()}else openLinkedCase()
+ function openLinkedCase(){
+  if(key==='seaside')openCase(key)
+  else playCommercial(archive.findIndex(x=>x.src===films[key].file),true)
+ }
+})
