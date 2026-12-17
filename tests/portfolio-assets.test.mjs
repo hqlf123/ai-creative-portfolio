@@ -15,3 +15,12 @@ test("Published media and workflow files", () => {
   for (const f of ["time.zip","rain.txt","gate.webp","rain0.webp","time0.webp"]) assert.ok(files.includes(f));
   assert.deepEqual(files.sort(), fs.readdirSync("portfolio/media").sort());
 });
+test("Full commercial archive and custom poster",()=>{
+ const items=vm.runInNewContext(fs.readFileSync("docs/commercial.js","utf8")+"\narchive");
+ assert.equal(items.length,26);
+ assert.equal(items.filter(w=>w.src).length,19);
+ assert.ok(items.slice(0,3).every(w=>w.src.includes("xiaomi-pengcheng")));
+ for(const w of items)for(const f of [w.cover,w.src,...w.pages||[]].filter(Boolean))
+   assert.equal(fs.statSync("docs/commercial/"+f).size,fs.statSync("public/assets/"+f).size);
+ assert.ok(fs.statSync("docs/media/rain-cover.png").size)
+})

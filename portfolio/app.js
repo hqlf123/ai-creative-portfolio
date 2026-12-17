@@ -3,18 +3,19 @@ const data={
 rain:['杉雨一线','影像','KLING / 00:30','rain0','一场沿浅水向右推进的追逐。杉树、倒木和水面依次掠过，观众靠这些地标判断女主角跑了多远。',['先写动作地图。把三次交锋分配到浅水、倒木和巨杉，固定主角从左向右的运动方向。','按 30 秒拆成 14 镜，逐镜写下时长、机位、刀光轨迹与环境反应。用右侧机位、发梢与刀鞘的细节约束角色连续性。','用可灵生成，按接触帧检查动作。重点对照飞水、木屑和雨线能否把相邻镜头接起来。下方保留完整分镜指令，截图取自成片。'],[1,11,29]],
 time:['机械陀飞轮','影像','OPENCL / 00:18','time0','镜头从游丝的同心圆退到整只腕表，再将机芯沿轴向展开。齿面反光与实录滴答声共同交代零件的尺度。',['Python 构建 19 组组件，共 404,562 个三角面。先安排啮合齿轮、游丝和表壳的层次，再编排拉远和拆解。','OpenCL 追踪主光线、阴影和镜面反射，程序化生成拉丝金属。每像素 8 个样本，快门内取 4 个时刻。','后期合成景深与辉光，混入机械表实录，输出 1920 × 1080 无字幕版。工程包内含渲染代码、声音与复现说明。'],[1,10,17]],
 gate:['朱红之门','生成视觉','COMFYUI / KREA 2','gate','如果拿掉左下角的黄衣人，这座城还会显得这么大吗？我把最亮的红色留给远处的环，近处只用一件雨衣给城市定标。',['在 2048 × 1152 的横幅中，用湿屋顶、弯轨和红环建立近中远三层。','加载 Krea 2 Turbo 与 Darkbrush LoRA，权重 0.8。文本由 Qwen3-VL 编码。','固定种子 364895621，Euler 采样 8 步，CFG 1，simple 调度。用 Qwen Image VAE 解码并保存。']],
-spring:['早春晴朗','商业设计','小米澎程汽车 / 商单','spring0','短剧里的座舱要经得起人物的连续动作。我把办公、休憩与宠物陪伴放进夜间行程，让座椅和车窗成为叙事的一部分。',['围绕加班后的行程拆解人物动机，整理办公室、街道与车内的镜头关系。','以棕色座椅和冷色窗光统一夜景，让车内反打保持空间关系。','从原版 4 分 37 秒短剧中选取三个画面，分别看人物状态、座舱空间和宠物视角。此处收录静帧及原项目工作流。']],
+spring:['早春晴朗','商业设计','小米澎程汽车 / 商单','spring0','短剧里的座舱要经得起人物的连续动作。我把办公、休憩与宠物陪伴放进夜间行程，让座椅和车窗成为叙事的一部分。',['围绕加班后的行程拆解人物动机，整理办公室、街道与车内的镜头关系。','以棕色座椅和冷色窗光统一夜景，让车内反打保持空间关系。','从原版 4 分 37 秒短剧中选取三个画面，分别看人物状态、座舱空间和宠物视角。下方保留了原项目工作流。']],
 alpine:['雪山列车','生成视觉','LIBLIBAI / API','alpine','把一张旅行海报压缩成三种颜色。靛蓝收住山林，象牙白勾出雪线，朱红列车横穿下方。',['用本地 Node.js 脚本调用 LibLibAI 文生图接口。提交一张 640 × 832 的图，固定 seed 726194、16 步、CFG 6，附加模型权重 0.55。','POST /api/generate/webui/text2img，保存返回的 generateUuid。后续查询复用同一任务编号，避免重复提交。','POST /api/generate/webui/status，每 3.5 秒轮询，最多 50 次。状态为 5 时读取 images[0].imageUrl，保存原图。','原图底部出现了计划外的文字。清理文字后保留纸边和印刷纹理，整理成上方版本。下方 JSON 是原请求体，签名在本地生成。']],
 crane:['纸鹤信使','生成视觉','COMFYUI / ANIMA','crane','把海边车站收进一个蓝色圆形里。纸鹤的折角呼应信封，红领带让视线回到人物。',['将人物、服饰、道具和车站分层写入提示词，负面词限制重复人物与无关文字。','加载 Anima Base 与 Turbo LoRA，画幅 1152 × 1536。','固定种子 317084162，Euler Ancestral 采样 40 步，CFG 4.5，解码后检查手部和轮廓。']],
 phone:['未来影像','商业设计','产品视觉 / 04','phone0','以月面做产品棚景。第一张交代轮廓，后续画面逐步拉近到镜组、内部结构和机身防护。',['先用月面冷光建立整机的金属质感。','镜组以局部特写展示，性能页沿厚度方向拆开组件。','回到完整机身，以相同的地平线串联四张详情图。']],
 ip:['饺个朋友','商业设计','品牌 IP / 17 PAGES','ip2','饺子的褶边就是角色的头发。保留这个轮廓，换表情、动作和使用场景时，角色依然容易认出来。',['从品牌定位和消费场景提取角色特征。','通过三视图、表情和姿态确定角色规范。','将标志、字体和配色延展至包装、点餐界面和节日海报。']]}
 const ids=Object.keys(data),featured=['gate','time','rain'],dialog=$('dialog'),box=$('#inside')
+const coverPath=f=>f==='rain0'?'media/rain-cover.png':'media/'+f+'.webp'
 let slide=0
-function show(n){slide=(n+3)%3;let [title,,,file]=data[featured[slide]];$('#hero').src='media/'+file+'.webp';$('#hero').alt=title;$('#feature').textContent='0'+(slide+1)+' / 03　 '+title+' ↗'}
+function show(n){slide=(n+3)%3;let [title,,,file]=data[featured[slide]];$('#hero').src=coverPath(file);$('#hero').alt=title;$('#feature').textContent='0'+(slide+1)+' / 03　 '+title+' ↗'}
 show(0);$('#prev').onclick=()=>show(slide-1);$('#next').onclick=()=>show(slide+1);$('#feature').onclick=()=>openCase(featured[slide])
 const cats=['全部','影像','生成视觉','商业设计']
 function filter(c){$('#filters').innerHTML=cats.map(x=>'<button aria-pressed="'+(c===x)+'" class="'+(c===x?'on':'')+'">'+x+'</button>').join('')
-$('#grid').innerHTML=ids.filter(k=>c==='全部'||data[k][1]===c).map(k=>{let [t,g,s,f]=data[k];return '<button class="card '+k+(k==='alpine'||k==='crane'?' poster':'')+'" data-id="'+k+'"><div class="art"><img loading="lazy" alt="" src="media/'+f+'.webp">'+(g==='影像'?'<b>▶　'+s.slice(-5)+'</b>':'')+'</div><div class="meta">'+t+'<span>'+s+' ↗</span></div></button>'}).join('')}
+$('#grid').innerHTML=ids.filter(k=>c==='全部'||data[k][1]===c).map(k=>{let [t,g,s,f]=data[k];return '<button class="card '+k+(k==='alpine'||k==='crane'?' poster':'')+'" data-id="'+k+'"><div class="art"><img loading="lazy" alt="" src="'+coverPath(f)+'">'+(g==='影像'?'<b>▶　'+s.slice(-5)+'</b>':'')+'</div><div class="meta">'+t+'<span>'+s+' ↗</span></div></button>'}).join('')}
 filter('全部');$('#filters').onclick=e=>{if(e.target.tagName==='BUTTON'){filter(e.target.textContent);$('#filters .on').focus({preventScroll:true})}}
 $('#rows').innerHTML=[['alpine','LibLibAI API','雪山列车 · 请求与轮询'],['gate','ComfyUI / Krea 2','朱红之门 · 场景构图'],['crane','ComfyUI / Anima','纸鹤信使 · 角色设定'],['mj','Midjourney','构图练习 · 提示词模板'],['rain','可灵','杉雨一线 · 14 镜分镜'],['time','Python / OpenCL','机械陀飞轮 · 渲染工程']].map(([k,t,d],i)=>'<button class="row" data-id="'+k+'"><span class="num">0'+(i+1)+'</span>'+t+'<span>'+d+'</span>↗</button>').join('')
 document.addEventListener('click',e=>{let b=e.target.closest('[data-id]');if(b)openCase(b.dataset.id)})
@@ -24,9 +25,10 @@ dialog.onclick=e=>{if(e.target===dialog){let b=dialog.getBoundingClientRect();if
 const steps=s=>'<h3>制作流程</h3><ol>'+s.map(x=>'<li>'+x+'</li>').join('')+'</ol>'
 records.time='18 秒微距产品短片，黑蓝色棚景，黄铜齿轮与银色拉丝夹板，红宝石轴承。由极近景跟随轮齿转动，移向振动的游丝，拉远至整表，再斜转到侧面，沿表轴依序展开表镜、指针、机芯与底盖。维持各零件的同轴关系和金属反射连续性，配机械滴答声。'
 function openCase(k){
+if(k==='spring')return playCommercial(2)
 if(k==='mj')return mj()
 let [t,g,s,f,d,flow,ts]=data[k],html='<small>'+s+'</small><h2>'+t+'</h2><p>'+d+'</p>'
-if(ts)html+='<video aria-label="'+t+'" controls playsinline preload="metadata" poster="media/'+f+'.webp" src="media/'+k+'.mp4"></video><div class="shots">'+ts.map((n,i)=>'<button data-t="'+n+'"><img alt="'+t+'截图" src="media/'+k+(i+1)+'.webp">▶ 00:'+String(n).padStart(2,'0')+'</button>').join('')+'</div>'
+if(ts)html+='<video aria-label="'+t+'" controls playsinline preload="metadata" poster="'+coverPath(f)+'" src="media/'+k+'.mp4"></video><div class="shots">'+ts.map((n,i)=>'<button data-t="'+n+'"><img alt="'+t+'截图" src="media/'+k+(i+1)+'.webp">▶ 00:'+String(n).padStart(2,'0')+'</button>').join('')+'</div>'
 else html+=img(f,t)
 html+=steps(flow)
 if(k==='alpine')html+='<h3>接口返回原图</h3>'+img('raw','原始海报')+'<details><summary>查看请求 JSON</summary><pre id="params"></pre></details>'
@@ -52,4 +54,30 @@ const name=link.getAttribute('href').split('/')[1],a=document.createElement('a')
 a.href=URL.createObjectURL(new Blob([Uint8Array.from(atob(offline[name]),c=>c.charCodeAt(0))],{type:'application/octet-stream'}))
 a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 })
+
+const groups=[...new Set(archive.map(x=>x.group))]
+const formatTime=n=>[Math.floor(n/60),n%60].map(x=>String(x).padStart(2,'0')).join(':')
+function listCommercial(selected='全部'){
+ $('#categories').innerHTML=['全部',...groups].map(x=>`<button aria-pressed="${x===selected}">${x}</button>`).join('')
+ $('#catalog').innerHTML=groups.filter(x=>selected==='全部'||x===selected).map(g=>{
+ const items=archive.filter(x=>x.group===g)
+ return `<h3>${g==='小米澎程'?'小米澎程汽车 · 商单':g}<small> / 0${items.length}</small></h3><div class="collection">${items.map(x=>`
+ <button class="card" data-item="${archive.indexOf(x)}">
+ <div class="art"><img loading="lazy" src="commercial/${x.cover}" alt="">${x.src?'<b>▶　'+formatTime(x.duration)+'</b>':''}</div>
+ <div class="meta">${x.title}<span>↗</span></div></button>`).join('')}</div>`
+ }).join('')
+}
+listCommercial()
+$('#categories').onclick=e=>{if(e.target.matches('button')){listCommercial(e.target.textContent);$('#categories [aria-pressed=true]').focus({preventScroll:true})}}
+$('#catalog').onclick=e=>{const btn=e.target.closest('[data-item]');if(btn)playCommercial(+btn.dataset.item)}
+function playCommercial(i){
+ const x=archive[i]
+ if(x.caseId)return openCase(x.caseId)
+ const media=x.src?`<video controls playsinline aria-label="${x.title}" src="commercial/${x.src}" poster="commercial/${x.cover}"></video>
+ <div class="actions"><a target="_blank" rel="noopener" href="commercial/${x.src}">单独打开完整视频 ↗</a></div>`:
+ (x.pages||[x.cover]).map(f=>`<a target="_blank" rel="noopener" href="commercial/${f}"><img loading="lazy" src="commercial/${f}" alt="${x.title}"></a>`).join('')
+ display(`<small>${x.group}　 /　${x.src?formatTime(x.duration):'DESIGN'}</small><h2>${x.title}</h2>${media}<p>${x.desc}</p>`+
+ (i===2?steps(data.spring[5])+[1,2,3].map(n=>img('spring'+n,x.title)).join('')+'<h3>制作画布</h3>'+img('flow','早春晴朗工作流'):''))
+ if(x.src)box.querySelector('video').play().catch(()=>{})
+}
 
