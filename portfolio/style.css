@@ -31,3 +31,14 @@ body:has(dialog[open]){overflow:hidden}dialog{border:none;background:var(--paper
 @media(max-width:650px){.network{grid-template-columns:1fr;gap:22px}.network div+div:before{content:'↓';left:49%;top:-19px}.network button{padding:6px}.board pre{padding:10px}.row[data-film]{grid-template-columns:24px 1fr 20px}}
 
 .board .duplicate{margin:0} .board .actions{gap:14px} .board pre{line-height:1.8}
+
+#mj-studies{border-top:1px solid #16171733;padding-top:48px;margin-top:70px}
+#mj-studies h3{margin:14px 0 28px;font-size:clamp(26px,2.6vw,44px)}
+.studyGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw}
+.studyGrid .art{aspect-ratio:1;background:white}
+.studyGrid .art img{object-fit:contain}
+.studyGrid .meta{font-size:19px;gap:6px}
+.turnStudy{border-top:1px solid #ccc;margin:36px 0;padding-top:32px;scroll-margin-top:65px}
+#inside .turnStudy h2{font-size:30px}
+.sibling{border-bottom:1px solid;padding-bottom:5px}
+@media(max-width:760px){.studyGrid{grid-template-columns:1fr;gap:33px}.row[data-study]{grid-template-columns:24px 1fr 20px}#mj-studies{margin-top:48px;padding-top:36px}}

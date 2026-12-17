@@ -88,6 +88,7 @@ function playCommercial(i,workflow=false){
  box.querySelector('.actions').prepend(shortcut)
  if(workflow)requestAnimationFrame(()=>{if(dialog.open)box.querySelector('.board')?.scrollIntoView({block:'start',behavior:'instant'})})
  }
+ if(['mecha-toy.mp4','fantasy-arena.mp4'].includes(x.src))addTurn(x.src)
  if(x.src&&!workflow)box.querySelector('video').play().catch(()=>{})
 }
 

@@ -46,3 +46,15 @@ test("OiiOii scripts, frame sets and public fields",()=>{
   for(const t of f.time)assert.ok(fs.statSync("docs/media/"+key+"-"+t+".webp").size);
  }
 })
+test("Visual studies and shared WebUI turnaround",()=>{
+ const source=fs.readFileSync("docs/studies.js","utf8");
+ new vm.Script(source);
+ const {visualStudies,turnStudy}=vm.runInNewContext(source.split("const visualKeys=")[0]+"\n;({visualStudies,turnStudy})");
+ assert.equal(Object.keys(visualStudies).length,3);
+ for(const entry of Object.values(visualStudies)){
+  assert.match(entry.prompt,/--(v|niji) 7/);
+  assert.ok(fs.statSync("docs/media/"+entry.asset+".webp").size)
+ }
+ assert.ok(turnStudy.negative && fs.statSync("docs/media/"+turnStudy.asset+".webp").size)
+})
+

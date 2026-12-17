@@ -33,7 +33,7 @@ for(const [i,[key,f]] of Object.entries(films).entries()){
  const btn=document.createElement('button');btn.className='row';btn.dataset.film=key
  btn.innerHTML='<span class="num">'+String(7+i).padStart(2,'0')+'</span>'+(oiiProjects[key]?'OiiOii':'LibTV')+'<span>'+f.name+'</span>↗'
  btn.onclick=()=>playCommercial(index,true);$('#rows').append(btn)
- if(location.hash==='#'+key)playCommercial(index,true)
+ if(location.hash==='#'+key)window.addEventListener('DOMContentLoaded',()=>playCommercial(index,true),{once:true})
 }
 window.addEventListener('hashchange',()=>{
  const key=location.hash.slice(1)
