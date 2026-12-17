@@ -1,0 +1,23 @@
+{
+  "templateUuid": "e10adc3949ba59abbe56e057f20f883e",
+  "generateParams": {
+    "checkPointId": "0ea388c7eb854be3ba3c6f65aac6bfd3",
+    "prompt": "Vintage Swiss railway travel poster, full bleed screen print illustration, a single vermilion red alpine passenger train with luminous amber windows crossing a tall stone arch viaduct from left to right, side view, train spanning the lower third, dark pine silhouettes framing the bottom corners, a majestic snow-covered triangular mountain peak centered in the distance, small ivory moon in the upper right of a deep indigo twilight sky, pale blue snow, graphic shapes, elegant layered depth, crisp edges, subtle paper grain, limited color palette, serene winter evening, purely pictorial",
+    "negativePrompt": "text, letters, typography, logo, signature, watermark, border, collage, multiple trains, cars, people, broken rails, deformed wheels, blurry, muddy colors, photorealism, 3d render",
+    "sampler": 15,
+    "steps": 16,
+    "cfgScale": 6,
+    "width": 640,
+    "height": 832,
+    "imgCount": 1,
+    "randnSource": 0,
+    "seed": 726194,
+    "restoreFaces": 0,
+    "additionalNetwork": [
+      {
+        "modelId": "31360f2f031b4ff6b589412a52713fcf",
+        "weight": 0.55
+      }
+    ]
+  }
+}

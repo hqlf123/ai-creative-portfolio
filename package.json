@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "vinext dev",
     "build": "vinext build",
-    "build:github": "vite build --config vite.github.config.ts",
+    "build:github": "node build-pages.mjs",
     "start": "vinext start",
     "test": "pnpm run build:github && node --test tests/portfolio-assets.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
