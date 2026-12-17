@@ -27,21 +27,42 @@ const turnStudy={
  prompt:'(orthographic mechanical turnaround sheet:1.35), (three views of the same humanoid mecha:1.35), full body, front view on the left, strict left-facing side profile in the center, rear view on the right, horizontal lineup, identical proportions, matching shoulder height, feet aligned on a thin shared baseline, neutral standing pose, pale blue-gray segmented armor, charcoal exposed joints, angular helmet with twin thin antennae and luminous cyan visor, broad sloping shoulder plates with circular bearings and paired ports, tapered waist, reinforced shin guards, small amber vents on the outer calves, twin circular rear thrusters on a compact backpack, lowered black rifle in the front view, fine black technical linework, controlled cel shading, warm beige background, small FRONT VIEW, SIDE VIEW, REAR VIEW captions under the feet, clean industrial design reference sheet',
  negative:'(inconsistent armor:1.3), mismatched scale, perspective distortion, three-quarter angle, action pose, cut-off feet, overlapping bodies, extra limbs, duplicated parts, asymmetrical leg length, human pilot, scenery, explosion, lens flare, heavy weathering, watermark',
  tip:'建议用 SDXL 系机甲插画底模，从 1024 × 1024、DPM++ 2M Karras、28 步、CFG 5.5 起试。先确定正视图，侧面与背面参照同一套肩甲、膝甲和背包逐一校正，视图标签最后排版。'}
+const briefs={
+ 'cat-coffee':{type:'BRAND IDENTITY',title:'用一笔弧线，连起猫和咖啡',goal:'为咖啡店设计一枚单色标志。即使拿掉店名，图形也要让人同时认出猫和咖啡杯。',colors:['#292525','#d9cfc4'],details:[
+ ['猫脸与留白','黑色从左耳向下延伸，纸色留出另一半脸和胸口。眼睛、胡须只用几根短线，缩小时先读到轮廓。',50,32,290],
+ ['杯口与字标','杯口的椭圆把外圈弧线收住。下方用粗体小写字母压稳重心，再用爪印分开两条细线。',50,75,185]]},
+ 'iron-ink':{type:'CONCEPT ART',title:'让重型机甲站得住',goal:'在一张静态设定图里交代机体的重量与行动方式。先让观众读懂整体姿态，再引导视线进入关节和装甲。',colors:['#24262a','#858782','#f1ebdb','#ca3a1c'],details:[
+ ['轮廓与视线','头部压进两片宽肩甲之间，只露出一条橙红色传感器。炮身向左下伸出，平衡右侧装甲的体积。',62,10,200],
+ ['关节与承重','膝甲以下逐渐加宽，脚爪贴住地面。关节处留出深色空隙，脚边的墨点把重量落到纸面上。',24,100,210]]},
+ 'indigo-bloom':{type:'PACKAGING DESIGN',title:'让盒角成为插画的边界',goal:'在货架距离先用亮黄色建立识别，走近后再让人物和花枝进入视线。包装需要在正面和斜侧面都保持清楚的层次。',colors:['#f4c907','#344877','#e8e4c9','#201d20'],details:[
+ ['正面 · 人物识别','深蓝发丝沿盒角向下，脸部以浅色整块留白。花枝从肩头穿过，把人物和柠檬黄底色连在一起。',40,61,245],
+ ['侧面 · 延续花纹','侧面压低图案与底色的反差，让花枝延伸过折线。顶封保持纯色，保留纸盒本身的轮廓。',72,49,220]]},
+ turn:{type:'MECHA DESIGN',title:'一套机设，两种镜头尺度',goal:'《觉醒之躯》需要经得起玩具近拍，《虚幻竞技场》需要在快速对战中辨识角色。三视图给两支片子提供共同的造型参考。',colors:['#b2c0d2','#363d4a','#40d4db','#e9dbcc'],details:[
+ ['正面 · 角色识别','把青色目镜夹在两块浅灰面甲之间，肩甲保留圆形结构。近景看目镜，远景看肩线。',12,11,245],
+ ['侧背 · 转身衔接','用头盔前伸的角度检查侧影，以背包双喷口和小腿外侧的琥珀色阵列核对背面。',95,16,240]]}}
+
+
 const visualKeys=Object.keys(visualStudies)
 const gallery=document.createElement('div')
 gallery.id='mj-studies'
-gallery.innerHTML='<small>MIDJOURNEY / 03 STUDIES</small><h3>从画面反推提示词</h3><div class="studyGrid">'+visualKeys.map(key=>{
+gallery.innerHTML='<small>IDENTITY / CONCEPT / PACKAGING</small><h3>品牌与概念设计</h3><div class="studyGrid">'+visualKeys.map(key=>{
  const s=visualStudies[key]
  return `<button class="card" data-study="${key}"><div class="art"><img loading="lazy" src="media/${s.asset}.webp" alt="${s.kind}"></div><div class="meta">${s.title}<span>${s.kind} ↗</span></div></button>`
 }).join('')+'</div>'
 $('#works').append(gallery)
-$('#filters').addEventListener('click',()=>{gallery.hidden=!['全部','生成视觉'].includes($('#filters .on').textContent)})
+$('#filters').addEventListener('click',()=>{gallery.hidden=!['全部','生成视觉','商业设计'].includes($('#filters .on').textContent);gallery.querySelectorAll('.card').forEach(card=>{const c=$('#filters .on').textContent;card.hidden=c==='商业设计'?card.dataset.study==='iron-ink':c==='生成视觉'?card.dataset.study!=='iron-ink':false})})
 function visualPanel(root,s,key){
  const turn=key==='turn'
  const content=turn?('Positive prompt\n'+s.prompt+'\n\nNegative prompt\n'+s.negative):s.prompt
- root.innerHTML=`<small>${turn?'WEBUI / MODEL SHEET':'MIDJOURNEY / PROMPT STUDY'}　 ·　 ${s.size}</small><h2>${s.title}</h2><p>${s.lead}</p><a href="media/${s.asset}.webp" target="_blank" rel="noopener"><img src="media/${s.asset}.webp" alt="${s.title}"></a>
- <h3>${turn?'WebUI 正反提示词':'推荐模型 · '+s.model}</h3><p>${s.source}</p>
- <small>反推提示词 · 未实跑</small><pre></pre><div class="actions"><button class="studyCopy">复制提示词</button><button class="studySave">下载 TXT ↓</button></div><p>${s.tip}</p>`
+ const brief=briefs[key]
+ root.innerHTML=`<small>${brief.type}　 /　 ${s.kind}</small><h2>${s.title}</h2>
+ <div class="caseHero"><a href="media/${s.asset}.webp" target="_blank" rel="noopener"><img src="media/${s.asset}.webp" alt="${s.title}"></a>
+ <article><h3>${brief.title}</h3><p>${brief.goal}</p><div class="swatches" aria-label="主色参考">${brief.colors.map(c=>'<span style="background:'+c+'" title="'+c+'"></span>').join('')}</div></article></div>
+ <div class="detailsPair">${brief.details.map(([label,txt,x,y,z])=>`<article><div aria-hidden="true" style="background-image:url(media/${s.asset}.webp);background-size:${z}%;background-position:${x}% ${y}%"></div><h4>${label}</h4><p>${txt}</p></article>`).join('')}</div>
+ <details class="notes"><summary>制作备注　/　${turn?'WebUI 正反提示词':'Midjourney 复刻参数'}</summary>
+ <p>${s.source}</p><b>${s.model} · 建议设置</b><p>根据画面整理，未试跑。</p><pre></pre><div class="actions"><button class="studyCopy">复制提示词</button><button class="studySave">下载 TXT ↓</button></div><p>${s.tip}</p></details>`
+
+
  root.querySelector('pre').textContent=content
  const copyBtn=root.querySelector('.studyCopy')
  copyBtn.onclick=async()=>{try{await navigator.clipboard.writeText(content);copyBtn.textContent='已复制'}catch{const r=document.createRange();r.selectNodeContents(root.querySelector('pre'));getSelection().removeAllRanges();getSelection().addRange(r);copyBtn.textContent='已选中，请手动复制'}}
@@ -65,7 +86,7 @@ function addTurn(file){
 document.addEventListener('click',e=>{const el=e.target.closest('[data-study]');if(el)openStudy(el.dataset.study)})
 for(const [i,key] of [...visualKeys,'turn'].entries()){
  const btn=document.createElement('button');btn.className='row'
- btn.innerHTML='<span class="num">'+(12+i)+'</span>'+(key==='turn'?'WebUI':'Midjourney')+'<span>'+(key==='turn'?'机甲三视图 · 两支影片':visualStudies[key].title+' · '+visualStudies[key].kind)+'</span>↗'
+ btn.innerHTML='<span class="num">'+(12+i)+'</span>'+(key==='turn'?'WebUI':'设计案例')+'<span>'+(key==='turn'?'机甲三视图 · 两支影片':visualStudies[key].title+' · '+visualStudies[key].kind)+'</span>↗'
  if(key==='turn')btn.onclick=()=>openTurn()
  else btn.dataset.study=key
  $('#rows').append(btn)

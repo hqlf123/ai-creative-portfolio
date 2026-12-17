@@ -42,3 +42,8 @@ body:has(dialog[open]){overflow:hidden}dialog{border:none;background:var(--paper
 #inside .turnStudy h2{font-size:30px}
 .sibling{border-bottom:1px solid;padding-bottom:5px}
 @media(max-width:760px){.studyGrid{grid-template-columns:1fr;gap:33px}.row[data-study]{grid-template-columns:24px 1fr 20px}#mj-studies{margin-top:48px;padding-top:36px}}
+
+.introActions{display:flex;align-items:center;gap:25px;margin-top:26px;font-size:14px}.introActions button{background:var(--paper);color:#111;padding:15px 22px;border-radius:30px;font-weight:bold}.introActions button:hover{background:var(--red);color:white}.introActions a{padding:6px 0;border-bottom:1px solid #fffa}
+.caseHero,.detailsPair{display:grid;grid-template-columns:1.2fr 1fr;gap:4%;align-items:center}.caseHero article{padding-right:5%}.caseHero a{background:#fff}.swatches{display:flex;margin:22px 0}.swatches span{height:16px;flex:1}.detailsPair{grid-template-columns:1fr 1fr;align-items:start;margin-top:36px}.detailsPair article>div{aspect-ratio:2.25;background-repeat:no-repeat}.detailsPair h4{font-size:19px;margin:17px 0 7px}.detailsPair p{margin-top:0;font-size:15px}.notes{border-block:1px solid #ccc;margin:24px 0}.notes summary{font-weight:600}.campaign{border-top:1px solid #ccc;padding-top:22px;margin-top:24px}#inside .campaign h3,#inside .caseHero h3{margin:16px 0 12px;line-height:1.4}
+@media(max-width:760px){.caseHero,.detailsPair{display:block}.introActions{font-size:12px;gap:18px}.introActions button{padding:13px 15px}.subtitle{letter-spacing:.025em}.detailsPair article{margin-top:20px}.caseHero article{padding:0}.intro{bottom:16%}}
+.roleLine{display:flex;gap:9px 20px;flex-wrap:wrap;color:#414747;line-height:1.6;font-size:14px}.roleLine b{color:#9a351e}
