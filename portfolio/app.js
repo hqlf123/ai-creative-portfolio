@@ -5,18 +5,19 @@ time:['机械陀飞轮','影像','OPENCL / 00:18','time0','镜头从游丝的同
 gate:['朱红之门','生成视觉','COMFYUI / KREA 2','gate','如果拿掉左下角的黄衣人，这座城还会显得这么大吗？我把最亮的红色留给远处的环，近处只用一件雨衣给城市定标。',['在 2048 × 1152 的横幅中，用湿屋顶、弯轨和红环建立近中远三层。','加载 Krea 2 Turbo 与 Darkbrush LoRA，权重 0.8。文本由 Qwen3-VL 编码。','固定种子 364895621，Euler 采样 8 步，CFG 1，simple 调度。用 Qwen Image VAE 解码并保存。']],
 spring:['早春晴朗','商业设计','小米澎程汽车 / 商单','spring0','短剧里的座舱要经得起人物的连续动作。我把办公、休憩与宠物陪伴放进夜间行程，让座椅和车窗成为叙事的一部分。',['围绕加班后的行程拆解人物动机，整理办公室、街道与车内的镜头关系。','以棕色座椅和冷色窗光统一夜景，让车内反打保持空间关系。','从原版 4 分 37 秒短剧中选取三个画面，分别看人物状态、座舱空间和宠物视角。下方保留了原项目工作流。']],
 alpine:['雪山列车','生成视觉','LIBLIBAI / API','alpine','把一张旅行海报压缩成三种颜色。靛蓝收住山林，象牙白勾出雪线，朱红列车横穿下方。',['用本地 Node.js 脚本调用 LibLibAI 文生图接口。提交一张 640 × 832 的图，固定 seed 726194、16 步、CFG 6，附加模型权重 0.55。','POST /api/generate/webui/text2img，保存返回的 generateUuid。后续查询复用同一任务编号，避免重复提交。','POST /api/generate/webui/status，每 3.5 秒轮询，最多 50 次。状态为 5 时读取 images[0].imageUrl，保存原图。','原图底部出现了计划外的文字。清理文字后保留纸边和印刷纹理，整理成上方版本。下方 JSON 是原请求体，签名在本地生成。']],
+seaside:['海风过站','生成视觉','LIBLIBAI / COMFYUI','seaside','蓝发被海风吹向列车驶去的方向。落日勾出雨帽的金边，远处的车窗和近处的眼睛接住同一束光。',['构图 · 832 × 1216 竖幅。用黄色雨衣和蓝色短发建立冷暖对比，让海平线与列车从肩后穿过。','编码 · 底模输出的 CLIP 分别编码正向与负向提示词。原图记录中没有 LoRA 节点。','采样 · 固定种子 156680208700286，Euler 采样 20 步，CFG 5，调度 normal，降噪 1.0。原任务使用 LibLib 自动加速，最后由 VAE 解码并保存 PNG。']],
 phone:['未来影像','商业设计','产品视觉 / 04','phone0','以月面做产品棚景。第一张交代轮廓，后续画面逐步拉近到镜组、内部结构和机身防护。',['先用月面冷光建立整机的金属质感。','镜组以局部特写展示，性能页沿厚度方向拆开组件。','回到完整机身，以相同的地平线串联四张详情图。']],
 ip:['饺个朋友','商业设计','品牌 IP / 17 PAGES','ip2','饺子的褶边就是角色的头发。保留这个轮廓，换表情、动作和使用场景时，角色依然容易认出来。',['从品牌定位和消费场景提取角色特征。','通过三视图、表情和姿态确定角色规范。','将标志、字体和配色延展至包装、点餐界面和节日海报。']]}
 const ids=Object.keys(data),featured=['gate','time','rain'],dialog=$('dialog'),box=$('#inside')
-const coverPath=f=>f==='rain0'?'media/rain-cover.png':'media/'+f+'.webp'
+const coverPath=f=>f==='seaside'?'media/seaside.png':f==='rain0'?'media/rain-cover.png':'media/'+f+'.webp'
 let slide=0
 function show(n){slide=(n+3)%3;let [title,,,file]=data[featured[slide]];$('#hero').src=coverPath(file);$('#hero').alt=title;$('#feature').textContent='0'+(slide+1)+' / 03　 '+title+' ↗'}
 show(0);$('#prev').onclick=()=>show(slide-1);$('#next').onclick=()=>show(slide+1);$('#feature').onclick=()=>openCase(featured[slide])
 const cats=['全部','影像','生成视觉','商业设计']
 function filter(c){$('#filters').innerHTML=cats.map(x=>'<button aria-pressed="'+(c===x)+'" class="'+(c===x?'on':'')+'">'+x+'</button>').join('')
-$('#grid').innerHTML=ids.filter(k=>c==='全部'||data[k][1]===c).map(k=>{let [t,g,s,f]=data[k];return '<button class="card '+k+(k==='alpine'?' poster':'')+'" data-id="'+k+'"><div class="art"><img loading="lazy" alt="" src="'+coverPath(f)+'">'+(g==='影像'?'<b>▶　'+s.slice(-5)+'</b>':'')+'</div><div class="meta">'+t+'<span>'+s+' ↗</span></div></button>'}).join('')}
+$('#grid').innerHTML=ids.filter(k=>c==='全部'||data[k][1]===c).map(k=>{let [t,g,s,f]=data[k];return '<button class="card '+k+(k==='alpine'||k==='seaside'?' poster':'')+'" data-id="'+k+'"><div class="art"><img loading="lazy" alt="" src="'+coverPath(f)+'">'+(g==='影像'?'<b>▶　'+s.slice(-5)+'</b>':'')+'</div><div class="meta">'+t+'<span>'+s+' ↗</span></div></button>'}).join('')}
 filter('全部');$('#filters').onclick=e=>{if(e.target.tagName==='BUTTON'){filter(e.target.textContent);$('#filters .on').focus({preventScroll:true})}}
-$('#rows').innerHTML=[['alpine','LibLibAI API','雪山列车 · 请求与轮询'],['gate','ComfyUI / Krea 2','朱红之门 · 场景构图'],['mj','Midjourney','构图练习 · 提示词模板'],['rain','可灵','杉雨一线 · 14 镜分镜'],['time','Python / OpenCL','机械陀飞轮 · 渲染工程']].map(([k,t,d],i)=>'<button class="row" data-id="'+k+'"><span class="num">0'+(i+1)+'</span>'+t+'<span>'+d+'</span>↗</button>').join('')
+$('#rows').innerHTML=[['alpine','LibLibAI API','雪山列车 · 请求与轮询'],['gate','ComfyUI / Krea 2','朱红之门 · 场景构图'],['seaside','LibLibAI / ComfyUI','海风过站 · 角色光影'],['mj','Midjourney','构图练习 · 提示词模板'],['rain','可灵','杉雨一线 · 14 镜分镜'],['time','Python / OpenCL','机械陀飞轮 · 渲染工程']].map(([k,t,d],i)=>'<button class="row" data-id="'+k+'"><span class="num">0'+(i+1)+'</span>'+t+'<span>'+d+'</span>↗</button>').join('')
 document.addEventListener('click',e=>{let b=e.target.closest('[data-id]');if(b)openCase(b.dataset.id)})
 function display(html){box.innerHTML=html;dialog.showModal();dialog.scrollTop=0}
 $('#close').onclick=()=>dialog.close();dialog.onclose=()=>box.replaceChildren()
@@ -28,6 +29,7 @@ if(k==='spring')return playCommercial(2)
 if(k==='mj')return mj()
 let [t,g,s,f,d,flow,ts]=data[k],html='<small>'+s+'</small><h2>'+t+'</h2><p>'+d+'</p>'
 if(ts)html+='<video aria-label="'+t+'" controls playsinline preload="metadata" poster="'+coverPath(f)+'" src="media/'+k+'.mp4"></video><div class="shots">'+ts.map((n,i)=>'<button data-t="'+n+'"><img alt="'+t+'截图" src="media/'+k+(i+1)+'.webp">▶ 00:'+String(n).padStart(2,'0')+'</button>').join('')+'</div>'
+else if(k==='seaside')html+='<a target="_blank" rel="noopener" href="media/seaside.png"><img src="media/seaside.png" alt="海风过站"></a>'
 else html+=img(f,t)
 html+=steps(flow)
 if(k==='alpine')html+='<h3>接口返回原图</h3>'+img('raw','原始海报')+'<details><summary>查看请求 JSON</summary><pre id="params"></pre></details>'
@@ -36,6 +38,7 @@ if(k==='spring')html+=[1,2,3].map(i=>img('spring'+i,t)).join('')+'<h3>制作画�
 if(k==='phone')html+=[1,2,3].map(i=>img('phone'+i,t)).join('')
 if(k==='ip')html+='<details><summary>展开全部 17 页品牌方案</summary>'+Array.from({length:17},(_,i)=>img('ip'+(i+1),'品牌方案第 '+(i+1)+' 页')).join('')+'</details>'
 if(records[k])html+='<h3>'+(k==='time'?'复刻提示词 · 根据成片整理，原片由代码渲染':k==='rain'?'原始提示词与分镜':'原始提示词')+'</h3><pre id="prompt"></pre><div class="actions"><button id="copy">复制提示词</button><a download href="media/'+k+({rain:'.txt',time:'.zip'}[k]||'.json')+'">下载'+({rain:'分镜 TXT',time:'工程 ZIP',alpine:'请求 JSON'}[k]||'节点工作流 JSON')+' ↓</a></div>'
+if(k==='seaside')html+='<h3>从原图到节点图</h3><p>节点工作流根据原图内嵌记录整理，略去平台自动加速节点。导入 ComfyUI 后，请在 Checkpoint 节点选择对应底模。原文件只记录了模型文件标识，未提供模型权重。不同底模的画面会有差异。</p><div class="actions"><a download href="media/seaside-api.json">原始执行记录 JSON ↓</a><a href="media/seaside.png" target="_blank" rel="noopener">查看原始 PNG ↗</a></div>'
 display(html)
 if(records[k]){$('#prompt').textContent=records[k];$('#copy').onclick=copy}
 if(k==='alpine')$('#params').textContent=JSON.stringify(alpineRequest,null,2)
@@ -79,3 +82,5 @@ function playCommercial(i){
  (i===2?steps(data.spring[5])+[1,2,3].map(n=>img('spring'+n,x.title)).join('')+'<h3>制作画布</h3>'+img('flow','早春晴朗工作流'):''))
  if(x.src)box.querySelector('video').play().catch(()=>{})
 }
+
+if(location.hash==='#seaside')openCase('seaside')
