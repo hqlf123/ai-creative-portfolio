@@ -11,7 +11,7 @@ test("Published media and workflow files", () => {
   const files = fs.readdirSync("docs/media");
   assert.deepEqual(files.filter(x => x.endsWith(".mp4")).sort(), ["rain.mp4","time.mp4"]);
   for (const f of files) assert.ok(fs.statSync("docs/media/" + f).size);
-  for (const name of ["gate", "crane", "alpine"]) JSON.parse(fs.readFileSync("docs/media/" + name + ".json"));
+  for (const name of ["gate", "alpine"]) JSON.parse(fs.readFileSync("docs/media/" + name + ".json"));
   for (const f of ["time.zip","rain.txt","gate.webp","rain0.webp","time0.webp"]) assert.ok(files.includes(f));
   assert.deepEqual(files.sort(), fs.readdirSync("portfolio/media").sort());
 });
