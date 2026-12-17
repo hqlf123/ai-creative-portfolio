@@ -72,7 +72,7 @@ function listCommercial(selected='全部'){
 listCommercial()
 $('#categories').onclick=e=>{if(e.target.matches('button')){listCommercial(e.target.textContent);$('#categories [aria-pressed=true]').focus({preventScroll:true})}}
 $('#catalog').onclick=e=>{const btn=e.target.closest('[data-item]');if(btn)playCommercial(+btn.dataset.item)}
-function playCommercial(i){
+function playCommercial(i,workflow=false){
  const x=archive[i]
  if(x.caseId)return openCase(x.caseId)
  const media=x.src?`<video controls playsinline aria-label="${x.title}" src="commercial/${x.src}" poster="commercial/${x.cover}"></video>
@@ -80,7 +80,15 @@ function playCommercial(i){
  (x.pages||[x.cover]).map(f=>`<a target="_blank" rel="noopener" href="commercial/${f}"><img loading="lazy" src="commercial/${f}" alt="${x.title}"></a>`).join('')
  display(`<small>${x.group}　 /　${x.src?formatTime(x.duration):'DESIGN'}</small><h2>${x.title}</h2>${media}<p>${x.desc}</p>`+
  (i===2?steps(data.spring[5])+[1,2,3].map(n=>img('spring'+n,x.title)).join('')+'<h3>制作画布</h3>'+img('flow','早春晴朗工作流'):''))
- if(x.src)box.querySelector('video').play().catch(()=>{})
+ const key=Object.keys(films).find(k=>films[k].file===x.src)
+ if(key){
+ renderFilm(key)
+ const shortcut=document.createElement('button');shortcut.textContent='查看工作流与提示词 ↓'
+ shortcut.onclick=()=>box.querySelector('.board').scrollIntoView({block:'start'})
+ box.querySelector('.actions').prepend(shortcut)
+ if(workflow)requestAnimationFrame(()=>{if(dialog.open)box.querySelector('.board')?.scrollIntoView({block:'start',behavior:'instant'})})
+ }
+ if(x.src&&!workflow)box.querySelector('video').play().catch(()=>{})
 }
 
 if(location.hash==='#seaside')openCase('seaside')

@@ -24,3 +24,12 @@ test("Full commercial archive and custom poster",()=>{
    assert.equal(fs.statSync("docs/commercial/"+f).size,fs.statSync("public/assets/"+f).size);
  assert.ok(fs.statSync("docs/media/rain-cover.png").size)
 })
+test("LibTV public workflow references",()=>{
+ const boards=vm.runInNewContext(fs.readFileSync("docs/boards.js","utf8")+"\nboards");
+ assert.equal(Object.keys(boards).length,4);
+ for(const {nodes,edges} of Object.values(boards)){
+  for(const [a,b] of edges)assert.ok(nodes[a-1]&&nodes[b-1]);
+  assert.doesNotMatch(JSON.stringify(nodes),/https?:\/\/|accessKey|signatureNonce/i)
+ }
+ new vm.Script(fs.readFileSync('docs/process.js','utf8'));
+})

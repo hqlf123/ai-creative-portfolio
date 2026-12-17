@@ -26,3 +26,6 @@ body:has(dialog[open]){overflow:hidden}dialog{border:none;background:var(--paper
 
 
 .poster.seaside .art{background:#273447}
+
+.board{background:#fff;padding:clamp(14px,3vw,32px);margin:20px 0;scroll-margin-top:72px}.board select{width:100%;margin:0;font-size:15px}.board p{font-size:14px;overflow-wrap:anywhere}.network{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:24px 0;font-size:13px;text-align:center}.network div{position:relative;min-width:0}.network div+div:before{position:absolute;left:-21px;top:40px;content:'→'}.network button,.network span,.network strong{display:block;background:#eeeee9;overflow-wrap:anywhere;padding:10px;margin-top:8px;width:100%}.network strong{background:#12222a;color:#fff}.duplicate{color:#a7311b;margin-bottom:9px}.board pre{max-height:255px}.board .actions{font-size:14px}
+@media(max-width:650px){.network{grid-template-columns:1fr;gap:22px}.network div+div:before{content:'↓';left:49%;top:-19px}.network button{padding:6px}.board pre{padding:10px}.row[data-film]{grid-template-columns:24px 1fr 20px}}

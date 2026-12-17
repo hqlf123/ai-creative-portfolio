@@ -81,7 +81,7 @@ const archive = [
   },
   {
     "group": "电商与投放",
-    "title": "SOLELUME · 净履洗护袋",
+    "title": "亚马逊 · SOLELUME 净履洗护袋",
     "desc": "从家庭洗鞋难题切入，通过洗鞋袋装袋、机洗与清洁效果展示，串联生活情境、产品演示与英文行动引导。",
     "cover": "amazon-shoe-wash-poster.jpg",
     "src": "amazon-shoe-wash.mp4",
@@ -121,7 +121,7 @@ const archive = [
   },
   {
     "group": "叙事与资讯",
-    "title": "悬剑劫武侠概念长片",
+    "title": "悬剑劫 · 仙侠短片",
     "desc": "以荒漠、悬剑与江湖危机建立武侠世界观，完成长时叙事、镜头衔接与氛围统一。",
     "cover": "hanging-sword-cover-selected.jpg",
     "src": "hanging-sword.mp4",
@@ -129,7 +129,7 @@ const archive = [
   },
   {
     "group": "叙事与资讯",
-    "title": "烬土回响 · 废土科幻漫剧",
+    "title": "虚幻竞技场 · 烬土回响",
     "desc": "围绕废土竞技与机械生命建立高强度视觉世界，通过长时镜头组织强化电影化沉浸感。",
     "cover": "fantasy-arena-cover-selected.jpg",
     "src": "fantasy-arena.mp4",
