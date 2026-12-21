@@ -43,14 +43,6 @@ const briefs={
 
 
 const visualKeys=Object.keys(visualStudies)
-const gallery=document.createElement('div')
-gallery.id='mj-studies'
-gallery.innerHTML='<small>IDENTITY / CONCEPT / PACKAGING</small><h3>品牌与概念设计</h3><div class="studyGrid">'+visualKeys.map(key=>{
- const s=visualStudies[key]
- return `<button class="card" data-study="${key}"><div class="art"><img loading="lazy" src="media/${s.asset}.webp" alt="${s.kind}"></div><div class="meta">${s.title}<span>${s.kind} ↗</span></div></button>`
-}).join('')+'</div>'
-$('#works').append(gallery)
-$('#filters').addEventListener('click',()=>{gallery.hidden=!['全部','生成视觉','商业设计'].includes($('#filters .on').textContent);gallery.querySelectorAll('.card').forEach(card=>{const c=$('#filters .on').textContent;card.hidden=c==='商业设计'?card.dataset.study==='iron-ink':c==='生成视觉'?card.dataset.study!=='iron-ink':false})})
 function visualPanel(root,s,key){
  const turn=key==='turn'
  const content=turn?('Positive prompt\n'+s.prompt+'\n\nNegative prompt\n'+s.negative):s.prompt
@@ -66,39 +58,5 @@ function visualPanel(root,s,key){
  root.querySelector('pre').textContent=content
  const copyBtn=root.querySelector('.studyCopy')
  copyBtn.onclick=async()=>{try{await navigator.clipboard.writeText(content);copyBtn.textContent='已复制'}catch{const r=document.createRange();r.selectNodeContents(root.querySelector('pre'));getSelection().removeAllRanges();getSelection().addRange(r);copyBtn.textContent='已选中，请手动复制'}}
- root.querySelector('.studySave').onclick=()=>{const link=document.createElement('a');link.download=key+'-prompt.txt';link.href=URL.createObjectURL(new Blob(['\uFEFF'+[s.title,s.model+' · 反推建议，未实跑',s.source,content,s.tip].join('\n\n')],{type:'text/plain;charset=utf-8'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)}
+ root.querySelector('.studySave').onclick=()=>{const link=document.createElement('a');link.download=key+'-prompt.txt';link.href=URL.createObjectURL(new Blob(['\uFEFF'+[s.title,s.model+' · 根据作品整理的复刻建议，未实跑',s.source,content,s.tip].join('\n\n')],{type:'text/plain;charset=utf-8'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)}
 }
-function openStudy(key){
- if(!Object.hasOwn(visualStudies,key))return
- display('')
- visualPanel(box,visualStudies[key],key)
- box.insertAdjacentHTML('beforeend','<div class="actions">'+visualKeys.filter(k=>k!==key).map(k=>'<button data-study="'+k+'">'+visualStudies[k].title+' ↗</button>').join('')+'</div>')
-}
-function addTurn(file){
- const panel=document.createElement('article');panel.className='turnStudy'
- box.querySelector('.actions').insertAdjacentElement('afterend',panel)
- visualPanel(panel,turnStudy,'turn')
- const other=file==='mecha-toy.mp4'?'fantasy-arena.mp4':'mecha-toy.mp4'
- const sibling=document.createElement('button');sibling.className='sibling';sibling.textContent='同一机设 · '+(other==='mecha-toy.mp4'?'觉醒之躯':'虚幻竞技场')+' ↗'
- sibling.onclick=()=>{dialog.addEventListener('close',()=>playCommercial(archive.findIndex(x=>x.src===other)),{once:true});dialog.close()}
- panel.append(sibling)
-}
-document.addEventListener('click',e=>{const el=e.target.closest('[data-study]');if(el)openStudy(el.dataset.study)})
-for(const [i,key] of [...visualKeys,'turn'].entries()){
- const btn=document.createElement('button');btn.className='row'
- btn.innerHTML='<span class="num">'+(12+i)+'</span>'+(key==='turn'?'WebUI':'设计案例')+'<span>'+(key==='turn'?'机甲三视图 · 两支影片':visualStudies[key].title+' · '+visualStudies[key].kind)+'</span>↗'
- if(key==='turn')btn.onclick=()=>openTurn()
- else btn.dataset.study=key
- $('#rows').append(btn)
-}
-function openTurn(){
- playCommercial(archive.findIndex(x=>x.src==='mecha-toy.mp4'),true)
- requestAnimationFrame(()=>box.querySelector('.turnStudy')?.scrollIntoView({block:'start',behavior:'instant'}))
-}
-function studyRoute(){
- const key=location.hash.slice(1)
- if(key!=='mecha-turn'&&!Object.hasOwn(visualStudies,key))return
- const open=()=>key==='mecha-turn'?openTurn():openStudy(key)
- if(dialog.open){dialog.addEventListener('close',open,{once:true});dialog.close()}else open()
-}
-window.addEventListener('hashchange',studyRoute);studyRoute()

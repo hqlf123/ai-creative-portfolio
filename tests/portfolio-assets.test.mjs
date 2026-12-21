@@ -5,16 +5,53 @@ import vm from "node:vm";
 test("Pages entry and scripts", () => {
   assert.match(fs.readFileSync("docs/index.html", "utf8"), /罗天翔 · AIGC 设计师/);
   for (const f of ["app.js", "records.js"]) new vm.Script(fs.readFileSync("docs/" + f, "utf8"));
-  for (const f of ["style.css", "resume.pdf"]) assert.ok(fs.statSync("docs/" + f).size);
+  for (const f of ["style.css", "resume.pdf", "portfolio.pdf"]) assert.ok(fs.statSync("docs/" + f).size);
+  assert.ok(fs.statSync("docs/portfolio.pdf").size < 300000000);
 });
 test("Published media and workflow files", () => {
   const files = fs.readdirSync("docs/media");
-  assert.deepEqual(files.filter(x => x.endsWith(".mp4")).sort(), ["rain.mp4","time.mp4"]);
+  const expected = ["rain","time","reel","valley","valley-v","train","wind","wind-v","level","level-v","river",
+    "sunset","sunset-v","space","space-v","moon","moon-v","ebb","tea","fell",
+    "model-action","model-arena","model-vector","model-rally"];
+  assert.deepEqual(files.filter(x => x.endsWith(".mp4")).sort(), expected.map(n=>n+".mp4").sort());
   for (const f of files) assert.ok(fs.statSync("docs/media/" + f).size);
   for (const name of ["gate", "alpine"]) JSON.parse(fs.readFileSync("docs/media/" + name + ".json"));
   for (const f of ["time.zip","rain.txt","gate.webp","rain0.webp","time0.webp"]) assert.ok(files.includes(f));
   assert.deepEqual(files.sort(), fs.readdirSync("portfolio/media").sort());
 });
+test("All project routes, page images, credits and process notes",()=>{
+ const ctx=vm.createContext({document:{addEventListener(){}}});
+ const html=fs.readFileSync("docs/index.html","utf8");
+ for(const [,file] of html.matchAll(/<script src="([a-z]+\.js)/g)) {
+   const script=new vm.Script(fs.readFileSync("docs/"+file,"utf8"));
+   if(file!=="app.js")script.runInContext(ctx);
+ }
+ const {all,recent,byId,flowList}=vm.runInContext("({all,recent,byId,flowList})",ctx);
+ assert.equal(recent.length,27);
+ assert.equal(all.length,66);
+ assert.equal(flowList.length,Object.keys(byId).length);
+ assert.equal(all.flatMap(x=>x.videos||[]).length,43);
+ for(const id of ["ip","coldx","xiaomi","valley","fell","tea","weather"])assert.ok(byId[id]);
+ const check=path=>assert.ok(fs.statSync("docs/"+path).size,path);
+ for(const x of all){
+  assert.ok(x.steps?.length>1,x.id);
+  check(x.cover);
+  for (const item of x.images||[])check(item.src);
+  for (const item of x.videos||[]){
+   check(item.src);check(item.poster);
+   if(item.width)for(const i of [0,1,2])check("plates/frame-"+item.src.split("/")[1].slice(0,-4)+"-"+i+".webp")
+  }
+  if(x.promptFile)check(x.promptFile)
+  if(x.threeD)assert.match(x.process,/AI.*建模.*渲染/);
+  for(const id of x.related||[])assert.ok(byId[id],id);
+  if(x.book){
+   check("plates/"+x.book.name+".pdf");
+   for(let n=1;n<=x.book.pages;n++)check("plates/"+x.book.name+"-"+String(n).padStart(2,"0")+".webp")
+  }
+ }
+ for(const key of ["wind","valley","river","ebb"])assert.ok(byId[key].credits.some(c=>/Scott Buckley/.test(c.text)));
+ check("studio/index.html");check("plates/citations.html");
+})
 test("Full commercial archive and custom poster",()=>{
  const items=vm.runInNewContext(fs.readFileSync("docs/commercial.js","utf8")+"\narchive");
  assert.equal(items.length,26);

@@ -65,8 +65,8 @@ const archive = [
   },
   {
     "group": "品牌影像",
-    "title": "饺个朋友品牌 IP 动态短片",
-    "desc": "让品牌 IP 从静态设定进入真实产品与餐饮场景，完成角色亲和力和品牌记忆的动态延展。",
+    "title": "饺个朋友 · 水饺广告",
+    "desc": "从切馅、捏褶到下锅，镜头一路追着一只饺子，咬开的横截面接上包装上的品牌形象。",
     "cover": "dumpling-brand-poster.jpg",
     "src": "dumpling-brand.mp4",
     "duration": 17
@@ -89,7 +89,7 @@ const archive = [
   },
   {
     "group": "电商与投放",
-    "title": "VOLTROAM · 曜途移动电源",
+    "title": "LumaGo · 移动电源",
     "desc": "以生活场景切入便携充电需求，用人物演示快速连接产品功能与真实使用情境。",
     "cover": "power-bank-poster.jpg",
     "src": "power-bank.mp4",

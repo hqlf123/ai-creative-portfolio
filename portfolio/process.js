@@ -6,7 +6,7 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 Object.assign(films,oiiProjects)
 function renderFilm(key){
  const {time,parts,steps:story}=films[key]
- box.insertAdjacentHTML('beforeend','<h3>成片截图 · 点击跳转</h3><div class="shots">'+time.map(t=>`<button data-jump="${t}"><img loading="lazy" src="media/${key}-${t}.webp" alt="成片截图">▶ ${formatTime(Math.floor(t))}</button>`).join('')+'</div>'+steps(story)+(oiiProjects[key]?'':'<h3>LibTV 工作流</h3><p>按原画布连线整理，含创作备选方案。选择镜头可查看提示词，也可沿连线切换节点。编号为本站索引，下载清单不含私有素材，不能直接导入 LibTV。</p>'))
+ box.insertAdjacentHTML('beforeend','<h3>成片截图 · 点击跳转</h3><div class="shots">'+time.map(t=>`<button data-jump="${t}"><img loading="lazy" src="media/${key}-${t}.webp" alt="成片截图">▶ ${formatTime(Math.floor(t))}</button>`).join('')+'</div>'+(oiiProjects[key]?'':'<h3>LibTV 工作流</h3><p>按原画布连线整理，含创作备选方案。选择镜头可查看提示词，也可沿连线切换节点。编号为本站索引，下载清单不含私有素材，不能直接导入 LibTV。</p>'))
  box.querySelectorAll('[data-jump]').forEach(btn=>btn.onclick=()=>{const v=box.querySelector('video');v.currentTime=+btn.dataset.jump;v.scrollIntoView({block:'center'});v.play().catch(()=>{})})
  if(oiiProjects[key])return renderOii(key)
  for(const [id,start,label] of parts){
@@ -28,19 +28,3 @@ function renderFilm(key){
  panel.querySelector('.save').onclick=()=>{let a=document.createElement('a');a.download=id+'-workflow.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({title:films[key].name,canvas:label,edgeOrder:['source','target'],nodes,edges},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
  }
 }
-for(const [i,[key,f]] of Object.entries(films).entries()){
- const index=archive.findIndex(x=>x.src===f.file)
- const btn=document.createElement('button');btn.className='row';btn.dataset.film=key
- btn.innerHTML='<span class="num">'+String(7+i).padStart(2,'0')+'</span>'+(oiiProjects[key]?'OiiOii':'LibTV')+'<span>'+f.name+'</span>↗'
- btn.onclick=()=>playCommercial(index,true);$('#rows').append(btn)
- if(location.hash==='#'+key)window.addEventListener('DOMContentLoaded',()=>playCommercial(index,true),{once:true})
-}
-window.addEventListener('hashchange',()=>{
- const key=location.hash.slice(1)
- if(!Object.hasOwn(films,key)&&key!=='seaside')return
- if(dialog.open){dialog.addEventListener('close',openLinkedCase,{once:true});dialog.close()}else openLinkedCase()
- function openLinkedCase(){
-  if(key==='seaside')openCase(key)
-  else playCommercial(archive.findIndex(x=>x.src===films[key].file),true)
- }
-})
