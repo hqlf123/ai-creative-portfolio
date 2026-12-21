@@ -1,0 +1,46 @@
+﻿ImageGen 图像生成记录
+只含图像生成部分，空间与纸品单独建模渲染。
+
+06　风有形　／　沙脊
+
+### 图 01　风有形　`wind.png`
+
+首轮生成记录　·　1672 × 941　·　无附图记录
+
+Use case: ads-marketing. Large format 16:9 wide horizontal art photograph documenting an original monumental temporary land art installation in a wind-scoured pale buff gravel plain between dunes in the Gobi, documentary architectural realism. The artwork is ONE long undulating line of translucently thin off-white woven silk banners, each eight metres tall, hanging from a continuous, delicate curved cable on a row of very slender masts, like a rippling curtain of light tracing an S in the landscape from the near right to the upper left. Air lifts and separates the separate long panels of silk into a beautiful billowing rhythmic wave; the translucency and overlaps of the individual giant panels are visible, the bottom edges glide just above gravel. Strongly graphic rippling cast shadows, long, cool and rhythmic. Only one tiny visitor in dark indigo clothes underneath for scale. Camera from an elevated dune, looking slightly down across this breathtaking gesture. Off-white linen in raking golden light just after sunrise, creamy lunar sand, dark steel-blue mountains on the horizon; high pale almost white sky. Weather, silence and scale. Minimal audacious architectural editorial photograph, meticulous fabric and geological details, balanced soft desaturated print tones, subtle film grain. A real physical installation with believable gravity and supports in the wind. No artistic marks, no lettering, no border, no logo or type. No festival tents or vehicles, no buildings, no CGI gloss, no surreal floating objects.
+
+### 图 02　穿过纱幕　`windB.png`
+
+横版生成记录　·　1672 × 941　·　早期工作图 wind2.png
+
+Make a new photograph of this outdoor artwork. True landscape 16:9. Down on the ground looking side-on along one enormous rippling curtain of bleached white gauze suspended from poles in the Gobi desert. Dramatic new panoramic frame, from a few metres back. In the right third at x=70%, a single black silhouette of an adult woman walking away in a long charcoal coat is seen through two diaphanous layers of the cloth, at 23 percent picture height, quiet stride, lifted hem. The fine weave of the sunlit fabric seems to hold her there like an insect in amber. The wind raises the cloth from the sand in a long beautiful luminous diagonal to upper left, framing a slice of remote blue mountains. Only two slim taut lines securing the fabric extend out of frame. Most of the photograph is translucent sunlit silk, ephemeral, natural, with tonal variations like a traditional hand scroll on tissue. Lower 18% of image is a narrow strip of stony reddish sand with dark shadows and minute footprints. Strong unretouched light and deep photographic warmth, dry dust, delicate monochrome bone, honey and slate blue palette, lightly grainy 6x12 film. Incredibly simple. West China contemporary land art documentation. Something cinematic and profoundly human. Single full bleed photograph. No text.
+
+### 图 05　风口　`wind4.png`
+
+横版图版文本记录　·　1672 × 941　·　无附图记录
+
+Use case: photorealistic-natural. One full-bleed wide 16:9 landscape photograph for an art monograph. In a remote sand sea at the edge of the Gobi in western China at first radiance of dawn, looking across the slipface of a single unbroken curving dune. Wind lifting a long ghostly weightless stream of tiny white airborne sand grains from the lit ridge like an immense gauze curtain. Sand crest draws an S rising from the lower left to the upper right; crisp ivory and pale tan lit side against cool deep muted indigo shadow. Clear diagonal layers. Telephoto camera outside dust, strong contrast. The simplest possible land art minimalist photograph, real, rare, contemplative, no horizon or sky, no people, no structures or manmade objects. A new original composition. Quiet precision, rich photochemical print tones, impeccable detail. No text, no graphic overlays, no logos or border.
+
+### 图 06　布阵　`wind3.png`
+
+首轮生成记录　·　1536 × 1024　·　图 01　wind.png
+
+Use case: ads-marketing. Make a completely new photograph from this same desert project; same monumental line of individual white translucent fabric panels suspended from a long curving cable supported by dark slim masts. This time a GRAPHIC TRUE VERTICAL TOP DOWN AERIAL looking straight down, landscape format 3:2, no horizon. A spectacular abstract sine wave of billowing translucent ivory cloth traced in an S form across clean tan sand. Long razor-sharp grey-blue shadows projecting from the lit silk and masts diagonally, echoing the forms on rippled ground. A single tiny dark indigo visitor with a long shadow photographed directly overhead, and a thin trail of footprints approaching the installation for human scale. Very restrained natural warm palette, truly cinematic land art documentary photo like a study of lines and ink on paper. Impressively real details, no CG, no text or logos.
+
+### 图 07　白绢　`windD.png`
+
+横版生成记录　·　1672 × 941　·　无附图记录
+
+A wide 16:9 SILVER GELATIN BLACK AND WHITE photograph made from WITHIN the enormous white gauze sails of a land artwork in Dunhuang's desert. The whole frame edge to edge is a fold of semitransparent white SILK pulled taut by wind like a cresting wave, so close to the lens you can see the irregular warp and weft, minute fibres and a single frail line of stitched white hem that traces a sharp graphic curve like the ridge of a sand dune. Deep slate black shadow at left flowing across to a luminous, barely transparent warm-white billow at right. Only a pale suggestion of distant dark mountain contours visible through the silk. A little felt movement, but many fine fibres perfectly in focus. Photograph of a real installation, no artificial render quality, simple, quiet and abstract, an extreme low-angle fragment. Make a single formally extraordinary curve; silver tones that can be read as an empty desert dune or snow, not many busy folds of pattern. Bare almost-white into deepest ink blacks. Shadow and weave. No people, no poles, no other objects. No text, graphics, logo or mat. One seamless horizontal realistic photograph, not a drawing.
+
+### 图 08　夜幕　`windC.png`
+
+横版生成记录　·　1672 × 941　·　无附图记录
+
+Landscape 16:9, one immense minimalist documentary photograph. A small team has installed a single white fabric sculpture on the edge of the Gobi. Now night has fallen in western China. Viewed **straight-on from a long distance**, a solitary immense translucent rectangle of tissue-thin unbleached textile arcs in the wind, hung by two very thin dark pylons far apart at the top corners. It almost grazes the salt pan with its sagging, airborne lower edge; a warm hidden low light makes it glow softly like a lantern installed in an empty world. A tiny person in charcoal beside the very left pole for scale, the fabric is 16 metres tall. It occupies just the central 50% of the image width with very large areas of desolate negative space on either side and above. A few wrinkled golden folds against a deep cobalt blue sky with no stars. A long glimmer of the lantern touches the dark dry rippled clay on the ground. Thin silhouette of distant mountain ridges. This is a monumental work of contemporary land art, pure and dreamlike but physically tangible. The restraint and tonality of a real medium-format night photograph. Clean analog print. Dark shadows, almost black. No tents, no leads, no wires, no vehicles, no other lights, no extra objects, no text, no graphic design, no collage.
+
+### 图 09　散场　`windE.png`
+
+横版生成记录　·　1672 × 941　·　无附图记录
+
+A single wide 16:9 horizontal aerial fine-art landscape photograph made in the Gobi in Gansu on the silent morning after a land-art installation has been dismantled. The wind has already started to erase everything. Look directly down on an immense, very pale, almost paper-coloured field of sand, a study in ivory and low copper. About nineteen small round holes where the poles once were run in one very long, soft S-shaped calligraphic curve from the upper left to the bottom right. A single real track of footprints made by one person, each left then right, lightly visible crossing the S, and a small torn strip of transparent ivory silk half buried in sand catches the first low beam of dawn near the centre of the frame. The silk is cream-white muslin, an extraordinarily delicate soft translucent wisp less than one seventh the frame width. A long shallow sand ridge, delicate parallel wind ripples at a slight angle to the fading footprints, patches of flat luminous sand. Make the intervals between the holes very generous with shallow rims of sand catching on the leeward side. Entire frame is natural, a quiet and exquisite abstract image about the trace left behind, editorial film grain, aerial smooth realism. Almost monochrome parchment, oyster whites and cool blue-grey raking shadows. No poles left in the landscape. No people. No human-made paths or roads. No horizon, no sky, no graphics, no letters, no combination of panels. Horizontal 16:9.

@@ -1,0 +1,34 @@
+﻿ImageGen 图像生成记录
+只含图像生成部分，空间与纸品单独建模渲染。
+
+05　山月帖　／　望
+
+### 图 05　武夷　`tea4.png`
+
+横版图版文本记录　·　1672 × 941　·　无附图记录
+
+Use case: photorealistic-natural. One full-bleed wide 16:9 landscape photograph for an art monograph. An early autumn dawn mountain photograph in Wuyishan, Fujian. Extremely long telephoto compression of a sea of jagged dark red layered ridgelines of tea-covered mountain, reaching upward in three sharp peaks like a bas-relief, ancient pines just discernible at the edges. A single small extremely sharp circle of gold sun suspended just above mountain on the right of center in the muted copper-red dawn sky. Wet mist dissolving between the ridges creates delicate gradients from nearly black brown to rich dark cinnabar, pine silhouettes lower left. Real not illustrated. Sublime, majestic as if a Chinese landscape woodblock came to life. No temples, roofs, people or packaging. A new original composition. Quiet precision, rich photochemical print tones, impeccable detail. No text, no graphic overlays, no logos or border.
+
+### 图 06　焙火　`teaC.png`
+
+横版生成记录　·　1672 × 941　·　无附图记录
+
+An extremely refined horizontal 16:9 documentary photograph for an art journal. A dark traditional tea roasting room in Wuyishan seen obliquely, one huge hand-woven bamboo roasting basket in the near foreground filled with dark twisted dry Wuyi rock oolong leaves. Just the weathered hand and forearm of a Chinese tea roasting artisan in indigo work clothes at the top right, seen from the back of the hand, skimming the surface, releasing a small open spray of individual long black twisted tea leaves. A narrow shaft of low late-afternoon orange sunlight enters from a high window off frame to the left, trapping tiny flecks of tea dust, the hand and a section of woven basket in the light. Delicately freeze a few sharply resolved leaves in the air. The rest disappears into rich ink-like shadow. Trace of honest working heat, no exaggerated smoke or steam, no flames, no decoration. Earth and umber midtones, deep almost-black shadows, luminous edge of a knuckle and thin rim of gold. Humble tactile, poetic and direct. No face, just one adult hand with anatomically correct natural gestures. A sense of place, grain of silver halide film. Absolutely no text, no packaging, no watermark, no lettering, no graphic elements.
+
+### 图 07　注水　`tea3.png`
+
+首轮生成记录　·　1536 × 1024　·　早期工作图 tea.png
+
+Use case: ads-marketing. Reference photograph defines the real little black tea cup, tonal palette and lighting for this new editorial shot. New delicious cinematic detail, landscape 3:2 macro film still of amber Wuyi tea pouring in one precise luminous golden stream from above the frame into the same rough dark small ceramic tasting cup. Surface ripples, small fine champagne bubbles clinging to the rim. Capture that falling stream just before the cup is full, below rim; a luminous swirling sunset in that cup, focus on the surface. Nearly black oxblood red surroundings with one big softly out of focus golden moon disc reflection on the deep red in the background. Crop in close and low, telephoto intimate and real, rich restraint and calm. No packaging or person visible this time, no teapot, no handle, no splash explosion. No text anywhere. One full-bleed photograph.
+
+### 图 08　两盏　`teaD.png`
+
+横版生成记录　·　1672 × 941　·　无附图记录
+
+Single landscape 16:9 horizontal modern Chinese art photograph, made with a large format optical lens. The closing photograph of a series on Wuyi rock oolong and the moon. Two small handleless Chinese black Jian ware tea bowls side by side on an old dark oxblood lacquer table, slightly staggered, shot obliquely from just above, natural irregular iron glaze, almost black. One still full of glowing reddish amber tea, the other just drunk, a single fine bright circle of pooled tea in the bottom. Pooling side light casts a long black shadow across the table to right, almost sculptural. The soft light of a distant circular paper window is seen indirectly as a small pale moon floating in the fresh tea surface, with the tip of a pine branch reflected in it. A tiny irregular wet circular stain on the lacquer from a previous cup. Absolutely no other objects, no teapot, no leaves, no characters, no hands, no lettering, no graphics, no visible window or literal sky. Just two very ordinary ceramic cups small in frame within a field of deep burgundy. The intimacy of an object left behind after a family conversation, beautifully underexposed, resonant sepia on a fine dye-transfer print, atmospheric, real, imperfect. The subtle surface grain of faded lacquer should be visible in the small area touched by the light. Modern and restrained. Pure still photograph, without a border.
+
+### 图 09　回家　`teaE.png`
+
+横版生成记录　·　1672 × 941　·　无附图记录
+
+A single wide 16:9 Chinese photographic still, unposed and exceptionally quiet, the final image of a gallery book. A middle-aged Chinese woman has just returned home for mid-autumn, sitting beside her elderly Chinese mother, both in silhouette and seen from BEHIND at a very low wood tea table under the shadow of an old timber veranda in the Wuyi mountains of Fujian. Two human figures small in the right third of the wide frame, one dark haired and one grey haired with a low bun, two different silhouettes turned slightly to each other, the older woman leaning a little closer. Two tiny dark ceramic tea bowls, an iron kettle and a faint curling wisp of steam between them catch a blade of warm light. Their hands are naturally concealed below the low table edge or in shadow, no gestures, neither looking at camera. A small dark pine branch just enters the upper left. Outside, a generous sweep of distant layered steep, flat-topped Wuyi cliffs and misty tea fields at dusk. The real pale small round rising full moon hangs clear of a distant summit left of centre, about 3% of the width. A thin tender red glow between a muted blue-violet sky and the mountains, the silhouette of the veranda like ink. No scenic pavilion, no holiday decoration, no bright gift boxes, no lanterns. It feels like the last 4 seconds of a very personal, restrained art house film about coming home. Shot on a large format cinema camera with a faint analogue grain and luminous shadow detail. Almost two thirds negative space. Horizontal 16:9, no words or text, no graphics, no brand logos.

@@ -1,0 +1,46 @@
+﻿ImageGen 图像生成记录
+只含图像生成部分，空间与纸品单独建模渲染。
+
+03　桂时　／　一枝桂
+
+### 图 01　桂时　`scentB.png`
+
+横版生成记录　·　1672 × 941　·　早期工作图 scent2.png
+
+Re-photograph exactly this MOSSEN perfume in a new WIDE HORIZONTAL 16:9 landscape photograph. A very quiet tactile Chinese fragrance campaign art directed for a prestigious art journal. Same exact flat asymmetric wood stopper and transparent perfume glass shape, amber-tinted straw, preserve the actual tiny black lettering MOSSEN on the glass. The bottle stands upright nearly whole at x=63% in this very pared-back composition, fills 57% of height. Quiet still life with only a couple of real 4 petal golden osmanthus blossoms nestled beside the bottle on rough, pitted pale grey travertine. A tilted plane of dark wall behind with the projected sunlit shadow of an unseen osmanthus branch leaking into left edge. Late autumn sun low and grazing through the perfume creates one tangible luminous pool of syrupy optical caustics and angular reflected fragments projected toward the camera, clearly readable bottle. Hazy pearlescent cool gray in the shadows, rich gold in the speculars. Architectural in the manner of a gallery installation, subtle analogue grain and optical realism, humble imperfections, strange beauty. Absolutely no graphic, text, lettering or branding other than on the actual physical bottle. Single seamless WIDE photo, no frame, no collage.
+
+### 图 02　桂花淡香精　`scent.png`
+
+首轮生成记录　·　1448 × 1086　·　无附图记录
+
+Use case: product-mockup. One 4:3 horizontal medium-format still life for an independent luxury Chinese perfume house, photoreal in-camera optical glass, composition like contemporary art. No added text. Product: one heavy thick-walled upright bottle of eau de parfum shaped like a low rounded rectangular river pebble with a flat base, luminous transparent slightly pale celadon glass, filled with light straw perfume. Small neck in brushed brass, and dramatic asymmetric sculpted dark walnut cap shaped like a smooth flattened skipping stone resting horizontally. Single clear crisp small word "MOSSEN" in refined widely tracked black plain uppercase serif letters printed centered on the glass. Absolutely no other copy. Bottle at x54% y53% and occupies 57 percent frame HEIGHT including the cap, seen nearly frontally. It rests in a shallow sheet of real water on a gently inclined glossy near-black mossy basalt ledge. A few tiny golden orange osmanthus blossoms lie in water up against the bottle. Behind it: one out-of-focus branch with tiny osmanthus clusters and deep olive leaves, gust of rainy air. Extraordinary sharp shaft of late afternoon side sun through dense green shade fills the glass with almost electric citrus-chartreuse and projects a rippling bright caustic, rich near-black green shifting to smoky olive in background. Sparse falling water droplets caught in the shaft. Exquisite real microdetails, nuanced highlights, editorial beauty campaign. No clutter, no rocks floating, no lotus, no mist machine, no artificial glow, no plastic or 3D look, no branding save the exact word on the bottle, no watermark.
+
+### 图 05　院子　`scentE.png`
+
+横版生成记录　·　1672 × 941　·　无附图记录
+
+Single 16:9 horizontal photograph for a fine art book about the scent of osmanthus. The late autumn sun has filled a very old, narrow Jiangnan courtyard just beyond West Lake in Hangzhou. From deep shadow we look through a dark rectangular timber threshold to a limewashed wall and the bent trunk of a real ancient sweet osmanthus tree. Rich masses of its tiny ochre blossoms, tiny buds in clusters between sober green leaves; much of the crown extends above and out of frame. A handful of the small pale orange florets have fallen from the branches, fine confetti caught in the narrow beam of raking light in front of a dark wall. The earth and worn stone flags below have been dusted saffron. Very slight movement in a washed cotton off-white shirt drying on one bamboo rail at the far right. An exquisitely precise, almost abstract photograph about a morning that cannot be bottled. Natural ancient plaster, cinematic human absence, shadows cover more than half the frame, the rest a study in fine leaf shadows, afternoon ochre and rich dark olive; thin hanging dust in the light, the tactility of 120 film and restrained highlight bloom, no digital polish. Subtle Chinese domestic architecture, no curved gate, no red lanterns, no tourist scenery, no people, no typography, no packaging, no montage. Horizontal.
+
+### 图 06　露水　`scent3.png`
+
+首轮生成记录　·　1536 × 1024　·　图 02　scent.png
+
+Use case: ads-marketing. Reference is the palette and lighting for our fragrance. Change the subject. An entirely new companion still life with NO product visible. A sensory extreme macro photograph in 3:2 horizontal landscape format. A single small cluster of tiny orange four-petalled osmanthus blossoms in side view on a slim real stem and one glossy, deep green leaf tipped with a single perfect sharply focused water droplet. A miniature inverted reflection inside the droplet. Side lit by a slice of late golden sunshine after rain, dark olive background with soft unfocused citrine bokeh. Distillation, intense detail in petal texture, poetic scale, cinematic. Exquisite real macro lens, authentic Asian flora, almost abstract, atmospheric and spare. No bottle. No text. No clutter or graphic flourishes.
+
+### 图 07　纸上　`scent4.png`
+
+横版图版文本记录　·　1672 × 941　·　无附图记录
+
+Use case: photorealistic-natural. One full-bleed wide 16:9 landscape photograph for an art monograph. A delicate osmanthus twig with tiny orange FOUR PETAL blossoms pressed almost against cream translucent handmade Chinese rice paper, seen in silhouette THROUGH the translucent paper as the sun passes through it. Part of the twig touches so its leaves are a sharp fine deep olive green in that spot, other parts dissolve softly in delicious warm soft focus, faint orange blossoms visible. One botanical diagonal rising from lower left to top centre. Only three loose sharply defined orange florets stuck to the face of the paper on right. Almost abstract, poetic photographic study on the cusp of touch and absence. No product or bottle. A new original composition. Quiet precision, rich photochemical print tones, impeccable detail. No text, no graphic overlays, no logos or border.
+
+### 图 08　衣领　`scentD.png`
+
+横版生成记录　·　1672 × 941　·　无附图记录
+
+A real, intimate scent memory. 16:9 single wide landscape fine art editorial photograph for a high-end Chinese artist's book. The nape of the neck and slight shoulder of an elegant 30-year-old East Asian woman in a beautifully textured oatmeal linen shirt seen from behind, black hair pinned casually up, a few loose strands. Her neck and black hair occupy the left half. On the collar, JUST ONE tiny golden osmanthus blossom. There is a very faded projected play of leaf shadows across her shoulder. In the right three fifths of frame the translucent osmanthus tree garden in the distance turns into soft out-of-focus golden olive and warm ivory, full of dust in the sun. A few backlit hairs. Skin shows natural fine pores and tiny freckles; NOT fashion retouching, truthful. The breeze and warmth are almost touchable. Intimate 85mm lens wide open, deep shadows, natural amber afternoon light with cool background shade. Strong dark hair mass against backlight. No perfume bottle, no type, no graphics, no jewellery, no cosmetics. No recognizable face. A quiet cinematic fragment, sensual yet completely ordinary and candid, horizontal film print, not front-facing. 
+
+### 图 09　涟漪　`scentC.png`
+
+横版生成记录　·　1672 × 941　·　无附图记录
+
+A lush tactile horizontal 16:9 silver gelatin style COLOR photograph, extremely restrained fine-art perfume editorial, no products visible, no words, just one composition. Take a photographer's loupe to the most intimate confluence of light, water and fallen golden osmanthus on the wet black paving of a garden in Hangzhou in autumn. Straight down, almost abstract. Near-black ink green water occupies most of the frame with a hazy, shimmering reflection of a soft gilt sky broken up by a huge spreading circular ripple near the left third. A loose silent golden constellation of minute REAL four-petalled golden osmanthus, each only three millimetres, wet and clinging to a broad dark grey basal stone edge that cuts diagonally into the pool from the right. Three joined blossoms afloat within a ring to the left. Wind-blurred reflection of osmanthus leaves in the water. Tactile silvery dapples. No lily pads, no lotus, no yellow daisies, no pink, no bright green, no frogs, no writing. Modern Chinese artistry. Delicate, minimal image, near-black naturally exposed shadows. One stunning photograph for a quiet pause between commercial frames, high-end 35mm grain. Full bleed wide.

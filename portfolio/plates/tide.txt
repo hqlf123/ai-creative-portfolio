@@ -1,0 +1,46 @@
+﻿ImageGen 图像生成记录
+只含图像生成部分，空间与纸品单独建模渲染。
+
+01　潮隙　／　潮线
+
+### 图 01　潮隙　`sea.png`
+
+首轮生成记录　·　1672 × 941　·　无附图记录
+
+Use case: ads-marketing. One full bleed wide 16:9 landscape photograph, no text or graphics. The opening photograph of a fictional small architecture hotel on the storm-washed Fujian coast of China. An unforgettable, quiet, believable moment. At blue hour the tide comes in. Seen from a crag at human height across a little brackish inlet, a single extremely long low modernist pavilion of roughly coursed cool grey local granite masonry runs horizontally into the sea from the right, a thin chalk grey flat slab roof. Its long recessed ribbon of oak-framed glass windows glows with a very muted honey light. A massive solid end wall. A single tiny person in a vermilion raincoat walking on the low stone causeway just left of the hotel, above high water. Black barnacled granite boulders with patches of pale lichen and pools fill the bottom edge, wave froth curled around rocks, a path of reflected light. Offshore vague sea stacks almost disappear in mineral blue fog. Immense restrained negative space of pearly blue-grey cloud and water upper left, shadows vivid ink; building sits at 60 percent height from top, long and low and unmistakable, readable in the middle distance. Nuanced, tactile, silver halide, understated, high-end independent architecture editorial photography, extraordinary tonal gradation and tiny weathered details. No copy of existing works, no logos, no signs, no typography, no illustration, no overt CGI, no surreal elements, no HDR, no sunlight or stars, no other buildings.
+
+### 图 02　海景客房　`seaB.png`
+
+横版生成记录　·　1672 × 941　·　早期工作图 sea2.png
+
+Create one borderless cinematic HORIZONTAL WIDE 16:9 large-format photograph for a fine art journal double page spread. The supplied picture is the reference for continuity of the hotel room, the dark sweater of the same seated adult, the paper lamp, the small red raincoat and the rain. Re-stage this room as a NEW, much wider shot from further back with a rectilinear 34mm lens, architectural image making at the level of an international biennale. Floor-to-ceiling single panoramic picture window with impossibly beautiful but believable cold, stormy breaking waves on wet lava rocks on the Fujian coast, distant mist folded around a rocky island. The window spans nearly the FULL WIDTH, corroded deep reveals at the sides. The seated adult guest seen from behind must remain small, alone at the left third, in charcoal wool, on the deep continuous sill. At the right edge a single glowing rice-paper lamp against rugged stone and a wet rust-red rain jacket on the stool. Keep the middle of the frame clear for the sea. Slender line of light reflected in the cool wet glass. Edge of rumpled raw linen sheets catching stray light in the lower-right foreground. Make the contrast between dark wood and silvery blue salt water palpable. Pensive, lived-in, precise. Delicate realistic material imperfections, analog midtone grain. No decorative items, signage, words, watermarks, bars, frames, panels or collage. Native horizontal landscape format.
+
+### 图 05　海面　`seaE.png`
+
+横版生成记录　·　1672 × 941　·　无附图记录
+
+A horizontal widescreen 16:9 large format film photograph made from a low rocky point on the Fujian Coast on the East China Sea, blue hour just before the typhoon has passed, a still strange luminous break after a heavy downpour. Straight out to sea from a small island. The horizon of the open sea passes exactly through the centre height of the frame, even and perfectly level, the lower half an expanse of wind-ruffled grey blue ocean. One dramatic steep Chinese dark granite islet stands near the LEFT quarter of the frame, silhouettes of a faint far island in the rain to the right and nothing else. Tiny white ruffles of waves break into the foot of the rock over a dark choppy slate sea. Near foreground two fragments of glistening wet dark basalt, a half second long exposure of whitewater against them, white spume in subtle streaks only along the very bottom tenth of the frame. In the far distance below the clouds a very thin band of oyster-light silvery azure; the grey blue thunderhead takes the top half with soft distinct veils of rain descending at the far right. A restrained painterly photoreal, meditative shot in subdued blue silver, beautiful silver halide grain, strong detail without excessive contrast. The grandeur of a contemporary landscape photo in a museum exhibition. No sun, no orange, no buildings, no people, no land in the front except very bottom, no text. A single horizontal view.
+
+### 图 06　堤　`sea4.png`
+
+横版图版文本记录　·　1672 × 941　·　无附图记录
+
+Use case: photorealistic-natural. One full-bleed wide 16:9 landscape photograph for an art monograph. Fujian coast on a blue rainy evening. Straight down aerial view from thirty metres above the shore, almost abstract vertical plan. A wet slender hand-laid dark granite causeway traces a diagonal slash from lower right to upper left through immense luminous desaturated slate-blue waves with white lace foam breaking across its sides, rough reefs barely visible below brackish water. Exactly ONE absolutely tiny figure wearing a scarlet raincoat walking across the causeway at its one-third point. No handrail, no buildings or horizon. Human vulnerability at the edge of land. A new original composition. Quiet precision, rich photochemical print tones, impeccable detail. No text, no graphic overlays, no logos or border.
+
+### 图 07　廊下　`seaC.png`
+
+横版生成记录　·　1672 × 941　·　无附图记录
+
+16:9 horizontal single photograph. A one-storey hotel on a reef off the East China Sea at dusk, seen from inside an open stone passage with rain sweeping into the building. An extremely carefully considered architectural photograph with a painterly atmosphere. Stand dead level at chest height under a massive dark board-marked concrete ceiling. A long slender strip of warm amber light in the seam between a weathered granite wall on the left and the wet floor guides the eye to a very small opening to the slate-blue sea just left of centre. On the right side, monolithic columns disappear into deepest charcoal shadow. At the far end a single twenty-something traveller in a burnt-red long raincoat, back to us, stands quietly, very small in the frame with a red reflection stretching across the rainwater on the natural slate floor. Outside the weather is violent, surf hits black rocks in a spray of white, storm crossing an island. Within it is quiet and very dark. Almost abstract severe horizontal shadow, one moving moment. Coastal Chinese modernism, 35mm tilt shift lens, asymmetry, rich blacks, real salt blooming, subdued not HDR, slight grain, wet light carrying quiet hospitality. Absolutely no signs, no text, no other people, no graphics, no montage.
+
+### 图 08　窗边　`sea3.png`
+
+首轮生成记录　·　1536 × 1024　·　图 01　sea.png
+
+Use case: ads-marketing. Supporting editorial photograph, new close detail in the same hospitality campaign. Reference photo sets geography, lighting and palette. One quiet landscape 3:2 horizontal cinematic image. At a window of the inn facing out to sea, extreme close-up on a small pool of amber light on a richly worn dark oak window seat. In this pool one local speckled off-white handmade ceramic tea bowl filled with pale amber tea with a delicate wisp of steam. One small beautiful natural spiralling seashell placed beside it by the guest. Through the glass that has rain running down it, blurred but unmistakeable crashing surf and dark island in the cool periwinkle predawn haze beyond. One blurred vertical oak frame far left. Poetic, slightly melancholy, authentic contemplative analog photograph with gentle film grain and soft rolloff, extreme shallow depth of field. Spare composition. No teapot, no people, no typography, no logo, no second cup, no fuss.
+
+### 图 09　灯影　`seaD.png`
+
+横版生成记录　·　1672 × 941　·　无附图记录
+
+One wide 16:9 landscape photograph. A visual elegy for a one-storey guesthouse on the rocky coast of Fujian. The image is 94 percent deep storm-blue seawater almost black, seen from almost vertically above in a quiet harbour. An ethereal long, irregular, broken reflection of six narrow illuminated guesthouse windows runs horizontally across the whole frame on the water, receding in size towards the right and turning from vivid tungsten orange at left to dim rose and ivory at right, in the upper third. Thick folds and ridges of water stretch the reflected windows down the frame, articulated like broken columns of gold calligraphy but entirely abstract. A few scattered tiny spiralling patches of sea foam. Wavelets catch blue skylight. Absolutely no horizon, no ships, no people, no architecture seen directly, no hard shapes, no floating objects, no dunes, no sky in frame. Understatement. Many different depths of cold, deep blue. Make the motion of real salt water tangible. Slow 1/15 shutter with crisp detail where water is still, fine analog colour grain like a contemporary colour art print. An arresting art photograph found in a retrospective book. No title or text. No illustration.

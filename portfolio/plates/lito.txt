@@ -1,0 +1,46 @@
+﻿ImageGen 图像生成记录
+只含图像生成部分，空间与纸品单独建模渲染。
+
+02　砾光 S6　／　赤岩
+
+### 图 01　砾光 S6　`car.png`
+
+首轮生成记录　·　1672 × 941　·　无附图记录
+
+Use case: ads-marketing. Create an original high-end cinematic CAR LAUNCH print ad photograph without type, 16:9 wide landscape full bleed. HERO: one elegant original Chinese electric shooting brake grand tourer, pale liquid brushed silver grey metallic paint, extra long graceful fastback wagon silhouette, black panoramic roof, trimless side glass, flush door handles, thin red horizontal taillight with TWO short vertical red cuts per side, aero wheels with 5 thick flat machined petals and dark recesses. No branding, zero letters, no license text. Seen in a low rear three-quarter view, racing towards the right, unmistakable rear and left flank. Car is crisp, occupies about 48% of frame width, centered just to the right at x60% y64%. Wheels show real rotation. The location is an empty strip of unmarked pale tarmac slicing through vast ancient wind-eroded rusty vermilion sandstone mesas of northwestern China. Hard side light at sunset catches silver edge and rock. Background is dominated by an immense single sculptural diagonal red-orange striated sandstone slope, with a narrow wedge of cool pale dusty sky. Deep burnt umber shadows left. A blur of sunlit russet grit on the near road shoulder along the bottom from side tracking camera. An almost abstract field of glowing sienna rock behind a cool silver object. Realistic terrain, clean optics, exquisite contact shadows, no magic. A confident art directed international campaign shot on 75mm film, unapologetically photographic; controlled saturation, restrained contrast, tactile grain. No added lettering, watermarks, overlays, no lane markings or signage, no extra cars or people, no cyberpunk, no stock CGI look.
+
+### 图 02　侧影　`carC.png`
+
+横版生成记录　·　1672 × 941　·　图 01　car.png
+
+Rephotograph THE EXACT SAME metallic silver shooting brake EV, same long shape, length ratios, same windows, blade rims, NO branding or badges. NEW angle, single WIDE LANDSCAPE 16:9 art photograph for the closing spread of a prestigious auto editorial. A straight side-on low view at hub height of the car parked facing LEFT on a thin ridge of iron red road at dusk. The entire vehicle, visually on the centre left of frame, silhouette spans about 40 percent of frame width, gleaming like a hand-polished titanium sculpture, intricate, slight warm glow inside, tiny rear light illuminated red. It is absolutely still. Monumental dark China Danxia sandstone range beyond sinks into layers of muted maroon, dusty cobalt blue and pale silver twilight haze, a tiny soft white moon, last natural twilight. Lower third of frame: long shadows on a dark still rain puddle on the road with an almost perfectly legible delicate and slightly rippling reflection of the same car, black volcanic gravel in foreground. Realistic contact shadows. Mood of solitude and long-distance driving, restraint and stillness, medium format precision, clean highlights, analogue tooth. No vegetation, people or buildings or contrived effects. No text. No graphic design.
+
+### 图 05　山路　`carB.png`
+
+横版生成记录　·　1672 × 941　·　图 01　car.png
+
+Produce a new horizontal 16:9 full-bleed photograph from a high oblique aerial perspective, a major museum wall work that can be used for a very elegant performance car double page spread. Use supplied picture solely to match identity of the small vehicle precisely: the same fluid long silver electric shooting brake, black glass panoramic roof, continuous narrow red tail light and little pairs of red slashes at the ends. Now tell the story at immense geographic scale. A single ribbon of charcoal asphalt crosses the whole frame through intricately pleated iron red hills like the west of China. One large strong S/hairpin bend traces an elegant arc across jagged impasto ridges, graphic dark fissures and the exposed single sloping stripe of pale mineral. The ONE silver car is actually on that road, not too small to distinguish (roughly 6-8 percent of frame width), near the right third, its long shadow dark behind it. Texture and grain of sandstone form an almost abstract dry ocean in late slanting sunlight. No sky, no skyscrapers, no other cars, no vegetation, no exaggerated orange filter, no vertical elements. Sharp editorial medium-format realism, not a travel poster. Full frame horizontally composed, horizontal aspect ratio 16:9. Zero words, graphics, logos, borders or watermarks.
+
+### 图 06　岩面　`car4.png`
+
+横版图版文本记录　·　1672 × 941　·　无附图记录
+
+Use case: photorealistic-natural. One full-bleed wide 16:9 landscape photograph for an art monograph. A landscape that could be mistaken for brushed metal. An ultra long lens isolates steep wind-eroded layers of sienna sandstone in northwest China from very close range. JUST sinuous bands of fine rust vermilion and oxblood red geology, plunging diagonally from top right through center to bottom left, one extremely thin continuous stratum of pale silvery-white mineral glows brightly under grazing orange late sun. Almost black negative space in cleft at lower right. Unthinkably detailed mineral textures. No sky, no car, no humans. Tactile and abstract. A new original composition. Quiet precision, rich photochemical print tones, impeccable detail. No text, no graphic overlays, no logos or border.
+
+### 图 07　后视镜　`carE.png`
+
+横版生成记录　·　1672 × 941　·　无附图记录
+
+Produce a single horizontal widescreen 16:9 museum-quality automotive photograph from the passenger seat INSIDE a refined electric shooting brake driving in a Chinese red sandstone landscape at twilight. An intimate cinematic cutaway of just the side mirror viewed from inside in extraordinarily deep charcoal shadows. In the side mirror, a narrow perfect shard of the late light on the red Danxia mountains and the quiet sinuous asphalt behind disappearing into a notch. The entire image is about a clever composition in russet, black and fire, the formal resonance of an infinity road and a precise curve of hand-stitched graphite nappa. The single modern low-profile blade of an exterior wing mirror in burnt silver car paint sits just to the right of centre. The side window outside the mirror is an almost ABSTRACT streak of motion-blurred red layered canyon, finely graduated, darkening towards the upper edge, with the diagonal charcoal window sill a tactile foreground. The distant reflection is in the plane of focus. Brushed aluminium hairline, walnut dark, warm bouncing light, angular design, believable reflected horizon and optics, one tiny gleam at the edge of the rim, velvety blacks, restrained real grain. Quiet fine art travel photograph from a 65 mm cine lens. No lettering or logo of any kind, no roadsigns, no fine print on the mirror, no additional cars, no faces, no hands, no driver, no steering wheel, no dashboard or UI. Horizontal landscape frame.
+
+### 图 08　车尾　`car3.png`
+
+首轮生成记录　·　1536 × 1024　·　图 01　car.png
+
+Use case: identity-preserve. Input image 1 is the defining car reference. Photograph a new art-directed extreme close up 3:2 landscape frame, full bleed. The same precise silver shooting brake car from the reference is now parked. View along the left rear quarter from only 60 centimeters away. Main subject is one corner of the rear red taillamp with EXACT signature: thin red horizontal glowing bar and two small separate vertical red slanted slits hanging underneath that bar like a pause symbol on the left rear, detailed black lens housing. The light and a small part of the rear pillar and sweeping rear fender fill the image, brilliant highlights and liquid ribbons of red layered desert cliffs reflected in luminous brushed silver paint. Ultra-clean layered optics of the LED. Focus on light, minimal landscape outside the frame. Early dusk. Cinematic telephoto, tactile precision, premium photographic, no other car, no badge, no type, no additional letters or overlay.
+
+### 图 09　暮色　`carD.png`
+
+横版生成记录　·　1672 × 941　·　图 01　car.png
+
+Re-photograph the same silver shooting brake in the red sandstone hills of Gansu. The very last photograph of a road trip, WIDE LANDSCAPE 16:9. A poetic, experiential long-exposure colour photograph by an artist. From high on the side of a nearly black cliff we see the barely discernible black graphite road appear on the far left of a gorge and form one sweeping hairpin around an island of scree, suddenly running diagonally toward us, then falling out of frame at bottom right. A single thread of glowing vermilion afterlight from the tail lights of the passing car has traced an elegantly tapered arc through the dark gorge, a subtle cluster of red light at the far end, very small. No car clearly resolved. Only the faintest monochrome red rock contours are visible. The sky is NOT visible. Beautiful black warm photographic shadows with hints of slate and dusk indigo, dusty plum shadows, genuine soft halation on the thin red light trace, barely there film tooth. Minimal, pure graphic power, the composition of an abstract ink gesture with the tactile geology of a real photograph. Only one road, single trail of red light. No white lights. No town lights. No gimmicky neon, no graphic elements or text.

@@ -1,0 +1,46 @@
+﻿ImageGen 图像生成记录
+只含图像生成部分，空间与纸品单独建模渲染。
+
+04　折径　／　迎风面
+
+### 图 01　折径　`shellD.png`
+
+横版生成记录　·　1672 × 941　·　早期工作图 shell.png
+
+New 16:9 horizontal landscape key visual for this professional female trail runner campaign. Re-shoot a split second before the provided image. Closely retain the same adult Chinese woman in side profile, with her vermilion weatherproof hood raised over black hair, black cord toggle by the ear, and single black front zip. It is very important to correct the shape of the jacket: It is a taut, fitted, correctly tailored high performance jacket, ONE arm each side, plain seamless back with nothing hanging from it. NO cape, no ribbons, no scarf, no loose cloth, no trailing fabric. Low planted waist-level 40mm sports photography, strikingly sculptural light. The athlete at the right has just crested a ledge, leans forward hard, sprinting to the LEFT in diagonal rain. A convincing athletic pose, her farther arm pumping in front and near elbow sharply bent behind as she drives the near knee upwards. Black lightweight hiking trousers. Hair wet, real micro-detail of water on scarlet textile, authentic raw face, the tension, cold breath, and light beneath the storm cloud. Leave the left third empty and dark, painterly mist hanging on a southern Chinese ridge in the distance. Cool greys and pine black, vermilion unbranded shell. Crisp body and face with droplets frozen against dark cloud, wind streaks in foreground. Horizontal single image, no logos, no letters or graphic elements, no overlay. Detailed hero athlete portrait, emotional not glamorised.
+
+### 图 02　雨中的轻壳　`shell3.png`
+
+首轮生成记录　·　1536 × 1024　·　早期工作图 shell.png
+
+Use case: identity-preserve. An extreme macro landscape photograph 3:2 of the exact same rain-slick orange hooded jacket as supplied. Hero is the real tactile ripstop grid texture, a precision taped seam, black elastic drawcord running through a single simple tiny black spring toggle at the hood edge, and bright silver water beads running over folds of red-orange fabric, lit from behind. Fill the entire photograph with diagonal composition and shallow depth. High-end athletic campaign detail. Out-of-focus deep blue-green misty mountain at one far edge, rest frame is all red-orange. No person/skin, no hand. Macro detail must look completely real. No logos, no text, no pattern other than fine tiny woven ripstop texture.
+
+### 图 05　路标　`shellF.png`
+
+横版生成记录　·　1672 × 941　·　无附图记录
+
+One dramatic wide landscape 16:9 image. A storm has emptied the high ridge of a steep mountain in southwest China. A rugged and very worn series of very narrow stone trail steps, cut in dark, glistening wet phyllite, is seen looking UP the slope from just above a stone tread. The small path climbs on a strange exhilarating diagonal from lower right to upper left and disappears into a drifting band of silver fog. In the middle distance to the left a single narrow torn vermilion race marker, tied to the tip of a bare woody stem by the path, lashes horizontally in the wind, in sharp focus. It is the only colour in the frame, a very small exclamation of orange red. Shadow-dark rough rock, a few tufts of grey alpine winter grass pressed over in the wind, the ghost of the next crag in mist. Only a small slash of bright overcast sky high to the left. Poetic and legible composition, a sliver of light skims the slippery stair edges. Wet earth, honest cold texture. A dark moody mountain photo for a gallery folio, seriously art directed, printed shadow detail, ink and lead-grey with a cool green tinge, near-abstract in effect. NO person, NO trail runner, no letters, no text, no words, no graphic marks, no signs, no railings, no additional flags, no construction. Single horizontal photograph.
+
+### 图 06　疾行　`shell4.png`
+
+横版图版文本记录　·　1672 × 941　·　无附图记录
+
+Use case: photorealistic-natural. One full-bleed wide 16:9 landscape photograph for an art monograph. An almost expressionist long exposure landscape photograph of gusts of wind racing through shoulder high ochre and deep jade silver grass on a green mountain ridge of Sichuan. A single athletic adult East Asian woman in a vivid vermilion orange hooded shell jacket and black trousers passing right to LEFT low in frame left of centre, a tiny orange stroke in the landscape, half hidden like a memory. A visceral pan creating horizontal motion trails across grass and the runner. Jagged wet slate mountains loom in rolling mists above in pale silver luminous grey. Bold and subtle analog sports art photograph, no other people. A new original composition. Quiet precision, rich photochemical print tones, impeccable detail. No text, no graphic overlays, no logos or border.
+
+### 图 07　水声　`shellB.png`
+
+横版生成记录　·　1672 × 941　·　早期工作图 shell2.png
+
+Create a different, widescreen 16:9 landscape outdoor editorial photograph, this same adult Chinese athlete and exact bright vermilion red hooded rain shell and black long running tights, no backpack. A very lateral distanced 200mm telephoto position from a DIFFERENT ridge looking across. The tiny athlete at x=38% in side view sprinting to the right on a rising line of wet nearly-black bare rock and windswept reeds at the bottom fifth of the image. Their silhouette is no more than 10% of picture height. Powerful horizontal composition, incredible realistic outdoor photography after a storm. The background fills with a close single extraordinary vertical curtain of falling white water against the dark fluted gneiss cliffs in the mountains, blurred by sheets of diagonal rain. Spray drifting across the figure for atmospheric depth. Muted blue grey and green black, one vermilion figure, the spray is bright as unbleached rice paper. Texture and stance of a real well-documented elite trail run, staggering scale, editorial fine art photograph with a decisive moment, light passing through water, no sky in frame. Natural imperfections, grain, no digital HDR, no logos or letters, no graphic design, no multiple panels. One photograph, horizontal.
+
+### 图 08　换气　`shellC.png`
+
+横版生成记录　·　1672 × 941　·　早期工作图 shell.png
+
+Photograph the very same Chinese adult female trail runner after racing the ridge. Closely match model, same wet strands and hood, simple bright vermilion-red hooded technical rain jacket, black central zipper like the reference. New view. A landscape 16:9 hand-held sports portrait by a world-class photographer, the raw, unguarded moment she has just stopped on a wild summit above a sea of cloud. Tight low-angle 85mm close-up looking up, her face three-quarter frontal turned slightly to the right on left half of frame, we see the visible tension in her jaw, lips slightly parted, eyes shut to catch her breath, a raindrop hanging from her chin. Backlit mist and strong sea-blue green black peaks in distant extreme bokeh. Strong wind pulls fine droplets from her face and sunlight refracts on a few water beads on the red hood and her damp hair against her cheek. Soft cold daylight with a pale rim. A highly specific intimate sports documentary moment, subtle skin textures, real pores, no beauty retouching, imperfect color negative. Only head and shoulders, hands entirely out of frame, no scarf or cape and no extra fabric, structured hood, no overstatement. Raw athletic power, minimal palette. One landscape photo. NO TYPE or graphics or logos.
+
+### 图 09　倒影　`shellE.png`
+
+横版生成记录　·　1672 × 941　·　无附图记录
+
+A single landscape 16:9 NEARLY ABSTRACT fine-art mountain photograph. Only a thin clear puddle occupying the shallow crevice of a large cracked wet slate slab in a misty high Chinese mountain pass, seen in very close view from just above. A fleeting reflection of one adult Chinese trail runner wearing a taut vivid vermilion rain jacket and black pants crosses over the pool. We see ONLY her UPSIDE DOWN reflection in the dark water and two or three accents of red; her actual body is entirely off frame. Wind breaks her reflection into an almost abstract ribbon of burnt scarlet in motion under luminous silver grey sky and ink dark distant ridge line, small tight concentric rings from the cold rain. In focus the graphite-black shale mineral edges, slick black water, a few real droplets, sparse boreal alpine grass, one tiny fragment of straw, exquisite accuracy. Pale silver cool cyan highlights against inky cool dark field. Think of the last image of a gallery show, enigmatic and observed, unretouched analog grain, rich and tactile. No garment on the ground, no other figure, no shoes in frame, no bright sky outside the reflection. A single horizontal 16:9 frame. No letters, no logos, no split or border.
