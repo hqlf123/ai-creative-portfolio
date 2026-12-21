@@ -19,7 +19,7 @@ const archive = [
     "group": "小米澎程",
     "title": "早春晴朗 · Flower × 小米澎程汽车",
     "desc": "Flower 加班后带着行李和萨摩耶出发。跟着她上车，镜头从后备厢移到座舱，看同一排座椅怎样从办公切换到休息。",
-    "cover": "early-spring-xiaomi-pengcheng-poster.jpg",
+    "cover": "early-spring-cabin.jpg",
     "src": "early-spring-xiaomi-pengcheng.mp4",
     "duration": 277
   },
