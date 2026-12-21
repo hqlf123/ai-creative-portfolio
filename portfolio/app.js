@@ -101,7 +101,9 @@ $('#expand').onclick=()=>{expanded=!expanded;renderLab();if(!expanded)$('#lab').
 renderLab();renderGrid()
 const picture=(im,t)=>`<figure><a href="${im.src}" class="photo" aria-label="放大查看${im.caption||t}"><img loading="lazy" alt="${im.caption||t}" src="${im.src}" ${im.width?'width="'+im.width+'" height="'+im.height+'"':''}></a>${im.caption?'<figcaption>'+im.caption+'</figcaption>':''}</figure>`
 const steps=s=>'<ol class="flow">'+s.map((a,i)=>'<li><span>'+pad(i+1)+'</span><div>'+(a.title?'<b>'+a.title+'</b>':'')+'<p>'+(a.text||a)+'</p></div></li>').join('')+'</ol>'
-function display(html){box.innerHTML=html;if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
+let unloadPlayer
+function resetPlayer(){unloadPlayer?.();unloadPlayer=null}
+function display(html){resetPlayer();box.innerHTML=html;if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
 async function copyContent(text,el,target){
  const label=el.textContent
  try{await navigator.clipboard.writeText(text);el.textContent='已复制';setTimeout(()=>el.textContent=label,1600)}
@@ -110,12 +112,27 @@ async function copyContent(text,el,target){
 function copy(){copyContent($('#prompt').textContent,$('#copy'),$('#prompt'))}
 function videoHtml(x){
  const v=x.videos[0]
- return `<div class="player"><video controls playsinline preload="metadata" aria-label="${x.title}" src="${v.src}" poster="${assetURL(v.poster)}"></video></div>
+ const streamed=typeof streamFor==='function'&&streamFor(v.src)
+ return `<div class="player"><video controls playsinline preload="metadata" aria-label="${x.title}" ${streamed?'data-src':'src'}="${v.src}" poster="${assetURL(v.poster)}"></video><span class="film-status" role="status" hidden></span></div>
  <div class="versions">${x.videos.map((v,i)=>`<button data-track="${i}" aria-pressed="${i===0}">${v.title===x.title?'完整成片':v.title}　${v.duration}</button>`).join('')}<a id="raw" href="${v.src}" target="_blank" rel="noopener">原比例播放 ${outward}</a></div>`
 }
 function mediaControls(x,mode){
  let video=box.querySelector('video')
  if(!video)return
+ const status=box.querySelector('.film-status')
+ let pending
+ function hideWait(){clearTimeout(pending);status.hidden=true}
+ function buffering(){
+  hideWait()
+  pending=setTimeout(()=>{
+   if(!video.isConnected||video.readyState>=3||video.paused)return
+   status.textContent='正在缓冲　'+formatTime(video.currentTime);status.hidden=false
+  },550)
+ }
+ for(const event of ['play','seeking','waiting'])video.addEventListener(event,buffering)
+ for(const event of ['playing','pause','canplay','ended','error'])video.addEventListener(event,hideWait)
+ const file=video.dataset.src
+ if(file)unloadPlayer=mountCut(video,file,streamFor(file))
  const showFrames=v=>{
   if(!v.width)return
   let row=box.querySelector('.filmframes')
@@ -272,6 +289,7 @@ box.addEventListener('click',e=>{
 zoom.onclick=()=>zoom.close()
 const baseTitle=document.title
 function clearCase(){
+ resetPlayer()
  if(zoom.open)zoom.close()
  if(dialog.open)dialog.close()
  box.replaceChildren();turnPage=null;document.title=baseTitle

@@ -8,6 +8,24 @@ test("Pages entry and scripts", () => {
   for (const f of ["style.css", "resume.pdf", "portfolio.pdf"]) assert.ok(fs.statSync("docs/" + f).size);
   assert.ok(fs.statSync("docs/portfolio.pdf").size < 300000000);
 });
+test("Frame-indexed videos use fragments from the corresponding full cut",async()=>{
+  const {createHash}=await import("node:crypto");
+  const clips=vm.runInNewContext(fs.readFileSync("docs/cuts.js","utf8")+"\nindexedCuts");
+  assert.deepEqual(Object.values(clips).map(x=>x.duration),[9,41,30]);
+  for(const [file,{folder,duration,codec,cuts}] of Object.entries(clips)){
+    const sha=createHash("sha256").update(fs.readFileSync("docs/"+file)).digest("hex");
+    assert.ok(folder.endsWith("-"+sha.slice(0,10)+"/"));
+    assert.equal(cuts[0],0);
+    assert.match(codec,/^[\da-f]{6}$/);
+    const dir="docs/"+folder;
+    assert.equal(fs.readdirSync(dir).length,cuts.length+1);
+    assert.equal(fs.readFileSync(dir+"init.m4s").toString("ascii",4,8),"ftyp");
+    cuts.forEach((t,i)=>{
+      assert.ok(t<(cuts[i+1]??duration));
+      assert.equal(fs.readFileSync(dir+i+".m4s").toString("ascii",4,8),"moof");
+    });
+  }
+});
 test("Published media and workflow files", () => {
   const files = fs.readdirSync("docs/media");
   const expected = ["rain","time","reel-cut","valley","valley-v","train","wind","wind-v","level","level-v",

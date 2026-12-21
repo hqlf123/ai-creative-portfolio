@@ -136,7 +136,8 @@ dialog::backdrop{background:#0b1516b8}
 #inside h3{font-size:clamp(20px,1.6vw,30px);font-weight:500;margin:2em 0 .65em}
 #inside h4{font-size:18px;font-weight:500;margin-top:18px}
 .player,.mainphoto,.leaf,.experience{background:#e7e8e2;display:flex;justify-content:center}
-.player{background:#101313}
+.player{background:#101313;position:relative}
+.film-status{pointer-events:none;position:absolute;left:16px;top:16px;font-size:13px;letter-spacing:.02em;padding:7px 12px;background:#152120d9;color:white;font-variant-numeric:tabular-nums}
 video{display:block;max-height:69svh;aspect-ratio:auto;width:100%;min-height:280px;object-fit:contain}
 .mainphoto img,.experience img{max-height:81svh;object-fit:contain}
 .mainphoto:has([alt*="鼠标"]) img,.mainphoto:has([alt*="民宿视觉"]) img{max-height:none}
