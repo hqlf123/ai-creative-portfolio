@@ -1,21 +1,21 @@
 const $=s=>document.querySelector(s), dialog=$('#case'), box=$('#inside'), zoom=$('#zoom')
 const outward='<i class="out"></i>', arrow='<i class="arrow"></i>'
 const features=[
- ['tide','Tide Interval','旅宿品牌设计','plates/tide-main.webp','21% 50%','海堤上的红衣人走向一排亮起的窗'],
- ['tea','Mountain Moon','茶礼影像 · AI 建模与渲染','plates/same-02.webp','62% 50%','红色纸山托起一轮圆月'],
- ['wind','Before the Wind','海上风电影像','media/wind.webp','44% 50%','风暴前的海上风电场'],
- ['lito','Lito S6','汽车发布视觉','plates/lito-alt1.webp','38% 50%','赤岩前的车身映在水面'],
- ['weather','Human Weather','艺术集 · 52 页','plates/air-alt1.webp','75% 50%','人影穿过荒漠中的白绢']
+ ['weather','Human Weather','艺术集 · 第一期','plates/air-alt1.webp','75% 50%','荒漠中的白绢被风抬起，映出一个人的身影'],
+ ['valley','First Train','轨道交通概念片','media/valley.webp?v=42','56% 48%','清晨，白色列车驶过山谷'],
+ ['tide','Tide Interval','酒店品牌全案','plates/tide-01.webp','50% 0%','潮隙，海堤上穿红雨衣的旅人走向窗灯']
 ]
+$('#slideTotal').textContent=pad(features.length)
 let slide=0
 function show(n){
  slide=(n+features.length)%features.length
  const [id,en,sub,src,pos,alt]=features[slide]
  const node=$('#hero')
+ $('#top').dataset.project=id
  node.style.objectPosition=pos;node.src=src;node.alt=alt
  const f=$('#feature')
  f.href='#'+id;f.querySelector('h1 span').textContent=byId[id].title;f.querySelector('em').textContent=en;f.querySelector('.subject').textContent=sub
- $('#counter').textContent=pad(slide+1);$('.rail').style.setProperty('--at',(slide+1)*20+'%')
+ $('#counter').textContent=pad(slide+1);$('.rail').style.setProperty('--at',(slide+1)*100/features.length+'%')
 }
 show(0)
 $('#runtime').textContent=byId.reel.videos[0].duration
@@ -41,17 +41,19 @@ const btns=(entries,current,attr)=>entries.map(([k,label])=>`<button ${attr}="${
 function detailLabel(x){
  return x.type==='code'?'交互体验':x.book?x.book.pages+' 页':x.videos?.length?x.videos[0].duration+(x.videos.length>1?'  +'+(x.videos.length-1):''):x.images?.length>1?x.images.length+' 幅':''
 }
+const assetURL=url=>/^(?:media\/(?:reel|valley)|plates\/(?:far|near|ridge|tide|directors)-\d+)\.webp$/.test(url)?url+'?v=42':url
 function card(x,i){
  const label=detailLabel(x)
  const link=x.href||'#'+x.id
  return `<article class="tile ${x.portrait?'vertical':''}">
- <a class="worklink" href="${link}" aria-label="${x.title}，${x.subtitle}"><div class="art"><img src="${x.cover}" loading="lazy" alt="" decoding="async">
+ <a class="worklink" href="${link}" aria-label="${x.title}，${x.subtitle}"><div class="art"><img src="${assetURL(x.cover)}" loading="lazy" alt="" decoding="async">
  ${label?'<span class="timing">'+(x.videos?.length?'<i class="tinyplay"></i>':'')+label+'</span>':''}</div>
  <div class="titles"><h3>${x.title}</h3><span>${x.subtitle}${x.threeD&&!x.subtitle.includes('AI')?'　·　AI 三维':''}</span></div></a>
  <a class="flowlink" aria-label="${x.title}的工作流" href="#${x.id}/flow">工作流 ${outward}</a></article>`
 }
 function renderGrid(){
- const [label,items]=filters[category],q=query.value.toLowerCase().trim()
+ const [label,items]=filters[category]||collections[category],q=query.value.toLowerCase().trim()
+ $('#sectionTitle').textContent=q?'搜索':Object.hasOwn(collections,category)?label:'作品'
  let results=items.filter(x=>!group||x.subtitle===group)
  if(q)results=ordered.filter(x=>[x.title,x.subtitle,x.process,...x.tools,x.desc,x.threeD?'AI 3D 三维 建模 渲染':'',x.id].join(' ').toLowerCase().includes(q))
  $('#count').textContent=pad(results.length)
@@ -108,7 +110,7 @@ async function copyContent(text,el,target){
 function copy(){copyContent($('#prompt').textContent,$('#copy'),$('#prompt'))}
 function videoHtml(x){
  const v=x.videos[0]
- return `<div class="player"><video controls playsinline preload="metadata" aria-label="${x.title}" src="${v.src}" poster="${v.poster}"></video></div>
+ return `<div class="player"><video controls playsinline preload="metadata" aria-label="${x.title}" src="${v.src}" poster="${assetURL(v.poster)}"></video></div>
  <div class="versions">${x.videos.map((v,i)=>`<button data-track="${i}" aria-pressed="${i===0}">${v.title===x.title?'完整成片':v.title}　${v.duration}</button>`).join('')}<a id="raw" href="${v.src}" target="_blank" rel="noopener">原比例播放 ${outward}</a></div>`
 }
 function mediaControls(x,mode){
@@ -129,7 +131,7 @@ function mediaControls(x,mode){
   ;[.14,.5,.81].forEach((scale,i)=>{
    const time=Math.floor(seconds*24*scale)/24
    const b=document.createElement('button')
-   b.innerHTML='<img loading="lazy" src="plates/frame-'+file+'-'+i+'.webp" alt="跳到成片片段">▶ '+formatTime(time)
+   b.innerHTML='<img loading="lazy" src="plates/frame-'+file+'-'+i+'.webp?v=42" alt="跳到成片片段">▶ '+formatTime(time)
    b.onclick=()=>{video.currentTime=time;video.scrollIntoView({block:'center'});video.play().catch(()=>{})}
    row.append(b)
   })
@@ -138,7 +140,7 @@ function mediaControls(x,mode){
  box.querySelectorAll('[data-track]').forEach(b=>b.onclick=()=>{
  const v=x.videos[b.dataset.track]
  if(b.getAttribute('aria-pressed')!=='true'){
-  video.pause();video.src=v.src;video.poster=v.poster;$('#raw').href=v.src
+  video.pause();video.src=v.src;video.poster=assetURL(v.poster);$('#raw').href=v.src
   showFrames(v)
   box.querySelectorAll('[data-track]').forEach(t=>t.setAttribute('aria-pressed',t===b))
  }
@@ -146,26 +148,39 @@ function mediaControls(x,mode){
  })
  if(mode==='play')video.play().catch(()=>{})
 }
+const editionFile=(name,path)=>['far','near','directors','ridge','tide'].includes(name)?path+'?v=42':path
 function bookHtml(x){
  const b=x.book
+ const chapters=x.id==='tide'?`<div class="chapters" role="group" aria-label="酒店品牌全案章节">
+  ${[[1,'封面'],[3,'品牌定位'],[4,'视觉识别'],[8,'抵达与导视'],[11,'入住纸品'],[13,'客房与卫浴'],[19,'早餐'],[21,'预订与服务'],[23,'品牌传播']].map(([n,caption])=>`<button data-page="${n}">${caption}</button>`).join('')}
+ </div>`:''
  return `<section class="reader">
+ ${chapters}
  <a class="photo leaf" aria-label="放大当前页"><img alt=""></a>
  <div class="pager"><button aria-label="上一页" id="pgPrev"><i class="arrow left"></i></button>
  <select aria-label="选择页码">${Array.from({length:b.pages},(_,i)=>'<option value="'+(i+1)+'">'+pad(i+1)+(b.chapters[i+1]?'　'+b.chapters[i+1]:'')+'</option>').join('')}</select>
  <span>/　${b.pages}</span><button aria-label="下一页" id="pgNext">${arrow}</button>
- <a href="plates/${b.name}.pdf" target="_blank" rel="noopener">完整 PDF ${outward}</a></div></section>`
+ <a href="${editionFile(b.name,'plates/'+b.name+'.pdf')}" target="_blank" rel="noopener">完整 PDF ${outward}</a></div>
+ ${x.id==='tide'?`<div class="hotel-links"><a href="hotel/index.html" target="_blank" rel="noopener">体验酒店预订样稿 ${outward}</a><a href="plates/tide-print.pdf" target="_blank" rel="noopener">查看 10 页物料样张 ${outward}</a></div>`:''}
+ </section>`
 }
 let turnPage=null
 function bookControls(x,mode){
  const {name,pages}=x.book
  const sel=$('.reader select'),leaf=$('.leaf'),img=leaf.querySelector('img')
  let n=0
+ const chapters=[...box.querySelectorAll('.chapters button')]
  function page(j){
-  n=Math.max(1,Math.min(pages,j))
+  n=Math.max(1,Math.min(pages,Math.trunc(j)))
   sel.value=n;$('#pgPrev').disabled=n===1;$('#pgNext').disabled=n===pages
-  leaf.href=img.src='plates/'+name+'-'+pad(n)+'.webp'
-  img.alt=x.title+' 第 '+n+' 页'
+  leaf.href=img.src=editionFile(name,'plates/'+name+'-'+pad(n)+'.webp')
+  img.alt=x.title+' 第 '+n+' 页 '+(x.book.chapters[n]||'')
+  for(const [i,button] of chapters.entries()){
+   const active=+button.dataset.page<=n&&(!chapters[i+1]||+chapters[i+1].dataset.page>n)
+   button.setAttribute('aria-pressed',String(active))
+  }
  }
+ for(const button of chapters)button.onclick=()=>page(+button.dataset.page)
  turnPage=delta=>page(n+delta)
  $('#pgPrev').onclick=()=>turnPage(-1);$('#pgNext').onclick=()=>turnPage(1)
  sel.onchange=()=>page(+sel.value)
@@ -183,8 +198,8 @@ function archiveLinks(x){
  if(records[k]){
   links.push(['media/'+k+({rain:'.txt',time:'.zip'}[k]||'.json'),{rain:'分镜 TXT',time:'渲染工程 ZIP',alpine:'请求 JSON'}[k]||'节点工作流 JSON'])
  }
- if(x.promptFile)links.push([x.promptFile,'原画生成记录 TXT'])
- if(x.moreBook)links.push(['plates/'+x.moreBook+'.pdf',x.id==='reel'?'导演作品选 PDF':'四则文字提案 PDF'])
+ if(x.promptFile)links.push([editionFile(k,x.promptFile),k==='tide'?'空间与物料生成记录 TXT':'原画生成记录 TXT'])
+ if(x.moreBook)links.push([editionFile(x.moreBook,'plates/'+x.moreBook+'.pdf'),x.id==='reel'?'导演作品选 PDF':'四则文字提案 PDF'])
  if(k==='seaside'){
   html+='<p>从原图内嵌记录整理出节点，略去平台加速节点。导入后需自行选择相同底模，执行记录仅含模型标识。</p>'
   links.push(['media/seaside-api.json','原始执行记录 JSON'],['media/seaside.png','原图 PNG'])
@@ -216,15 +231,16 @@ function openProject(x,mode){
   else if(x.href)media='<a class="experience" href="'+x.href+'"><img src="'+x.cover+'" alt="">进入互动体验 ↗</a>'
   else if(pics.length){media='<div class="mainphoto">'+picture(pics[0],x.title)+'</div>';offset=1}
   if(x.times)media+='<div class="shots">'+x.times.map((t,i)=>`<button data-t="${t}"><img loading="lazy" src="media/${k}${i+1}.webp" alt="成片截图">▶ ${formatTime(t)}</button>`).join('')+'</div>'
-  const method=`<section id="workflow"><div class="flowhead"><small>${x.process||'制作方法'}</small><h3>工作流</h3><p>${x.tools.join('　/　')}</p></div><div>${x.client<3?roleLine(x.client)+campaign(x.client):''}${steps(x.steps)}</div></section>`
+  const method=k==='rain'?rainWorkflow():`<section id="workflow"><div class="flowhead"><small>${x.process||'制作方法'}</small><h3>工作流</h3><p>${x.tools.join('　/　')}</p></div><div>${x.client<3?roleLine(x.client)+campaign(x.client):''}${steps(x.steps)}</div></section>`
   display(head+media+method)
+  if(k==='rain')bindRain(box)
   if(x.book)bookControls(x,mode)
   if(video)mediaControls(x,mode)
   if(x.board)renderFilm(k)
   box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const v=$('video');v.currentTime=+b.dataset.t;v.scrollIntoView({block:'center'});v.play().catch(()=>{})})
   if(pics.length>offset){
    const single=['ip','coldx','phone'].includes(k)
-   box.insertAdjacentHTML('beforeend','<h3>'+(x.book?'展陈与纸品':x.client!=null?'项目图版':video?'影像与制作图版':'系列与细节')+'</h3><div class="gallery '+(single?'long':'')+'">'+pics.slice(offset).map(im=>picture(im,x.title)).join('')+'</div>')
+   box.insertAdjacentHTML('beforeend','<h3>'+(k==='tide'?'酒店空间与品牌应用':x.book?'展陈与纸品':x.client!=null?'项目图版':video?'影像与制作图版':'系列与细节')+'</h3><div class="gallery '+(single?'long':'')+'">'+pics.slice(offset).map(im=>picture(im,x.title)).join('')+'</div>')
   }
   box.insertAdjacentHTML('beforeend',archiveLinks(x))
   if($('#copy'))$('#copy').onclick=copy
@@ -240,7 +256,14 @@ function scrollFlow(){
  if(step)dialog.scrollTop=step.getBoundingClientRect().top-dialog.getBoundingClientRect().top+dialog.scrollTop-68
 }
 $('#jumpflow').onclick=scrollFlow
-$('#share').onclick=()=>copyContent(location.href.split('#')[0]+'#'+location.hash.slice(1).split('/')[0],$('#share'))
+$('#share').onclick=()=>{
+ const [id,mode]=location.hash.slice(1).split('/')
+ const leaf=box.querySelector('.reader select')?.value
+ const step=$('#workflow')
+ const flow=step&&step.getBoundingClientRect().top<100&&step.getBoundingClientRect().bottom>120
+ const fragment=flow?'/flow':leaf&&leaf!=='1'?'/'+leaf:mode==='play'?'/play':''
+ copyContent(location.href.split('#')[0]+'#'+id+fragment,$('#share'))
+}
 box.addEventListener('click',e=>{
  const photo=e.target.closest('.photo')
  if(!photo||e.ctrlKey||e.metaKey)return
@@ -259,7 +282,7 @@ function route(event){
  const restore=dialog.open&&event?.type==='popstate'
  clearCase()
  if(restore)return
- if(id==='works'||Object.hasOwn(filters,id)){
+ if(id==='works'||Object.hasOwn(filters,id)||Object.hasOwn(collections,id)){
   selectCategory(id==='works'?'selected':id);$('#works').scrollIntoView()
  }else if(id==='lab'||id==='about'||id==='top')$('#'+id).scrollIntoView()
 }

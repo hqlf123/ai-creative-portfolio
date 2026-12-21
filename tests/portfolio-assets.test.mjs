@@ -10,9 +10,8 @@ test("Pages entry and scripts", () => {
 });
 test("Published media and workflow files", () => {
   const files = fs.readdirSync("docs/media");
-  const expected = ["rain","time","reel","valley","valley-v","train","wind","wind-v","level","level-v","river",
-    "sunset","sunset-v","space","space-v","moon","moon-v","ebb","tea","fell",
-    "model-action","model-arena","model-vector","model-rally"];
+  const expected = ["rain","time","reel-cut","valley","valley-v","train","wind","wind-v","level","level-v",
+    "space","space-v","moon","moon-v","ebb","tea","fell","model-patrol-9s"];
   assert.deepEqual(files.filter(x => x.endsWith(".mp4")).sort(), expected.map(n=>n+".mp4").sort());
   for (const f of files) assert.ok(fs.statSync("docs/media/" + f).size);
   for (const name of ["gate", "alpine"]) JSON.parse(fs.readFileSync("docs/media/" + name + ".json"));
@@ -27,10 +26,10 @@ test("All project routes, page images, credits and process notes",()=>{
    if(file!=="app.js")script.runInContext(ctx);
  }
  const {all,recent,byId,flowList}=vm.runInContext("({all,recent,byId,flowList})",ctx);
- assert.equal(recent.length,27);
- assert.equal(all.length,66);
+ assert.equal(recent.length,24);
+ assert.equal(all.length,62);
  assert.equal(flowList.length,Object.keys(byId).length);
- assert.equal(all.flatMap(x=>x.videos||[]).length,43);
+ assert.equal(all.flatMap(x=>x.videos||[]).length,37);
  for(const id of ["ip","coldx","xiaomi","valley","fell","tea","weather"])assert.ok(byId[id]);
  const check=path=>assert.ok(fs.statSync("docs/"+path).size,path);
  for(const x of all){
@@ -49,7 +48,36 @@ test("All project routes, page images, credits and process notes",()=>{
    for(let n=1;n<=x.book.pages;n++)check("plates/"+x.book.name+"-"+String(n).padStart(2,"0")+".webp")
   }
  }
- for(const key of ["wind","valley","river","ebb"])assert.ok(byId[key].credits.some(c=>/Scott Buckley/.test(c.text)));
+ for(const key of ["wind","valley","ebb"])assert.ok(byId[key].credits.some(c=>/Scott Buckley/.test(c.text)));
+ const {picks,filters,rainFrames}=vm.runInContext('({picks,filters,rainFrames})',ctx);
+ assert.equal(picks.slice(0,3).map(x=>x.id).join(','),'rain,mecha,spring');
+ assert.equal(picks.some(x=>x.id==='xiaomi'),false);
+ assert.ok(byId.spring.videos[0].duration==='04:37');
+ assert.match(byId.mecha.title,/机甲创意玩具广告/);
+ assert.equal([...new Set(Object.entries(filters).filter(([key])=>!['all','selected'].includes(key)).flatMap(([,a])=>a[1]))].length,all.length);
+ assert.equal(rainFrames.length,14);
+ for(let i=576;i<608;i++)check('plates/rain-cut-'+i+'.webp');
+ for(let i=1;i<=14;i++)check('plates/rain-study-'+String(i).padStart(2,'0')+'.webp');
+ for(const key of ['river','sunset','m07-ashfall','code-2']) assert.equal(byId[key],undefined);
+ assert.equal(byId['m07-rally'].videos.length,1);
+ assert.equal(byId['m07-rally'].videos[0].seconds,9);
+ assert.equal(byId.near.book.pages,11);
+ assert.equal(byId.far.book.pages,27);
+ assert.match(byId.far.book.chapters[26],/砚海/);
+ assert.doesNotMatch(JSON.stringify(byId.near),/砚海|日落有个开关|碗底有条河/);
+ assert.equal(byId.ridge.cover,'plates/ridge-run.webp');
+ assert.equal(byId.tide.cover,'plates/tide-01.webp');
+ assert.equal(byId.tide.book.pages,26);
+ assert.equal(byId.tide.threeD,false);
+ assert.match(byId.tide.subtitle,/酒店品牌全案/);
+ for(const path of ['plates/rain.pdf','plates/tide-print.pdf','plates/tide-coast.webp','hotel/index.html','hotel/stay.js','hotel/stay.css','hotel/mark.svg'])check(path);
+ assert.equal(Object.values(filters).map(x=>x[0]).join(','),'精选,AI 三维,AI 视频制作,AI 品牌设计,AI 视觉创作,AI 创意编程,全部');
+ assert.ok(filters.brand[1].includes(byId.tide));
+ assert.ok(filters.films[1].includes(byId.rain));
+ assert.ok(filters.three[1].includes(byId['m07-rally']));
+ assert.ok(fs.readFileSync('docs/app.js','utf8').match(/const features=\[\s*\['weather'[^\n]+\n\s*\['valley'[^\n]+\n\s*\['tide'/));
+ new vm.Script(fs.readFileSync('docs/hotel/stay.js','utf8'));
+ assert.doesNotMatch(fs.readFileSync("docs/studio/index.html","utf8"),/潮汐来信|TIDAL MAIL/i);
  check("studio/index.html");check("plates/citations.html");
 })
 test("Full commercial archive and custom poster",()=>{

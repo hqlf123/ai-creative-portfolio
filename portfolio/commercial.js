@@ -17,8 +17,8 @@ const archive = [
   },
   {
     "group": "小米澎程",
-    "title": "早春晴朗 × 小米澎程汽车 · 短剧＋AI 广告",
-    "desc": "以“早春晴朗”都市短剧展开人物关系，将车内办公、休憩与宠物陪伴等生活场景融入叙事，结合 AI 广告呈现小米澎程的座舱空间与使用体验。",
+    "title": "早春晴朗 · Flower × 小米澎程汽车",
+    "desc": "Flower 加班后带着行李和萨摩耶出发。跟着她上车，镜头从后备厢移到座舱，看同一排座椅怎样从办公切换到休息。",
     "cover": "early-spring-xiaomi-pengcheng-poster.jpg",
     "src": "early-spring-xiaomi-pengcheng.mp4",
     "duration": 277
@@ -33,8 +33,8 @@ const archive = [
   },
   {
     "group": "品牌影像",
-    "title": "觉醒之躯 · 原创机甲概念影像",
-    "desc": "从原创机甲设定到战场叙事，用统一的机械语言完成角色、世界观与产品广告表达。",
+    "title": "觉醒之躯 · 机甲创意玩具广告",
+    "desc": "机甲在山谷里迎战巨龙。镜头一退，山谷变成桌上的布景，一只手把肩甲转向镜头，接着换上长剑和步枪。",
     "cover": "mecha-toy-poster.jpg",
     "src": "mecha-toy.mp4",
     "duration": 33

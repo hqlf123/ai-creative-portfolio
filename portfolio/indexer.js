@@ -18,32 +18,37 @@ const classics=['rain','time','gate','seaside','alpine'].map(id=>{
  const [title,,tag,key,desc,steps,times]=data[id]
  const cover=id==='rain'?'media/rain-cover.png':id==='seaside'?'media/seaside.png':'media/'+key+'.webp'
  const tools={time:['AI 编程','Python','OpenCL'],rain:['可灵','分镜'],gate:['ComfyUI','Krea 2'],seaside:['LibLibAI','ComfyUI'],alpine:['LibLibAI','API']}[id]
- return {id,title,cover,desc,steps,times,tools,subtitle:{rain:'动作短片',time:'微距产品动画',gate:'城市概念设计',seaside:'角色插画',alpine:'旅行海报'}[id],type:times?'film':'design',portrait:['seaside','alpine'].includes(id),threeD:id==='time',process:id==='time'?'AI 编程驱动三维建模与渲染':tools.join(' · '),videos:times?[{src:'media/'+id+'.mp4',poster:cover,title,duration:tag.slice(-5)}]:[],images:times?[]:[imageItem(cover)],related:id==='alpine'?['mj']:[]}
+ return {id,title,cover,desc,steps,times,tools,subtitle:{rain:'流畅的 AI 打斗 · 雾山五行 × 异邦人',time:'微距产品动画',gate:'城市概念设计',seaside:'角色插画',alpine:'旅行海报'}[id],type:times?'film':'design',portrait:['seaside','alpine'].includes(id),threeD:id==='time',process:id==='rain'?'动作设计与分镜对照':id==='time'?'AI 编程驱动三维建模与渲染':tools.join(' · '),videos:times?[{src:'media/'+id+'.mp4',poster:cover,title,duration:tag.slice(-5)}]:[],images:times?[]:[imageItem(cover)],related:id==='alpine'?['mj']:[]}
 })
 const studies=visualKeys.map(id=>{
  const s=visualStudies[id]
  return {id,title:s.title,subtitle:s.kind,type:'design',cover:'media/'+s.asset+'.webp',study:true,desc:s.lead,steps:briefs[id].details.map(([title,text])=>({title,text})),tools:[id==='iron-ink'?'WebUI':id==='indigo-bloom'?'ComfyUI':'标志设计','Midjourney 复刻建议'],process:'设计拆解与复刻建议',portrait:true}
 })
-const interactives=interactiveText.map(([title,en,subtitle,desc,method],i)=>({id:'code-'+(i+1),title,subtitle,desc,steps:[{title:'交互设计',text:desc},{title:'制作方法',text:method}],type:'code',tools:['创意编程',['ImageGen · Canvas','ImageGen · 分支叙事','Canvas','Web Audio','最近邻分类'][i]],cover:'plates/interactive-'+(i+1)+'.webp',href:'studio/index.html#'+(i+1)}))
+const studioIds=[1,3,4,5]
+const interactives=interactiveText.map(([title,en,subtitle,desc,method],i)=>({id:'code-'+studioIds[i],title,subtitle,desc,steps:[{title:'交互设计',text:desc},{title:'制作方法',text:method}],type:'code',tools:['创意编程',['ImageGen · Canvas','Canvas','Web Audio','最近邻分类'][i]],cover:'plates/interactive-'+studioIds[i]+'.webp',href:'studio/index.html#'+studioIds[i]}))
 const other=[{id:'mj',title:'同一列车，两种构图',subtitle:'提示词练习',tools:['Midjourney'],process:'可编辑的构图模板',cover:'media/alpine.webp'},{id:'mecha-turn',title:'机甲三视图',subtitle:'机设共用',tools:['WebUI'],process:'三视图与复刻建议',cover:'media/mecha-turn.webp'}]
 const all=[...recent,...commercial,...classics,...studies,...interactives]
 const byId=Object.fromEntries([...all,...other].map(x=>[x.id,x]))
 const priority=(items,keys)=>[...new Set([...keys.map(k=>byId[k]).filter(x=>items.includes(x)),...items])]
-const picks=['tea','valley','air','xiaomi','weather','m07-rally','wind','mossen','river','fell','rain','code-2'].map(k=>byId[k])
-const latest=priority(recent,['reel','valley','wind','tea','fell','weather','level','moon','space','sunset','ebb','river','m07-rally','m07-ashfall','same-moon'])
+const picks=['rain','mecha','spring','tea','valley','air','weather','m07-rally','wind','mossen','fell','ridge'].map(k=>byId[k])
 const ordered=priority(all,picks.map(x=>x.id))
+const brandIds=new Set(['tide','gift','mossen','lito','ridge','air','ip','cat-coffee','indigo-bloom','homestay'])
+const brandProject=x=>brandIds.has(x.id)
+const visualProject=x=>x.type==='design'&&!brandProject(x)
 const filters={
  selected:['精选',picks],
- recent:['近期',latest],
- commercial:['商业项目',commercial],
- films:['影像',ordered.filter(x=>x.videos?.length)],
- three:['AI 三维',priority(ordered.filter(x=>x.threeD),['tea','m07-rally','level','time','same-moon','valley','m07-ashfall'])],
- design:['视觉设计',ordered.filter(x=>x.type==='design')],
- code:['创意编程',interactives],
+ three:['AI 三维',priority(ordered.filter(x=>x.threeD),['tea','m07-rally','level','time','same-moon','valley'])],
+ films:['AI 视频制作',ordered.filter(x=>x.videos?.length)],
+ brand:['AI 品牌设计',priority(ordered.filter(brandProject),['tide','ip','mossen','ridge','gift'])],
+ design:['AI 视觉创作',priority(ordered.filter(visualProject),['weather','far','near','library'])],
+ code:['AI 创意编程',interactives],
  all:['全部',ordered]
 }
-const flowList=priority([...all,...other],['valley','tea','xiaomi','m07-rally','amazon','shishanju','gate','weather','time','rain','seaside','mj','mecha-turn'])
+// 专项入口由主导航和旧书签进入，不与制作方向混排。
+const collections={commercial:['商业项目',commercial],recent:['近期',priority(recent,['reel','valley','wind','tea','fell','weather','level','moon','space','ebb','m07-rally','same-moon'])]}
+const flowList=priority([...all,...other],['rain','mecha','spring','tide','valley','tea','m07-rally','amazon','shishanju','gate','weather','time','seaside','mj','mecha-turn'])
 const techniques={
- '全部':()=>true,'AI 三维':x=>x.threeD,'分镜与剪辑':x=>x.videos?.length||x.id==='treatments','节点与 API':x=>x.board||['gate','alpine','seaside'].includes(x.id),
- '视觉设计':x=>x.type==='design','创意编程':x=>x.type==='code'
+ '全部':()=>true,'AI 三维':x=>x.threeD,'AI 视频制作':x=>x.videos?.length||x.id==='treatments',
+ 'AI 品牌设计':brandProject,'AI 视觉创作':x=>visualProject(x)||['mj','mecha-turn'].includes(x.id),
+ 'AI 创意编程':x=>x.type==='code','节点与 API':x=>x.board||['gate','alpine','seaside'].includes(x.id)
 }

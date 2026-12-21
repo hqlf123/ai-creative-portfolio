@@ -2,67 +2,138 @@ const recent = [
   {
     "id": "tide",
     "title": "潮隙",
-    "subtitle": "海岸旅宿视觉识别",
+    "subtitle": "酒店品牌全案",
     "type": "design",
-    "desc": "从海堤上找那件红雨衣。走进客房，窗外只剩下浪声和灯影。",
-    "steps": [
-      {
-        "title": "建立主视觉",
-        "text": "让石砌的酒店贴近海平线，红衣人沿海堤走向一排暖窗。换到室内视角，用整扇窗框住同一片海。"
-      },
-      {
-        "title": "AI 驱动三维建模与渲染",
-        "text": "通过 AI 编写脚本，在 Blender 里建模、布光和渲染。把接待台的门洞对准远海。石墙、檐口和发光标识的明暗差让入口在低照度下依然清晰。"
-      },
-      {
-        "title": "延展到纸面",
-        "text": "把半轮太阳压进深蓝色海面，拆成客房明信片、房卡与六面折本。"
-      }
-    ],
+    "desc": "住在两次潮水之间。一间设想在福建海岸的十二间房小酒店，从海堤上的一件红雨衣，到凌晨伸手能碰到的床头灯。",
+    "process": "品牌识别与旅宿体验",
     "tools": [
       "ImageGen",
-      "Blender",
-      "Python"
+      "矢量排版",
+      "交互设计"
     ],
-    "cover": "plates/tide-main.webp",
-    "images": [
-      {
-        "src": "plates/tide-space.webp",
-        "caption": "AI 驱动 Blender 建模与渲染 · 展示空间",
-        "width": 1850,
-        "height": 1041
-      },
-      {
-        "src": "plates/tide-paper.webp",
-        "caption": "AI 驱动 Blender 建模与渲染 · 纸品应用",
-        "width": 1850,
-        "height": 1041
-      },
-      {
-        "src": "plates/tide-fold.webp",
-        "caption": "六面折本 · 展台模拟",
-        "width": 1850,
-        "height": 1041
-      }
-    ],
-    "prompt": "Use case: ads-marketing. One full bleed wide 16:9 landscape photograph, no text or graphics. The opening photograph of a fictional small architecture hotel on the storm-washed Fujian coast of China. An unforgettable, quiet, believable moment. At blue hour the tide comes in. Seen from a crag at human height across a little brackish inlet, a single extremely long low modernist pavilion of roughly coursed cool grey local granite masonry runs horizontally into the sea from the right, a thin chalk grey flat slab roof. Its long recessed ribbon of oak-framed glass windows glows with a very muted honey light. A massive solid end wall. A single tiny person in a vermilion raincoat walking on the low stone causeway just left of the hotel, above high water. Black barnacled granite boulders with patches of pale lichen and pools fill the bottom edge, wave froth curled around rocks, a path of reflected light. Offshore vague sea stacks almost disappear in mineral blue fog. Immense restrained negative space of pearly blue-grey cloud and water upper left, shadows vivid ink; building sits at 60 percent height from top, long and low and unmistakable, readable in the middle distance. Nuanced, tactile, silver halide, understated, high-end independent architecture editorial photography, extraordinary tonal gradation and tiny weathered details. No copy of existing works, no logos, no signs, no typography, no illustration, no overt CGI, no surreal elements, no HDR, no sunlight or stars, no other buildings.",
-    "promptLabel": "ImageGen · 潮隙的生成记录",
-    "threeD": true,
-    "process": "AI 建模与渲染 · 展陈与纸品",
-    "related": [
-      "weather"
-    ],
+    "threeD": false,
+    "cover": "plates/tide-01.webp",
     "book": {
       "name": "tide",
-      "pages": 12,
+      "pages": 26,
       "chapters": {
-        "1": "封面",
-        "3": "空间",
-        "4": "纸品",
-        "6": "艺术篇"
+        "1": "潮隙",
+        "2": "目录",
+        "3": "品牌定位",
+        "4": "中英文字标",
+        "5": "识别图形",
+        "6": "字体与色彩",
+        "7": "影像风格",
+        "8": "到店",
+        "9": "沿廊导视",
+        "10": "客房门牌",
+        "11": "入住纸品",
+        "12": "房卡与欢迎笺",
+        "13": "听潮大床房",
+        "14": "睡眠与照明",
+        "15": "望屿双床房",
+        "16": "玄关与收纳",
+        "17": "私密卫浴",
+        "18": "洗护用品",
+        "19": "早餐厅",
+        "20": "早餐与早行",
+        "21": "预订体验",
+        "22": "客房服务",
+        "23": "开业海报",
+        "24": "十五秒影像脚本",
+        "25": "设计与制作",
+        "26": "潮隙 · 清晨"
       }
     },
-    "promptFile": "plates/tide.txt"
+    "steps": [
+      {
+        "title": "从入住顺序开始",
+        "text": "想象两位客人冒雨抵达。第一件事是放下湿外套，第二件事是坐着换鞋。先按抵达、入睡、起夜和早餐列出需求，再确定每个机位要拍到什么。"
+      },
+      {
+        "title": "让室内接得上封面",
+        "text": "用封面的低檐和窗灯确定房间高度与光向。把同一段海岸作为 ImageGen 的视野参考，先确定大床房，再延伸到双床房、玄关、卫浴和早餐厅。"
+      },
+      {
+        "title": "把两张床拉开",
+        "text": "初稿的两床几乎贴在一起。将机位移到床尾，增加床间通道，保留各自的阅读灯。再检查行李箱打开时有没有挡住过道，窗帘是否能合拢。"
+      },
+      {
+        "title": "把红雨衣画成一笔",
+        "text": "海堤简化成一条横线，红色竖笔落在四分之三处。用相同的比例排房卡、欢迎笺和门牌。房卡上不写房号，房号单独放在欢迎笺上。"
+      },
+      {
+        "title": "从印刷尺寸回到屏幕",
+        "text": "把房卡、门挂和菜单排成实尺寸 PDF。预订原型可以切换房型、选择枕头和早餐，最后生成行程卡。核对纸品和屏幕上的房型、早餐时段、退房时间。"
+      }
+    ],
+    "images": [
+      {
+        "src": "plates/tide-arrival.webp",
+        "caption": "檐下的长凳和伞架，把湿鞋和雨具留在门边。",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "src": "plates/tide-doorclean.webp",
+        "caption": "108 听潮，廊灯引向房门，房号落在视线高度。",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "src": "plates/tide-room.webp",
+        "caption": "听潮大床房。窗边留两个人的位置，床头灯分别控制。",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "src": "plates/tide-twinwide.webp",
+        "caption": "望屿双床房。床侧留一条通道，阅读灯各自照向枕边。",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "src": "plates/tide-luggage.webp",
+        "caption": "玄关分出挂雨衣、放行李和坐下换鞋的位置。",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "src": "plates/tide-night.webp",
+        "caption": "窗帘合上以后，只留正在使用的一盏灯。",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "src": "plates/tide-bath.webp",
+        "caption": "高窗取光。坐凳、扶手和洗护壁龛都留在淋浴区。",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "src": "plates/tide-care.webp",
+        "caption": "洗发露、护发素、沐浴露，按使用顺序摆放。",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "src": "plates/tide-morning.webp",
+        "caption": "早餐厅。晨光从海面进来，落在桌边。",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "src": "plates/tide-suite.webp",
+        "caption": "纸质手册、房卡套和退房时带走的明信片。",
+        "width": 1672,
+        "height": 941
+      }
+    ],
+    "promptFile": "plates/tide.txt",
+    "related": [
+      "weather",
+      "library"
+    ]
   },
   {
     "id": "lito",
@@ -199,7 +270,7 @@ const recent = [
     "title": "折径",
     "subtitle": "山地跑装备视觉",
     "type": "design",
-    "desc": "先在雾中找到一条橙色路标，再找到穿过瀑布的跑者。",
+    "desc": "红衣跑者掠过草坡，近处的芒草拖成一片，远处的山脊还藏在雾里。",
     "steps": [
       {
         "title": "建立主视觉",
@@ -219,7 +290,7 @@ const recent = [
       "Blender",
       "Python"
     ],
-    "cover": "plates/ridge-main.webp",
+    "cover": "plates/ridge-run.webp",
     "images": [
       {
         "src": "plates/ridge-space.webp",
@@ -240,8 +311,8 @@ const recent = [
         "height": 1041
       }
     ],
-    "prompt": "New 16:9 horizontal landscape key visual for this professional female trail runner campaign. Re-shoot a split second before the provided image. Closely retain the same adult Chinese woman in side profile, with her vermilion weatherproof hood raised over black hair, black cord toggle by the ear, and single black front zip. It is very important to correct the shape of the jacket: It is a taut, fitted, correctly tailored high performance jacket, ONE arm each side, plain seamless back with nothing hanging from it. NO cape, no ribbons, no scarf, no loose cloth, no trailing fabric. Low planted waist-level 40mm sports photography, strikingly sculptural light. The athlete at the right has just crested a ledge, leans forward hard, sprinting to the LEFT in diagonal rain. A convincing athletic pose, her farther arm pumping in front and near elbow sharply bent behind as she drives the near knee upwards. Black lightweight hiking trousers. Hair wet, real micro-detail of water on scarlet textile, authentic raw face, the tension, cold breath, and light beneath the storm cloud. Leave the left third empty and dark, painterly mist hanging on a southern Chinese ridge in the distance. Cool greys and pine black, vermilion unbranded shell. Crisp body and face with droplets frozen against dark cloud, wind streaks in foreground. Horizontal single image, no logos, no letters or graphic elements, no overlay. Detailed hero athlete portrait, emotional not glamorised.",
-    "promptLabel": "ImageGen · 折径的生成记录",
+    "prompt": "Use case: photorealistic-natural. One full-bleed wide 16:9 landscape photograph for an art monograph. An almost expressionist long exposure landscape photograph of gusts of wind racing through shoulder high ochre and deep jade silver grass on a green mountain ridge of Sichuan. A single athletic adult East Asian woman in a vivid vermilion orange hooded shell jacket and black trousers passing right to LEFT low in frame left of centre, a tiny orange stroke in the landscape, half hidden like a memory. A visceral pan creating horizontal motion trails across grass and the runner. Jagged wet slate mountains loom in rolling mists above in pale silver luminous grey. Bold and subtle analog sports art photograph, no other people. A new original composition. Quiet precision, rich photochemical print tones, impeccable detail. No text, no graphic overlays, no logos or border.",
+    "promptLabel": "ImageGen · 疾行的生成记录",
     "threeD": true,
     "process": "AI 建模与渲染 · 展陈与纸品",
     "related": [
@@ -251,10 +322,18 @@ const recent = [
       "name": "ridge",
       "pages": 12,
       "chapters": {
-        "1": "封面",
-        "3": "空间",
-        "4": "纸品",
-        "6": "艺术篇"
+        "1": "疾行",
+        "2": "折径",
+        "3": "图形",
+        "4": "空间",
+        "5": "纸品",
+        "6": "面料",
+        "7": "迎风面",
+        "8": "路标",
+        "9": "水声",
+        "10": "换气",
+        "11": "倒影",
+        "12": "题记"
       }
     },
     "promptFile": "plates/ridge.txt"
@@ -659,13 +738,13 @@ const recent = [
   {
     "id": "far",
     "title": "远景",
-    "subtitle": "品牌影像分镜集",
+    "subtitle": "品牌影像与游戏概念",
     "type": "design",
-    "desc": "十组品牌构想。从高铁和海上风电，到雨水调蓄池和雪山旅宿，先让人走进现场。",
+    "desc": "从山谷的早班车到海上的风机，十组品牌影像之后，以游戏概念《砚海》收尾。",
     "steps": [
       {
         "title": "选择尺度",
-        "text": "用一辆车、一艘船或一位巡检员说明基础设施的尺寸，给远景设置可追踪的动作。"
+        "text": "先把一列车、一艘引航船或一座栈桥放进远景，让桥梁、海港和蓄水厅的尺度一眼可辨。"
       },
       {
         "title": "组织分镜",
@@ -673,7 +752,7 @@ const recent = [
       },
       {
         "title": "编排样片与提案",
-        "text": "用一幅主图建立场景，再并排放置人物动作与材质细节。画册分别标注样片和概念分镜。"
+        "text": "先用横幅交代场景，再并排展示动作与材质细节。末篇《砚海》用水墨山势组织游戏场景，把前景人物留在山门下。"
       }
     ],
     "tools": [
@@ -689,29 +768,44 @@ const recent = [
     ],
     "book": {
       "name": "far",
-      "pages": 26,
-      "chapters": {}
+      "pages": 27,
+      "chapters": {
+        "1": "封面",
+        "2": "目录",
+        "3": "早班车",
+        "6": "风来之前",
+        "9": "引航",
+        "11": "风洞",
+        "13": "夜班",
+        "15": "水位线",
+        "18": "先有这棵树",
+        "20": "头一筐",
+        "22": "客人还没到",
+        "24": "最后一只碗",
+        "26": "砚海",
+        "27": "制作说明"
+      }
     },
     "promptFile": "plates/far.txt"
   },
   {
     "id": "near",
     "title": "近景",
-    "subtitle": "产品与故事提案集",
+    "subtitle": "产品视觉提案集",
     "type": "design",
-    "desc": "十六组产品与叙事构想，从一枚键帽、一圈灯影，走到瓷碗底下的鱼。",
+    "desc": "七个产品故事。先看一枚空格键怎样弹起，再看一束光怎样沿戒指内侧滑过。翻到末尾，街边的热气从一碗面升到夜班车窗前。",
     "steps": [
       {
-        "title": "确定动作",
-        "text": "按开罐、敲击和点亮等日常动作寻找镜头切入点。"
+        "title": "从动作切入",
+        "text": "按键、开香水瓶、转动戒指，把目光放到手指会触到的地方。家庭用车换成远景，让人和车尾的相对位置交代后备厢的尺度。"
       },
       {
-        "title": "安排材质与镜头",
-        "text": "用 AI 驱动 Blender 对罐体、键盘和灯具建模渲染。用 ImageGen 完成其余单幅提案和窑镇故事原画。"
+        "title": "建模与布光",
+        "text": "用 AI 编写 Blender 脚本，完成键盘和戒指的建模与渲染。用 ImageGen 制作香水、沙发、家庭用车和两组食品主视觉。"
       },
       {
-        "title": "分组排版",
-        "text": "把三维样片、单幅主视觉与动画故事分开编排，让同一产品的全貌和细节可以对读。"
+        "title": "编排七个项目",
+        "text": "先用全貌和拆件图讲清键盘结构，再从小件静物过渡到家具与汽车。收尾时，把一碗冒着热气的面和一辆亮着灯的饺子夜班车排在一起。"
       }
     ],
     "tools": [
@@ -719,16 +813,27 @@ const recent = [
       "Blender",
       "分镜"
     ],
-    "cover": "plates/near-09.webp",
+    "cover": "plates/near-06.webp",
     "related": [
-      "sunset",
       "space",
-      "moon"
+      "ebb"
     ],
     "book": {
       "name": "near",
-      "pages": 24,
-      "chapters": {}
+      "pages": 11,
+      "chapters": {
+        "1": "封面",
+        "2": "目录",
+        "3": "空一格",
+        "4": "键盘细节",
+        "5": "去年十月",
+        "6": "退潮",
+        "7": "潮汐",
+        "8": "坐后面吧",
+        "9": "头碗面",
+        "10": "饺子夜班车",
+        "11": "制作说明"
+      }
     },
     "promptFile": "plates/near.txt"
   },
@@ -769,35 +874,35 @@ const recent = [
   {
     "id": "reel",
     "title": "导演选辑",
-    "subtitle": "七部作品选段",
+    "subtitle": "六部作品选段",
     "type": "film",
     "threeD": false,
     "process": "AI 影像与剪辑",
-    "desc": "从一列穿山而过的早班车开始。镜头越切越近，直到一只飞蛾落在灯罩上。最后，回到那座桥。",
+    "desc": "跟着列车越过桥面，沿桥墩向下看，混凝土柱脚边漾起一圈水纹。镜头从海上风场走到一盏纸灯前，最后回到清晨的山谷。",
     "steps": [
       {
-        "title": "选镜",
-        "text": "从七部作品里选出 27 段画面。开场让列车、蓄水厅和风场占满画面，随后把视线移到拉环、按键和纸灯上。"
+        "title": "用建筑衔接两个空间",
+        "text": "从六部作品中选出 23 个镜头。先俯拍穿过山谷的列车，再仰望桥墩。顺着相近的混凝土轮廓，切进蓄水厅的梁柱。"
       },
       {
-        "title": "剪辑",
-        "text": "以每秒 24 帧的原速剪接。让风机叶尖扫过画面，下一拍切到汽水拉环，再把汽水罐的橙色接到空格键上。"
+        "title": "从海面切进产品特写",
+        "text": "让柱脚的水纹接上海浪。风机叶片掠过画面，从高处俯看海面，再贴近黑沙。浪边的一道白线，顺着戒指内缘变成金色。"
       },
       {
-        "title": "声音",
-        "text": "单独混制 41 秒声轨。压低音乐，让轮轨、滴水和敲键声接连出现，末段重新听见河边的鸟声。"
+        "title": "把声音接在动作上",
+        "text": "沿用每秒 24 帧的原速，按音乐节拍剪出 41 秒。轮轨声渐远，近处响起水滴和键轴回弹。台灯旋钮轻响之后，纸灯与窗外的月亮先后入画。"
       }
     ],
     "tools": [
-      "Blender VSE",
+      "剪辑",
       "Python",
       "FFmpeg"
     ],
     "videos": [
       {
-        "src": "media/reel.mp4",
-        "poster": "media/reel.webp",
-        "title": "正片",
+        "src": "media/reel-cut.mp4",
+        "poster": "media/reel-cut.webp",
+        "title": "导演选辑",
         "duration": "00:41",
         "seconds": 41,
         "width": 1920,
@@ -818,10 +923,6 @@ const recent = [
         "url": "https://mixkit.co/license/modal/sfxFree/"
       },
       {
-        "text": "开罐声 · sloppyjoe24 / Freesound / CC0",
-        "url": "https://freesound.org/people/sloppyjoe24/sounds/325700/"
-      },
-      {
         "text": "部分三维素材 · Poly Haven / CC0",
         "url": "https://polyhaven.com/"
       }
@@ -829,10 +930,13 @@ const recent = [
     "moreBook": "directors",
     "related": [
       "valley",
+      "level",
       "wind",
-      "level"
+      "ebb",
+      "space",
+      "moon"
     ],
-    "cover": "media/reel.webp"
+    "cover": "media/reel-cut.webp"
   },
   {
     "id": "valley",
@@ -1066,7 +1170,7 @@ const recent = [
     "videos": [
       {
         "src": "media/level.mp4",
-        "poster": "media/level.webp",
+        "poster": "plates/level-hall.webp",
         "title": "横版",
         "duration": "00:24",
         "seconds": 24,
@@ -1075,7 +1179,7 @@ const recent = [
       },
       {
         "src": "media/level-v.mp4",
-        "poster": "media/level-v.webp",
+        "poster": "plates/level-drop.webp",
         "title": "竖版",
         "duration": "00:06",
         "seconds": 6,
@@ -1128,109 +1232,7 @@ const recent = [
       }
     ],
     "promptFile": "plates/level.txt",
-    "cover": "media/level.webp"
-  },
-  {
-    "id": "river",
-    "title": "碗底有条河",
-    "subtitle": "彭城窑镇插画短片",
-    "type": "film",
-    "threeD": false,
-    "process": "AI 插画与二维动画",
-    "desc": "爷爷画碗，总画两条鱼。孙女离家那年，箱子里的碗却只有一条。故事取材于磁州窑白地黑花纹样，人物与情节为虚构。",
-    "steps": [
-      {
-        "title": "一条鱼的去向",
-        "text": "用鱼的数量串起离家、搬家与归乡。保留红棉衣、旧藤椅和画碗的桌子，让观众多年后认出同一间作坊。"
-      },
-      {
-        "title": "把鱼画活",
-        "text": "用 AI 制作八幅插画，将游鱼、水纹和窑烟拆成透明动画层。鱼从碗底游进河里，和人物的离家动作相接。"
-      },
-      {
-        "title": "留一段安静",
-        "text": "在 Blender 视频序列编辑器里合成画面与字幕。空藤椅出现时让音乐停下，等孙女坐回桌前，再响起笔尖擦过碗底的声音。"
-      }
-    ],
-    "tools": [
-      "AI 插画",
-      "Canvas",
-      "Blender VSE",
-      "FFmpeg"
-    ],
-    "videos": [
-      {
-        "src": "media/river.mp4",
-        "poster": "media/river.webp",
-        "title": "正片",
-        "duration": "01:15",
-        "seconds": 74.5,
-        "width": 1920,
-        "height": 1080
-      }
-    ],
-    "credits": [
-      {
-        "text": "Amberlight by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au",
-        "url": "https://www.scottbuckley.com.au/library/amberlight/"
-      },
-      {
-        "text": "CC BY 4.0 · 音乐经节选、淡入淡出及混音",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
-      }
-    ],
-    "images": [
-      {
-        "src": "plates/river-01.webp",
-        "caption": "学画",
-        "width": 1672,
-        "height": 941
-      },
-      {
-        "src": "plates/river-02.webp",
-        "caption": "启程",
-        "width": 1672,
-        "height": 941
-      },
-      {
-        "src": "plates/river-03.webp",
-        "caption": "彭城",
-        "width": 1672,
-        "height": 941
-      },
-      {
-        "src": "plates/river-04.webp",
-        "caption": "空椅",
-        "width": 1672,
-        "height": 941
-      },
-      {
-        "src": "plates/river-05.webp",
-        "caption": "落笔",
-        "width": 1672,
-        "height": 941
-      },
-      {
-        "src": "plates/river-06.webp",
-        "caption": "白地",
-        "width": 1672,
-        "height": 941
-      },
-      {
-        "src": "plates/river-07.webp",
-        "caption": "行李",
-        "width": 1672,
-        "height": 941
-      },
-      {
-        "src": "plates/river-08.webp",
-        "caption": "两只碗",
-        "width": 1672,
-        "height": 941
-      }
-    ],
-    "promptFile": "plates/river.txt",
-    "cover": "media/river.webp"
+    "cover": "plates/level-hall.webp"
   },
   {
     "id": "tea",
@@ -1589,103 +1591,23 @@ const recent = [
     "cover": "media/space.webp"
   },
   {
-    "id": "sunset",
-    "title": "日落有个开关",
-    "subtitle": "橘点汽水广告",
-    "type": "ad",
-    "threeD": true,
-    "process": "AI 编程驱动三维建模与渲染",
-    "desc": "拉环、罐身上的橙色圆点、海上的落日。三个圆形剪在一起，开罐声成了日落的开关。",
-    "steps": [
-      {
-        "title": "罐体与标签",
-        "text": "用 AI 编写 Blender 建模脚本，分开制作罐盖、铆钉与拉环。沿罐壁铺设包装图案，控制冷凝水珠的密度。"
-      },
-      {
-        "title": "落日与水面",
-        "text": "让罐身在空中转向，落进太阳的圆形轮廓里。用 Cycles 渲染气泡、金属反光和罐底推开的涟漪。"
-      },
-      {
-        "title": "声音与短版",
-        "text": "剪入真实开罐录音，让气泡声接住鼓点。六秒竖版从拉环直接切到品名，再让整罐汽水落到水面。"
-      }
-    ],
-    "tools": [
-      "Blender",
-      "Python",
-      "Cycles",
-      "FFmpeg"
-    ],
-    "videos": [
-      {
-        "src": "media/sunset.mp4",
-        "poster": "media/sunset.webp",
-        "title": "横版",
-        "duration": "00:15",
-        "seconds": 15,
-        "width": 1920,
-        "height": 1080
-      },
-      {
-        "src": "media/sunset-v.mp4",
-        "poster": "media/sunset-v.webp",
-        "title": "竖版",
-        "duration": "00:06",
-        "seconds": 6,
-        "width": 1080,
-        "height": 1920
-      }
-    ],
-    "credits": [
-      {
-        "text": "Midnight Funk · Michael Ramir C. / Mixkit",
-        "url": "https://mixkit.co/free-stock-music/funk/"
-      },
-      {
-        "text": "Mixkit Stock Music Free License",
-        "url": "https://mixkit.co/license/modal/musicFree/"
-      },
-      {
-        "text": "部分音效 · Mixkit",
-        "url": "https://mixkit.co/license/modal/sfxFree/"
-      },
-      {
-        "text": "开罐声 · sloppyjoe24 / Freesound / CC0",
-        "url": "https://freesound.org/people/sloppyjoe24/sounds/325700/"
-      }
-    ],
-    "images": [
-      {
-        "src": "plates/sunset-poster.webp",
-        "caption": "产品海报",
-        "width": 1041,
-        "height": 1850
-      }
-    ],
-    "cover": "media/sunset.webp"
-  },
-  {
     "id": "m07-rally",
-    "title": "M07 · 集结",
+    "title": "M07 · 巡逻",
     "subtitle": "AI 三维建模与动画渲染",
     "type": "3d",
-    "desc": "机库里先亮起一只青色目镜。镜头越退越远，五台机甲才同时进入画面。四支短片用同一系列机体，分别呈现编队、巡逻、突进与近身动作。",
+    "desc": "机甲偏过头，身体的重心随即移向一侧。镜头降到地面，跟着脚掌从抬起到落地。",
     "steps": [
       {
-        "title": "重做头盔与机械手",
-        "text": "以 Tripo 生成的机甲为基础，用 Codex 编写 Python 脚本，驱动 Blender 完成三维建模和渲染。压低头盔前缘，露出青色目镜，再从侧面检查护板与颈环的间隙。"
+        "title": "机体与关节",
+        "text": "以 Tripo 生成的机甲为基础，用 Codex 编写 Python 脚本，驱动 Blender 建模和渲染。分开肩甲、胯部和脚踝，检查转动时装甲之间的间隙。"
       },
       {
-        "title": "让脚掌承重",
-        "text": "在手腕和脚踝设置反向运动学控制器。《巡逻》把机位降到脚边，先让骨盆向支撑腿偏移，再抬起另一只脚。落地后，胸甲与头盔分先后停稳。"
+        "title": "让支撑腿先承重",
+        "text": "给手腕和脚踝设置反向运动学控制器。迈步前先把骨盆移向支撑腿，再抬起另一只脚。脚掌着地后，胸甲和头盔依次停稳。"
       },
       {
-        "title": "安排五台机体入画",
-        "text": "《集结》用同一套模型实例组成编队。中央机体留在原位，两侧四座滑台错时入场。最后一个镜头从正面向后拉，让整支队伍落在同一条视线上。"
-      },
-      {
-        "title": "把声音落在接触帧",
-        "text": "用 Cycles 以每秒 24 帧逐帧渲染。《近身》在第 406 帧让长枪脱手，用降速的车门声加重落地冲击，再叠入气动门与脚步实录。声音采自 Freesound 的 CC0 录音。"
+        "title": "低机位看落脚",
+        "text": "先用近景交代转头方向，再退到全身看重心转移，最后切到脚边。用 Cycles 以每秒 24 帧渲染，保留这段动作的前 216 帧和同期音轨。"
       }
     ],
     "tools": [
@@ -1729,134 +1651,24 @@ const recent = [
       },
       {
         "src": "media/model-rally-grip.webp",
-        "caption": "《近身》两种持握姿态，检查腕环与手掌朝向。",
+        "caption": "两种持握姿态下的腕环与手掌朝向。",
         "width": 1440,
         "height": 304
       }
     ],
     "videos": [
       {
-        "src": "media/model-rally.mp4",
-        "poster": "media/model-rally-cover.webp",
-        "title": "集结 · Rally",
-        "duration": "00:30",
-        "width": 1280,
-        "height": 540
-      },
-      {
-        "src": "media/model-action.mp4",
-        "poster": "media/model-action-cover.webp",
-        "title": "巡逻 · Action",
-        "duration": "00:30",
-        "width": 1280,
-        "height": 540
-      },
-      {
-        "src": "media/model-vector.mp4",
-        "poster": "media/model-vector-cover.webp",
-        "title": "突进 · Vector",
-        "duration": "00:30",
-        "width": 1280,
-        "height": 540
-      },
-      {
-        "src": "media/model-arena.mp4",
-        "poster": "media/model-arena-cover.webp",
-        "title": "近身 · Arena",
-        "duration": "00:30",
+        "src": "media/model-patrol-9s.mp4",
+        "poster": "media/model-patrol-9s.webp",
+        "title": "巡逻",
+        "duration": "00:09",
+        "seconds": 9,
         "width": 1280,
         "height": 540
       }
     ],
     "threeD": true,
     "process": "AI 驱动建模与渲染",
-    "cover": "media/model-rally-cover.webp"
-  },
-  {
-    "id": "m07-ashfall",
-    "title": "M07 · 灰烬",
-    "subtitle": "AI 三维建模与材质渲染",
-    "type": "3d",
-    "desc": "一台走过沙地的重型机甲。肩甲边缘露出金属，雨痕沿着接缝往下走，最厚的沙尘积在脚背。八张静帧记录这层旧漆之下的结构。",
-    "steps": [
-      {
-        "title": "把整张网格拆成零件",
-        "text": "从 Tripo 生成的基础模型出发，用 Codex 编写脚本，驱动 Blender 建模和渲染。先按关节把网格分成 21 组，保留原有纹理坐标，给切开的内侧补面。"
-      },
-      {
-        "title": "检查装配关系",
-        "text": "以骨盆为起点，逐级连接躯干、肩甲和四肢。把各组零件的位移连到同一个控制器，在完整站姿和拆解图之间来回切换，检查连接处。"
-      },
-      {
-        "title": "按位置分配磨损",
-        "text": "用表面起伏和朝向区分凸边与凹槽。碰掉漆的边缘提高金属度，锈层增加粗糙度。越靠近地面，沙尘覆盖得越厚。"
-      },
-      {
-        "title": "对照白模与成片",
-        "text": "用暖色主光和偏冷的补光拉开亮暗面，再给背缘加一道轮廓光。用 Cycles 输出白模、正侧背视图和近景，分别检查比例、重心与材质。"
-      }
-    ],
-    "tools": [
-      "Tripo",
-      "Codex",
-      "Python",
-      "Blender",
-      "GLSL",
-      "Cycles"
-    ],
-    "images": [
-      {
-        "src": "media/model-ash-detail.webp",
-        "caption": "胸甲和肩部近景，青色目镜与橙色标记。",
-        "width": 1920,
-        "height": 1080
-      },
-      {
-        "src": "media/model-ash-hero.webp",
-        "caption": "整机斜前视角，脚背的积沙向上逐渐变薄。",
-        "width": 1600,
-        "height": 2000
-      },
-      {
-        "src": "media/model-ash-clay.webp",
-        "caption": "白模检查，去掉涂装后观察肩宽、膝部和脚底的关系。",
-        "width": 1280,
-        "height": 1600
-      },
-      {
-        "src": "media/model-ash-explode.webp",
-        "caption": "装配拆解图，21 组零件沿各自的方向展开。",
-        "width": 2048,
-        "height": 1792
-      },
-      {
-        "src": "media/model-ash-leg.webp",
-        "caption": "腿甲接缝处的氧化层、掉漆和积尘。",
-        "width": 1500,
-        "height": 1200
-      },
-      {
-        "src": "media/model-ash-front.webp",
-        "caption": "正面视图，检查肩线和双脚支撑范围。",
-        "width": 1152,
-        "height": 1536
-      },
-      {
-        "src": "media/model-ash-profile.webp",
-        "caption": "侧面视图，观察上身、骨盆和膝盖的前后关系。",
-        "width": 960,
-        "height": 1536
-      },
-      {
-        "src": "media/model-ash-rear.webp",
-        "caption": "背面视图，背包格栅与小腿护板。",
-        "width": 1152,
-        "height": 1536
-      }
-    ],
-    "videos": [],
-    "threeD": true,
-    "process": "AI 驱动建模与渲染",
-    "cover": "media/model-ash-detail.webp"
+    "cover": "media/model-patrol-9s.webp"
   }
 ];

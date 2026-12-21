@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>潮隙 Tide Interval · 住在两次潮水之间</title>
+<meta name="theme-color" content="#F6F3EB">
+<link rel="stylesheet" href="stay.css"><link rel="icon" href="mark.svg" type="image/svg+xml">
+</head>
+<body>
+<header>
+ <nav aria-label="潮隙">
+ <a class="logo" href="#home">潮 隙<small>TIDE INTERVAL</small></a>
+ <div><a href="#rooms">客房</a><a href="#morning">早餐</a><a href="#stay">安排入住</a></div>
+ <a class="return" href="../index.html#tide">返回作品集 ↗</a>
+ </nav>
+</header>
+<main id="home">
+<section class="welcome">
+ <img src="../plates/tide-coast.webp" alt="晨光照亮海雾，海堤尽头的酒店仍亮着灯。">
+ <div><p>福建海岸　 /　 十二间客房</p><h1>住在两次潮水之间</h1><a href="#rooms">看一看房间　↓</a></div>
+</section>
+<section class="rooms" id="rooms">
+ <div class="image"><img id="roomImage" src="../plates/tide-room.webp" alt="听潮大床房，一张大床和一对看海的座椅"></div>
+ <article>
+  <div class="tabs" role="group" aria-label="比较房型">
+   <button type="button" data-room="king" aria-pressed="true">听潮大床房</button><button type="button" data-room="twin" aria-pressed="false">望屿双床房</button>
+  </div>
+  <div aria-live="polite"><h2 id="roomTitle">听潮</h2>
+   <p id="roomDesc">傍晚回来，先把外套挂在门边。伸手点一盏灯，或者和同伴靠窗坐一会儿。</p>
+   <dl><dt>寝具</dt><dd id="beds">1 张 1.8 米大床</dd><dt>窗边</dt><dd>看海座椅与双层窗帘</dd><dt>卫浴</dt><dd>独立淋浴间、坐凳与扶手</dd></dl>
+  </div>
+  <a class="action" href="#stay">选这间房　→</a>
+ </article>
+</section>
+<section class="dawn" id="morning">
+ <div class="text"><div><p>07:00 — 10:30</p><h2>早晨的第一碗粥</h2></div><p>沿着走廊走到尽头，早餐厅就在那里。白粥、葱油面和热茶都在等你。若要赶早班车，前一晚九点前告诉我们，次日六点起可在前台领取饭团、水果和热茶。</p></div>
+ <img src="../plates/tide-morning.webp" loading="lazy" alt="海雾正散去，早餐桌上白粥冒着热气。">
+</section>
+<section id="stay">
+ <article><span class="horizon" aria-hidden="true"></span><h2>安排入住</h2><p>下午三点后入住，中午十二点前退房。<br>早出发，或是想睡到自然醒，都可以。</p>
+ <small>酒店品牌概念样稿。只在当前页面生成行程卡，不收集个人信息，也不实际订房。</small></article>
+ <form id="form">
+   <label>房型<select name="room" id="roomChoice"><option value="king">听潮大床房</option><option value="twin">望屿双床房</option></select></label>
+   <label>入住日期<input name="checkin" type="date" required></label>
+   <label>停留时间<select name="nights"><option value="1">一晚</option><option value="2">两晚</option><option value="3">三晚</option><option value="4">四晚</option></select></label>
+   <label>入住人数<select name="guests"><option>两位</option><option>一位</option></select></label>
+   <label>枕头偏好<select name="pillow"><option>标准枕</option><option>低枕</option><option>高枕</option><option>高低枕各一</option></select></label>
+   <label>早餐<select name="meal"><option>早餐厅用餐 07:00 – 10:30</option><option>前台领取 06:00</option><option>前台领取 06:30</option><option>不需要早餐</option></select></label>
+   <button class="action" type="submit">生成行程卡　→</button>
+ </form>
+ <div class="card" hidden tabindex="-1" id="card">
+ <span class="logo">潮 隙<small>TIDE INTERVAL</small></span><h3 id="cardRoom"></h3><p id="dates"></p><p id="preferences"></p>
+ <p class="sample">预订体验样稿 · 此卡不作入住凭证</p>
+ <div class="actions"><button type="button" id="change">← 修改行程</button><button type="button" id="print">打印行程卡</button></div></div>
+</section>
+</main>
+<footer><span>潮隙　　TIDE INTERVAL</span><a href="../index.html#tide">罗天翔　/　酒店品牌全案 ↗</a></footer>
+<script src="stay.js"></script>
+</body></html>
