@@ -12,12 +12,17 @@ function show(n){
  const [id,en,sub,src,pos,alt]=features[slide]
  const node=$('#hero')
  $('#top').dataset.project=id
+ const avif=$('#weatherSource')
+ if(id==='weather')avif.srcset='quick/weather.avif'
+ else avif.removeAttribute('srcset')
  node.style.objectPosition=pos;node.src=src;node.alt=alt
  const f=$('#feature')
  f.href='#'+id;f.querySelector('h1 span').textContent=byId[id].title;f.querySelector('em').textContent=en;f.querySelector('.subject').textContent=sub
  $('#counter').textContent=pad(slide+1);$('.rail').style.setProperty('--at',(slide+1)*100/features.length+'%')
 }
-show(0)
+// The first cover is already requested by the document when opening the homepage.
+// A direct portfolio or project link should only fetch the part the visitor sees.
+$('.rail').style.setProperty('--at',100/features.length+'%')
 $('#runtime').textContent=byId.reel.videos[0].duration
 $('#prev').onclick=()=>show(slide-1)
 $('#next').onclick=()=>show(slide+1)
@@ -42,11 +47,39 @@ function detailLabel(x){
  return x.type==='code'?'交互体验':x.book?x.book.pages+' 页':x.videos?.length?x.videos[0].duration+(x.videos.length>1?'  +'+(x.videos.length-1):''):x.images?.length>1?x.images.length+' 幅':''
 }
 const assetURL=url=>/^(?:media\/(?:reel|valley)|plates\/(?:far|near|ridge|tide|directors)-\d+)\.webp$/.test(url)?url+'?v=42':url
+function coverURL(url){
+ if(url==='media/rain-cover.png')return 'quick/rain.webp'
+ const thumb=url.match(/^(?:plates|media)\/(air-alt1|air-main|tea|valley|wind|mossen-main|fell|ridge-run)\.webp$/)
+ return thumb?'quick/'+thumb[1]+'.webp':assetURL(url)
+}
+function loadVisible(el){
+ if(dialog.open)return
+ if(el.id==='top'){
+  if(!$('#hero').getAttribute('src'))show(slide)
+ }else if(el.dataset.file){
+  el.src=el.dataset.file
+  el.removeAttribute('data-file')
+ }
+}
+const visibleMedia=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(entries=>{
+ for(const e of entries)if(e.isIntersecting&&!dialog.open){
+  loadVisible(e.target)
+  visibleMedia.unobserve(e.target)
+ }
+},{rootMargin:'0px 0px 90px 0px'})
+function watchGrid(){
+ visibleMedia?.disconnect()
+ if(dialog.open)return
+ for(const el of document.querySelectorAll('#top,main img[data-file]')){
+  if(visibleMedia)visibleMedia.observe(el)
+  else loadVisible(el)
+ }
+}
 function card(x,i){
  const label=detailLabel(x)
  const link=x.href||'#'+x.id
  return `<article class="tile ${x.portrait?'vertical':''}">
- <a class="worklink" href="${link}" aria-label="${x.title}，${x.subtitle}"><div class="art"><img src="${assetURL(x.cover)}" loading="lazy" alt="" decoding="async">
+ <a class="worklink" href="${link}" aria-label="${x.title}，${x.subtitle}"><div class="art"><img data-file="${coverURL(x.cover)}" alt="" decoding="async" fetchpriority="${i<3?'auto':'low'}">
  ${label?'<span class="timing">'+(x.videos?.length?'<i class="tinyplay"></i>':'')+label+'</span>':''}</div>
  <div class="titles"><h3>${x.title}</h3><span>${x.subtitle}${x.threeD&&!x.subtitle.includes('AI')?'　·　AI 三维':''}</span></div></a>
  <a class="flowlink" aria-label="${x.title}的工作流" href="#${x.id}/flow">工作流 ${outward}</a></article>`
@@ -62,6 +95,7 @@ function renderGrid(){
  $('#scope').innerHTML=isClient?btns([['','全部商业作品'],...[...new Set(archive.map(x=>x.group))].map(g=>[g,g])],group,'data-group'):''
  grid.className=listMode?'listing':category==='selected'&&!q?'picked':''
  grid.innerHTML=results.map(card).join('')||'<p>没有匹配的作品。试试“汽车”“Blender”或“分镜”。</p>'
+ watchGrid()
  $('#more').innerHTML=category==='selected'&&!q?'<a href="#all">查看全部 '+all.length+' 个项目　'+arrow+'</a>':q?'<button id="resetSearch">清除搜索 ×</button>':'<a href="#works">回到分类 ↑</a>'
  if($('#resetSearch'))$('#resetSearch').onclick=()=>search(false)
 }
@@ -110,10 +144,9 @@ async function copyContent(text,el,target){
  catch{if(target){const r=document.createRange();r.selectNodeContents(target);getSelection().removeAllRanges();getSelection().addRange(r);el.textContent='已选中，请手动复制'}else window.prompt('复制项目链接',text)}
 }
 function copy(){copyContent($('#prompt').textContent,$('#copy'),$('#prompt'))}
-function videoHtml(x){
+function videoHtml(x,mode){
  const v=x.videos[0]
- const streamed=typeof streamFor==='function'&&streamFor(v.src)
- return `<div class="player"><video controls playsinline preload="metadata" aria-label="${x.title}" ${streamed?'data-src':'src'}="${v.src}" poster="${assetURL(v.poster)}"></video><span class="film-status" role="status" hidden></span></div>
+ return `<div class="player"><video controls playsinline preload="${mode==='flow'?'none':'metadata'}" aria-label="${x.title}" src="${v.src}" poster="${v.poster==='media/rain-cover.png'?'quick/rain.webp':assetURL(v.poster)}" ${x.id==='rain'?'style="aspect-ratio:848/480"':''}></video><span class="film-status" role="status" hidden></span></div>
  <div class="versions">${x.videos.map((v,i)=>`<button data-track="${i}" aria-pressed="${i===0}">${v.title===x.title?'完整成片':v.title}　${v.duration}</button>`).join('')}<a id="raw" href="${v.src}" target="_blank" rel="noopener">原比例播放 ${outward}</a></div>`
 }
 function mediaControls(x,mode){
@@ -131,8 +164,7 @@ function mediaControls(x,mode){
  }
  for(const event of ['play','seeking','waiting'])video.addEventListener(event,buffering)
  for(const event of ['playing','pause','canplay','ended','error'])video.addEventListener(event,hideWait)
- const file=video.dataset.src
- if(file)unloadPlayer=mountCut(video,file,streamFor(file))
+ unloadPlayer=()=>{clearTimeout(pending);video.pause();video.removeAttribute('src');video.load()}
  const showFrames=v=>{
   if(!v.width)return
   let row=box.querySelector('.filmframes')
@@ -208,12 +240,12 @@ function archiveLinks(x){
  const k=x.id
  let html=''
  if(x.prompt||records[k]){
-  const title=x.promptLabel||({time:'复刻提示词 · 根据成片整理，原片由代码渲染',rain:'原始提示词与 14 镜分镜'}[k]||'原始提示词')
+  const title=x.promptLabel||({time:'复刻提示词 · 根据成片整理，原片由代码渲染'}[k]||'原始提示词')
   html+='<details class="notes"><summary>'+title+'</summary><pre id="prompt">'+esc(x.prompt||records[k])+'</pre><button id="copy">复制提示词</button></details>'
  }
  const links=[]
  if(records[k]){
-  links.push(['media/'+k+({rain:'.txt',time:'.zip'}[k]||'.json'),{rain:'分镜 TXT',time:'渲染工程 ZIP',alpine:'请求 JSON'}[k]||'节点工作流 JSON'])
+  links.push(['media/'+k+({time:'.zip'}[k]||'.json'),{time:'渲染工程 ZIP',alpine:'请求 JSON'}[k]||'节点工作流 JSON'])
  }
  if(x.promptFile)links.push([editionFile(k,x.promptFile),k==='tide'?'空间与物料生成记录 TXT':'原画生成记录 TXT'])
  if(x.moreBook)links.push([editionFile(x.moreBook,'plates/'+x.moreBook+'.pdf'),x.id==='reel'?'导演作品选 PDF':'四则文字提案 PDF'])
@@ -226,6 +258,7 @@ function archiveLinks(x){
  return html+'<div class="actions">'+links.map(([url,name])=>'<a download href="'+url+'">'+name+' ↓</a>').join('')+(x.references?'<a href="'+x.references+'" target="_blank" rel="noopener">引文出处 ↗</a>':'')+'</div>'
 }
 function openProject(x,mode){
+ visibleMedia?.disconnect()
  turnPage=null
  $('#share').textContent='复制链接'
  $('#jumpflow').hidden=x.id==='mj'
@@ -243,11 +276,11 @@ function openProject(x,mode){
   const kind=x.client!=null?(x.client<3?'商业委托':'商业作品'):x.type==='code'?'互动作品':x.id==='library'||x.id==='senvo'||x.id==='vayro'?'视觉研究':'独立创作'
   const head=`<div class="detailhead"><div><small>${kind}　/　${x.subtitle}</small><h2>${x.title}</h2></div><div>${x.threeD?'<strong>'+x.process+'</strong>':''}<p>${x.desc}</p></div></div>`
   let media=''
-  if(video)media=videoHtml(x)
+  if(video)media=videoHtml(x,mode)
   else if(x.book)media=bookHtml(x)
   else if(x.href)media='<a class="experience" href="'+x.href+'"><img src="'+x.cover+'" alt="">进入互动体验 ↗</a>'
   else if(pics.length){media='<div class="mainphoto">'+picture(pics[0],x.title)+'</div>';offset=1}
-  if(x.times)media+='<div class="shots">'+x.times.map((t,i)=>`<button data-t="${t}"><img loading="lazy" src="media/${k}${i+1}.webp" alt="成片截图">▶ ${formatTime(t)}</button>`).join('')+'</div>'
+  if(x.times&&k!=='rain')media+='<div class="shots">'+x.times.map((t,i)=>`<button data-t="${t}"><img loading="lazy" src="media/${k}${i+1}.webp" alt="成片截图">▶ ${formatTime(t)}</button>`).join('')+'</div>'
   const method=k==='rain'?rainWorkflow():`<section id="workflow"><div class="flowhead"><small>${x.process||'制作方法'}</small><h3>工作流</h3><p>${x.tools.join('　/　')}</p></div><div>${x.client<3?roleLine(x.client)+campaign(x.client):''}${steps(x.steps)}</div></section>`
   display(head+media+method)
   if(k==='rain')bindRain(box)
@@ -259,7 +292,7 @@ function openProject(x,mode){
    const single=['ip','coldx','phone'].includes(k)
    box.insertAdjacentHTML('beforeend','<h3>'+(k==='tide'?'酒店空间与品牌应用':x.book?'展陈与纸品':x.client!=null?'项目图版':video?'影像与制作图版':'系列与细节')+'</h3><div class="gallery '+(single?'long':'')+'">'+pics.slice(offset).map(im=>picture(im,x.title)).join('')+'</div>')
   }
-  box.insertAdjacentHTML('beforeend',archiveLinks(x))
+  if(k!=='rain')box.insertAdjacentHTML('beforeend',archiveLinks(x))
   if($('#copy'))$('#copy').onclick=copy
   if(x.credits?.length)box.insertAdjacentHTML('beforeend','<aside class="credits"><b>声音与素材</b>'+x.credits.map(c=>c.url?'<a target="_blank" rel="noopener" href="'+c.url+'">'+esc(c.text)+' ↗</a>':'<span>'+esc(c.text)+'</span>').join('')+'</aside>')
   if(k==='mecha'||k==='arena')box.insertAdjacentHTML('beforeend','<a class="shared" href="#mecha-turn"><img src="media/mecha-turn.webp" loading="lazy" alt="共用机甲三视图">查看机甲设计与 WebUI 参数 ↗</a>')
@@ -293,6 +326,7 @@ function clearCase(){
  if(zoom.open)zoom.close()
  if(dialog.open)dialog.close()
  box.replaceChildren();turnPage=null;document.title=baseTitle
+ watchGrid()
 }
 function route(event){
  const [id,mode]=location.hash.slice(1).split('/')

@@ -39,10 +39,14 @@ test("Published media and workflow files", () => {
 test("All project routes, page images, credits and process notes",()=>{
  const ctx=vm.createContext({document:{addEventListener(){}}});
  const html=fs.readFileSync("docs/index.html","utf8");
- for(const [,file] of html.matchAll(/<script src="([a-z]+\.js)/g)) {
-   const script=new vm.Script(fs.readFileSync("docs/"+file,"utf8"));
-   if(file!=="app.js")script.runInContext(ctx);
- }
+ assert.match(html,/<script defer src="portfolio\.js\?v=[a-f0-9]{12}">/);
+ const bundle=fs.readFileSync("docs/portfolio.js","utf8");
+ assert.doesNotMatch(bundle,/offline\['time\.zip'\]=/);
+ assert.ok(fs.statSync("docs/downloads.js").size>180000);
+ new vm.Script(bundle);
+ const end=bundle.lastIndexOf('// app.js\n');
+ assert.ok(end>0);
+ new vm.Script(bundle.slice(0,end)).runInContext(ctx);
  const {all,recent,byId,flowList}=vm.runInContext("({all,recent,byId,flowList})",ctx);
  assert.equal(recent.length,24);
  assert.equal(all.length,62);
@@ -67,15 +71,34 @@ test("All project routes, page images, credits and process notes",()=>{
   }
  }
  for(const key of ["wind","valley","ebb"])assert.ok(byId[key].credits.some(c=>/Scott Buckley/.test(c.text)));
- const {picks,filters,rainFrames}=vm.runInContext('({picks,filters,rainFrames})',ctx);
+ const {picks,filters,rainShotLines,rainPrompt,rainParts,rainWorkflow}=vm.runInContext('({picks,filters,rainShotLines,rainPrompt,rainParts,rainWorkflow})',ctx);
  assert.equal(picks.slice(0,3).map(x=>x.id).join(','),'rain,mecha,spring');
  assert.equal(picks.some(x=>x.id==='xiaomi'),false);
  assert.ok(byId.spring.videos[0].duration==='04:37');
  assert.match(byId.mecha.title,/机甲创意玩具广告/);
  assert.equal([...new Set(Object.entries(filters).filter(([key])=>!['all','selected'].includes(key)).flatMap(([,a])=>a[1]))].length,all.length);
- assert.equal(rainFrames.length,14);
- for(let i=576;i<608;i++)check('plates/rain-cut-'+i+'.webp');
- for(let i=1;i<=14;i++)check('plates/rain-study-'+String(i).padStart(2,'0')+'.webp');
+ const proof=JSON.parse(fs.readFileSync('docs/plates/rain-task.json','utf8'));
+ assert.equal(proof.tool,'image_to_video');
+ assert.equal(proof.model,'kling-video-v4_5_preview');
+ assert.deepEqual(proof.inputs,[{name:'first_image',file:'Forest-Layout.png'}]);
+ assert.equal(proof.query_tasks.status,'COMPLETED');
+ assert.equal(proof.query_tasks.works.length,1);
+ assert.doesNotMatch(JSON.stringify(proof),/https?:|generationId|workRef|accessKey|signatureNonce|[A-Z]:\\\\/i);
+ assert.deepEqual(Object.fromEntries(proof.arguments.map(a=>[a.name,a.value])),{prompt:rainPrompt,resolution:'480p',duration:'30',aspect_ratio:'16:9'});
+ assert.equal(rainPrompt,fs.readFileSync('docs/media/rain.txt','utf8').trim().replace(/[\r\n]+/g,' '));
+ assert.equal(rainPrompt.length,3219);
+ assert.equal(rainShotLines.length,14);
+ assert.ok(rainParts.every((p,i)=>p>=0&&(!i||rainParts[i-1]<p)));
+ const workflow=rainWorkflow()
+ assert.equal([...workflow.matchAll(/data-shot=/g)].length,14);
+ assert.doesNotMatch(workflow,/rain-study|rain-cut|逐帧对照/);
+ for(const path of ['plates/forest-layout.png','plates/kling-result.webp','plates/rain-kling.zip','quick/layout.webp','quick/weather.avif','quick/rain.webp'])check(path);
+ assert.equal(fs.readdirSync('docs/quick').some(s=>s.endsWith('.mp4')),false);
+ for(const x of all)for(const v of x.videos||[]){
+  const original=v.src.startsWith('commercial/')?v.src.replace('commercial/','public/assets/'):'portfolio/'+v.src;
+  assert.ok(fs.readFileSync(original).equals(fs.readFileSync('docs/'+v.src)),v.src);
+ }
+ assert.doesNotMatch(bundle,/quickVideo|speed-choice|mountCut\(/);
  for(const key of ['river','sunset','m07-ashfall','code-2']) assert.equal(byId[key],undefined);
  assert.equal(byId['m07-rally'].videos.length,1);
  assert.equal(byId['m07-rally'].videos[0].seconds,9);

@@ -17,8 +17,8 @@ const commercial=archive.map((item,i)=>{
 const classics=['rain','time','gate','seaside','alpine'].map(id=>{
  const [title,,tag,key,desc,steps,times]=data[id]
  const cover=id==='rain'?'media/rain-cover.png':id==='seaside'?'media/seaside.png':'media/'+key+'.webp'
- const tools={time:['AI 编程','Python','OpenCL'],rain:['可灵','分镜'],gate:['ComfyUI','Krea 2'],seaside:['LibLibAI','ComfyUI'],alpine:['LibLibAI','API']}[id]
- return {id,title,cover,desc,steps,times,tools,subtitle:{rain:'流畅的 AI 打斗 · 雾山五行 × 异邦人',time:'微距产品动画',gate:'城市概念设计',seaside:'角色插画',alpine:'旅行海报'}[id],type:times?'film':'design',portrait:['seaside','alpine'].includes(id),threeD:id==='time',process:id==='rain'?'动作设计与分镜对照':id==='time'?'AI 编程驱动三维建模与渲染':tools.join(' · '),videos:times?[{src:'media/'+id+'.mp4',poster:cover,title,duration:tag.slice(-5)}]:[],images:times?[]:[imageItem(cover)],related:id==='alpine'?['mj']:[]}
+ const tools={time:['AI 编程','Python','OpenCL'],rain:['可灵 4.5 Preview','图生视频'],gate:['ComfyUI','Krea 2'],seaside:['LibLibAI','ComfyUI'],alpine:['LibLibAI','API']}[id]
+ return {id,title,cover,desc,steps,times,tools,subtitle:{rain:'流畅的 AI 打斗 · 雾山五行 × 异邦人',time:'微距产品动画',gate:'城市概念设计',seaside:'角色插画',alpine:'旅行海报'}[id],type:times?'film':'design',portrait:['seaside','alpine'].includes(id),threeD:id==='time',process:id==='rain'?'首帧参考图、原始提示词与可灵任务记录':id==='time'?'AI 编程驱动三维建模与渲染':tools.join(' · '),videos:times?[{src:'media/'+id+'.mp4',poster:cover,title,duration:tag.slice(-5)}]:[],images:times?[]:[imageItem(cover)],related:id==='alpine'?['mj']:[]}
 })
 const studies=visualKeys.map(id=>{
  const s=visualStudies[id]
