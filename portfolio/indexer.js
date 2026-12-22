@@ -6,7 +6,7 @@ const oldPics=(key,start,count)=>Array.from({length:count},(_,n)=>imageItem('med
 const commercial=archive.map((item,i)=>{
  const id=ids[i], f=films[id], copy=data[id], cover='commercial/'+item.cover
  const tools=f?[oiiProjects[id]?'OiiOii':'LibTV','分镜','剪辑']:i===4?['WebUI','机甲设定']:i<3?['分镜','角色与场景','剪辑']:item.src?['镜头设计','剪辑']:['版面设计']
- const images=id==='spring'?[...oldPics('spring',1,3),imageItem('media/flow.webp','原项目制作画布')]:id==='phone'?oldPics('phone',0,4):id==='ip'?oldPics('ip',1,17):item.src?[]:(item.pages||[item.cover]).map(n=>imageItem('commercial/'+n))
+ const images=id==='spring'?[...oldPics('spring',1,3),imageItem('media/flow.webp','原项目画布，记录分镜、角色和场景之间的关系。')]:id==='phone'?oldPics('phone',0,4):id==='ip'?oldPics('ip',1,17):item.src?[]:(item.pages||[item.cover]).map(n=>imageItem('commercial/'+n))
  const source=f?.steps||copy?.[5]||analysisNotes[i]
  return {id,client:i,title:item.title,subtitle:item.group,desc:copy?.[4]||item.desc,tools,cover,images,
   videos:item.src?[{src:'commercial/'+item.src,title:item.title,poster:cover,duration:formatTime(item.duration)}]:[],
@@ -25,7 +25,8 @@ const studies=visualKeys.map(id=>{
  return {id,title:s.title,subtitle:s.kind,type:'design',cover:'media/'+s.asset+'.webp',study:true,desc:s.lead,steps:briefs[id].details.map(([title,text])=>({title,text})),tools:[id==='iron-ink'?'WebUI':id==='indigo-bloom'?'ComfyUI':'标志设计','Midjourney 复刻建议'],process:'设计拆解与复刻建议',portrait:true}
 })
 const studioIds=[1,3,4,5]
-const interactives=interactiveText.map(([title,en,subtitle,desc,method],i)=>({id:'code-'+studioIds[i],title,subtitle,desc,steps:[{title:'交互设计',text:desc},{title:'制作方法',text:method}],type:'code',tools:['创意编程',['ImageGen · Canvas','Canvas','Web Audio','最近邻分类'][i]],cover:'plates/interactive-'+studioIds[i]+'.webp',href:'studio/index.html#'+studioIds[i]}))
+const studioLabels=[["换个海报标题", "给瓶身上方的字留位置"], ["试试双色套印", "一个圆点要用多少墨"], ["划过画面听声音", "弦跟着声音振动"], ["画一枚自己的印记", "从四类样本里找近邻"]]
+const interactives=interactiveText.map(([title,en,subtitle,desc,method],i)=>({id:'code-'+studioIds[i],title,subtitle,desc,steps:[{title:studioLabels[i][0],text:desc},{title:studioLabels[i][1],text:method}],type:'code',tools:['创意编程',['ImageGen · Canvas','Canvas','Web Audio','最近邻分类'][i]],cover:'plates/interactive-'+studioIds[i]+'.webp',href:'studio/index.html?v=ec99637c66#'+studioIds[i]}))
 const other=[{id:'mj',title:'同一列车，两种构图',subtitle:'提示词练习',tools:['Midjourney'],process:'可编辑的构图模板',cover:'media/alpine.webp'},{id:'mecha-turn',title:'机甲三视图',subtitle:'机设共用',tools:['WebUI'],process:'三视图与复刻建议',cover:'media/mecha-turn.webp'}]
 const all=[...recent,...commercial,...classics,...studies,...interactives]
 const byId=Object.fromEntries([...all,...other].map(x=>[x.id,x]))

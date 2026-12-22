@@ -32,7 +32,7 @@ function rainWorkflow(){
     <div class="kl-title"><h4>原始提示词</h4><button type="button" id="kl-copy">复制全文</button><a href="media/rain.txt" download="杉雨一线_分镜.txt">TXT ↓</a></div>
     <nav class="kl-index" aria-label="提示词段落">${rainChapters.map((name,i)=>`<button type="button" data-part="${i}" aria-controls="rain-part-${i}" aria-pressed="${i===0}">${name}</button>`).join('')}<button type="button" data-part="all" aria-pressed="false">全文</button></nav>
     <div class="kl-text">${groups}</div>
-    <small class="kl-foot">${rainPrompt.length} 字符，整条提交。分镜时间取自提示词，可按时间跳转回看。</small>
+    <small class="kl-foot">共 ${rainPrompt.length} 个字符，一次提交。点击各镜的起始时间，可以对照成片。时间取自原始提示词。</small>
    </div>
    <section class="kl-params">
     <h4>可灵任务记录</h4>

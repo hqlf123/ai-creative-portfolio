@@ -1,45 +1,45 @@
 const visualStudies={
  'cat-coffee':{
  title:'Cat Coffee',kind:'品牌标志',model:'Midjourney V7',asset:'mj-cat',size:'1254 × 1254',
- lead:'猫的胸口用纸色留白，背部的弧线一路落到杯柄。把爪印放在字标下方，让它替两条细线收尾。',
- source:'PNG 含 OpenAI 标记，未找到原始提示词。',
+ lead:'一根弧线从猫背弯下来，接成了咖啡杯的杯柄。猫胸口的白，留给纸本身。',
+ source:'原始 PNG 带有 OpenAI 标记，没有找到当时的提示词。下方是根据成图整理的 Midjourney 复刻建议。',
  prompt:'A single minimal cafe logo centered on a warm uncoated oatmeal paper field. A seated tuxedo cat in three-quarter profile facing left, black ears, asymmetric black face patch, fine whiskers, its ivory chest cut out of a single dark silhouette. A small black espresso cup with an elliptical rim at the base. Two open circular brush arcs frame the cat. Below the emblem the exact lowercase wordmark "cat coffee" in heavy rounded geometric sans serif, then a tiny paw print between two fine horizontal rules. One ink, flat near-black shapes, generous clear space, straight-on graphic identity artwork --v 7 --ar 1:1 --raw --s 45 --no gradients, mockups, shadows, embossing',
- tip:'先缩小检查猫与杯子的负形。若字母有误，保留图形，将字标单独排版。'
+ tip:'先缩小看猫胸口和杯柄之间的空隙。生成的字母如果有误，保留图形，字标另排。'
  },
  'iron-ink':{
  title:'墨甲',kind:'机甲概念',model:'Niji 7',asset:'mj-armor',size:'1024 × 1024',
- lead:'从肩甲到膝盖，厚重的外壳一层层压住黑色骨架。只给传感器和几处检修口留一点橙红，让视线先落在头部。',
- source:'原图记录为 F.1 模型，搭配战术机甲机械装备机器人科幻幻想风格 LoRA，权重 0.8。Euler · 30 步 · CFG 3.5 · Seed 2663649687。以下为跨模型复刻建议。',
+ lead:'厚重的外甲从肩头一直包到膝盖。头埋在肩甲之间，只有一道橙红色的光露出来。',
+ source:'原图记录为 F.1 模型，搭配战术机甲机械装备机器人科幻幻想风格 LoRA，权重 0.8。Euler 采样 30 步，CFG 3.5，种子 2663649687。下方另附 Midjourney 复刻建议。',
  prompt:'Single colossal bipedal industrial mech, full body three-quarter front view from a low angle, squat armored torso with a tiny recessed head, three glowing vermilion sensor slits, massive asymmetrical shoulder blocks, layered chipped ash-gray armor over a dense charcoal inner frame, exposed hydraulic hoses, circular joint bearings, broad clawed feet planted wide. A long rectangular cannon cuts diagonally out of the lower left edge. Loose sumi-e washes over precise mechanical pen drawing, dry black brush edges, ink spatters and vertical drips on pale ivory washi paper, hard ground shadow, restrained warm red accents only, Japanese mechanical concept illustration --niji 7 --ar 1:1 --s 175 --no lettering, scenery, humans, collage',
- tip:'先看缩略图里能否读出宽肩、低重心和炮身的斜线。若笔触遮住结构，可把 --s 降到 80。'
+ tip:'先缩小检查肩宽、重心和炮身的斜线。笔触盖住关节时，可以把 --s 降到 80 再试。'
  },
  'indigo-bloom':{
  title:'靛蓝花期',kind:'包装设计',model:'Midjourney V7',asset:'mj-bloom',size:'3840 × 5056',
- lead:'把蓝发人物的侧脸贴近盒角，花枝顺着肩线向上延伸。正面留给插画，侧面用低对比度的同色印花，折面本身就能分出明暗。',
- source:'原图保留了 ComfyUI 产品照片修复记录。Euler · 20 步 · CFG 1。记录描述了清理划痕与增强材质，无法据此确认最初的包装生成模型。',
+ lead:'正面是一张蓝发侧脸。把盒子转一点，花枝越过折角，还能在黄色的侧面看见淡淡的影子。',
+ source:'原图只保留了 ComfyUI 的产品图修复记录，涉及清理划痕和调整材质。Euler 采样 20 步，CFG 为 1。最初的生成模型无法确认，下面是复刻建议。',
  prompt:'Studio packshot of one tall saturated sunflower-yellow gable-top paperboard carton, folded triangular shoulders and a flat sealed top ridge, no cap, centered upright in a seamless white cyclorama, three-quarter view showing the front and right side, ample white margins. A large flat editorial anime illustration printed directly across the front panel, a pensive woman in profile facing right with flowing indigo hair, pale ivory face, white clothing, black ink contours, delicate yellow blossoms and silver-gray dry brush marks. Subtle tonal yellow botanical screen print on the darker side panel. Matte coated paper, crisp folded seams, large softbox from upper left, soft contact shadow trailing right, 85mm commercial product photography --v 7 --ar 60:79 --raw --s 90 --no straw, screwcap, hands, props, clutter',
- tip:'先锁定盒顶折线、侧面宽度和投影方向。需要准确落版时，将人物插画按正面与侧面分别贴入包装样机。'
+ tip:'先看盒顶折线、侧面宽度和投影方向。若对印刷位置有要求，可以先排平面稿，再分别贴到样机的正面和侧面。'
  }}
 const turnStudy={
  title:'机甲三视图',kind:'共用机设',asset:'mecha-turn',model:'Stable Diffusion WebUI',size:'1024 × 1024',
- lead:'正面看胸甲和肩部的圆形结构，侧面看头盔前伸的距离，背面看双喷口。用脚底基线和肩甲高度对齐三个视角。',
- source:'WebUI 生成。源 PNG 未保留模型、种子或采样信息。以下为看图反推，参数为建议起点。',
+ lead:'正面、侧面、背面都从脚底那条线量起。三张图的肩甲一样高，才方便核对胸甲、头盔和背包的位置。',
+ source:'原图用 WebUI 生成。PNG 没有留下底模、种子和采样信息。下面是根据成图整理的复刻建议。',
  prompt:'(orthographic mechanical turnaround sheet:1.35), (three views of the same humanoid mecha:1.35), full body, front view on the left, strict left-facing side profile in the center, rear view on the right, horizontal lineup, identical proportions, matching shoulder height, feet aligned on a thin shared baseline, neutral standing pose, pale blue-gray segmented armor, charcoal exposed joints, angular helmet with twin thin antennae and luminous cyan visor, broad sloping shoulder plates with circular bearings and paired ports, tapered waist, reinforced shin guards, small amber vents on the outer calves, twin circular rear thrusters on a compact backpack, lowered black rifle in the front view, fine black technical linework, controlled cel shading, warm beige background, small FRONT VIEW, SIDE VIEW, REAR VIEW captions under the feet, clean industrial design reference sheet',
  negative:'(inconsistent armor:1.3), mismatched scale, perspective distortion, three-quarter angle, action pose, cut-off feet, overlapping bodies, extra limbs, duplicated parts, asymmetrical leg length, human pilot, scenery, explosion, lens flare, heavy weathering, watermark',
- tip:'建议用 SDXL 系机甲插画底模，从 1024 × 1024、DPM++ 2M Karras、28 步、CFG 5.5 起试。先确定正视图，侧面与背面参照同一套肩甲、膝甲和背包逐一校正，视图标签最后排版。'}
+ tip:'可以选 SDXL 系机甲插画底模，从 1024 × 1024、DPM++ 2M Karras、28 步、CFG 5.5 起试。先定正面，再按肩甲、膝甲和背包的位置校对侧面与背面。视图标签最后单独排。'}
 const briefs={
- 'cat-coffee':{type:'BRAND IDENTITY',title:'用一笔弧线，连起猫和咖啡',goal:'为咖啡店设计一枚单色标志。即使拿掉店名，图形也要让人同时认出猫和咖啡杯。',colors:['#292525','#d9cfc4'],details:[
- ['猫脸与留白','黑色从左耳向下延伸，纸色留出另一半脸和胸口。眼睛、胡须只用几根短线，缩小时先读到轮廓。',50,32,290],
- ['杯口与字标','杯口的椭圆把外圈弧线收住。下方用粗体小写字母压稳重心，再用爪印分开两条细线。',50,75,185]]},
- 'iron-ink':{type:'CONCEPT ART',title:'让重型机甲站得住',goal:'在一张静态设定图里交代机体的重量与行动方式。先让观众读懂整体姿态，再引导视线进入关节和装甲。',colors:['#24262a','#858782','#f1ebdb','#ca3a1c'],details:[
- ['轮廓与视线','头部压进两片宽肩甲之间，只露出一条橙红色传感器。炮身向左下伸出，平衡右侧装甲的体积。',62,10,200],
- ['关节与承重','膝甲以下逐渐加宽，脚爪贴住地面。关节处留出深色空隙，脚边的墨点把重量落到纸面上。',24,100,210]]},
- 'indigo-bloom':{type:'PACKAGING DESIGN',title:'让盒角成为插画的边界',goal:'在货架距离先用亮黄色建立识别，走近后再让人物和花枝进入视线。包装需要在正面和斜侧面都保持清楚的层次。',colors:['#f4c907','#344877','#e8e4c9','#201d20'],details:[
- ['正面 · 人物识别','深蓝发丝沿盒角向下，脸部以浅色整块留白。花枝从肩头穿过，把人物和柠檬黄底色连在一起。',40,61,245],
- ['侧面 · 延续花纹','侧面压低图案与底色的反差，让花枝延伸过折线。顶封保持纯色，保留纸盒本身的轮廓。',72,49,220]]},
- turn:{type:'MECHA DESIGN',title:'一套机设，两种镜头尺度',goal:'《觉醒之躯》需要经得起玩具近拍，《虚幻竞技场》需要在快速对战中辨识角色。三视图给两支片子提供共同的造型参考。',colors:['#b2c0d2','#363d4a','#40d4db','#e9dbcc'],details:[
- ['正面 · 角色识别','把青色目镜夹在两块浅灰面甲之间，肩甲保留圆形结构。近景看目镜，远景看肩线。',12,11,245],
- ['侧背 · 转身衔接','用头盔前伸的角度检查侧影，以背包双喷口和小腿外侧的琥珀色阵列核对背面。',95,16,240]]}}
+ 'cat-coffee':{type:'BRAND IDENTITY',title:'猫背也是杯柄',goal:'去掉店名，缩小到杯套上的尺寸，还能不能同时看出猫和杯子？',colors:['#292525','#d9cfc4'],details:[
+ ['只画半张猫脸','从左耳往下铺黑，另外半张脸和胸口露出纸色。眼睛和胡须只用几根短线，缩成小图也能认出猫。',50,32,290],
+ ['字标下方留一枚爪印','杯口画成椭圆，和外圈的弧线接上。粗体小写字标放在杯底，最下面的两条细线中间留一枚爪印。',50,75,185]]},
+ 'iron-ink':{type:'CONCEPT ART',title:'从站姿看机甲的分量',goal:'远看先认出宽肩和站姿。放大到膝盖附近，还得看得出装甲在哪里分开，关节朝哪边弯。',colors:['#24262a','#858782','#f1ebdb','#ca3a1c'],details:[
+ ['头盔低过肩甲','我把头部压到两片肩甲中间，只露出传感器。炮身斜向左下方，和右侧厚重的装甲分居两边。',62,10,200],
+ ['脚爪贴紧地面','膝甲往下逐渐加宽，关节处留深色缝隙。脚爪下面有一片墨点，像刚踩实地面。',24,100,210]]},
+ 'indigo-bloom':{type:'PACKAGING DESIGN',title:'货架上的一块黄',goal:'站在货架外，先看到亮黄色。走近一步再看人像和花枝。把盒子斜放，侧面的图案也不能盖过人脸。',colors:['#f4c907','#344877','#e8e4c9','#201d20'],details:[
+ ['让头发贴着盒角','深蓝头发沿盒角垂下来，脸上留出一片浅色。花枝从肩头向上，一直伸进柠檬黄的底色里。',40,61,245],
+ ['折过去，花纹淡下来','侧面的花纹接着正面往后走，颜色更接近纸盒的底色。盒顶留成纯色，折线就清楚了。',72,49,220]]},
+ turn:{type:'MECHA DESIGN',title:'两支片子，共用一张机甲三视图',goal:'《觉醒之躯》要贴近玩具看零件，《虚幻竞技场》里两台机甲一闪而过。近看和远看，观众都得认得出它。',colors:['#b2c0d2','#363d4a','#40d4db','#e9dbcc'],details:[
+ ['近看目镜，远看肩线','浅灰面甲之间露出一线青色。拉到全身时，目镜已经很小，肩甲上的圆形结构还认得出来。',12,11,245],
+ ['侧面看头盔，背面看喷口','侧视图看头盔往前探了多少，转到背面，核对背包的两个喷口和小腿外侧的琥珀色部件有没有对齐。',95,16,240]]}}
 
 
 const visualKeys=Object.keys(visualStudies)

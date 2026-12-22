@@ -195,7 +195,19 @@ function mediaControls(x,mode){
  }
  video.play().catch(()=>{})
  })
- if(mode==='play')video.play().catch(()=>{})
+ if(mode==='play'){
+  // PDF frame links use #project/play/seconds. Seek even when the browser requires a click to play.
+  const stamp=location.hash.split('/')[2]||''
+  if(/^\d{1,5}(?:\.\d{1,3})?$/.test(stamp)){
+   const start=Number(stamp)
+   const seek=()=>{
+    if(video.isConnected&&start>0&&start<video.duration&&video.getAttribute('src')===x.videos[0].src)video.currentTime=start
+   }
+   if(video.readyState>=1)seek()
+   else video.addEventListener('loadedmetadata',seek,{once:true})
+  }
+  video.play().catch(()=>{})
+ }
 }
 const editionFile=(name,path)=>['far','near','directors','ridge','tide'].includes(name)?path+'?v=42':path
 function bookHtml(x){
@@ -210,7 +222,7 @@ function bookHtml(x){
  <select aria-label="选择页码">${Array.from({length:b.pages},(_,i)=>'<option value="'+(i+1)+'">'+pad(i+1)+(b.chapters[i+1]?'　'+b.chapters[i+1]:'')+'</option>').join('')}</select>
  <span>/　${b.pages}</span><button aria-label="下一页" id="pgNext">${arrow}</button>
  <a href="${editionFile(b.name,'plates/'+b.name+'.pdf')}" target="_blank" rel="noopener">完整 PDF ${outward}</a></div>
- ${x.id==='tide'?`<div class="hotel-links"><a href="hotel/index.html" target="_blank" rel="noopener">体验酒店预订样稿 ${outward}</a><a href="plates/tide-print.pdf" target="_blank" rel="noopener">查看 10 页物料样张 ${outward}</a></div>`:''}
+ ${x.id==='tide'?`<div class="hotel-links"><a href="hotel/index.html?v=2a62352862" target="_blank" rel="noopener">体验酒店预订样稿 ${outward}</a><a href="plates/tide-print.pdf" target="_blank" rel="noopener">查看 10 页物料样张 ${outward}</a></div>`:''}
  </section>`
 }
 let turnPage=null
@@ -240,7 +252,7 @@ function archiveLinks(x){
  const k=x.id
  let html=''
  if(x.prompt||records[k]){
-  const title=x.promptLabel||({time:'复刻提示词 · 根据成片整理，原片由代码渲染'}[k]||'原始提示词')
+  const title=x.promptLabel||({time:'复刻提示词根据成片整理，原片由代码渲染'}[k]||'原始提示词')
   html+='<details class="notes"><summary>'+title+'</summary><pre id="prompt">'+esc(x.prompt||records[k])+'</pre><button id="copy">复制提示词</button></details>'
  }
  const links=[]
@@ -250,7 +262,7 @@ function archiveLinks(x){
  if(x.promptFile)links.push([editionFile(k,x.promptFile),k==='tide'?'空间与物料生成记录 TXT':'原画生成记录 TXT'])
  if(x.moreBook)links.push([editionFile(x.moreBook,'plates/'+x.moreBook+'.pdf'),x.id==='reel'?'导演作品选 PDF':'四则文字提案 PDF'])
  if(k==='seaside'){
-  html+='<p>从原图内嵌记录整理出节点，略去平台加速节点。导入后需自行选择相同底模，执行记录仅含模型标识。</p>'
+  html+='<p>节点从原图的内嵌记录里整理出来，去掉了平台加速节点。执行记录里只有模型标识，导入后要自行选择相同的底模。</p>'
   links.push(['media/seaside-api.json','原始执行记录 JSON'],['media/seaside.png','原图 PNG'])
  }
  if(k==='alpine')html+='<details><summary>接口返回原图与请求 JSON</summary>'+picture(imageItem('media/raw.webp'),'原始海报')+'<pre>'+esc(JSON.stringify(alpineRequest,null,2))+'</pre></details>'
@@ -274,14 +286,15 @@ function openProject(x,mode){
   box.insertAdjacentHTML('beforeend',linkGroup(k==='mecha-turn'?['mecha','arena']:visualKeys.filter(id=>id!==k)))
  }else{
   const kind=x.client!=null?(x.client<3?'商业委托':'商业作品'):x.type==='code'?'互动作品':x.id==='library'||x.id==='senvo'||x.id==='vayro'?'视觉研究':'独立创作'
-  const head=`<div class="detailhead"><div><small>${kind}　/　${x.subtitle}</small><h2>${x.title}</h2></div><div>${x.threeD?'<strong>'+x.process+'</strong>':''}<p>${x.desc}</p></div></div>`
+  const [headline,context]=['mecha','spring'].includes(k)?x.title.split(' · '):[x.title]
+ const head=`<div class="detailhead"><div><small>${kind}　/　${context||x.subtitle}</small><h2>${headline}</h2></div><div>${x.threeD?'<strong>'+x.process+'</strong>':''}<p>${x.desc}</p></div></div>`
   let media=''
   if(video)media=videoHtml(x,mode)
   else if(x.book)media=bookHtml(x)
-  else if(x.href)media='<a class="experience" href="'+x.href+'"><img src="'+x.cover+'" alt="">进入互动体验 ↗</a>'
+  else if(x.href)media='<a class="experience" href="'+x.href+'"><img src="'+x.cover+'" alt="">' + x.steps[0].title + ' ↗</a>'
   else if(pics.length){media='<div class="mainphoto">'+picture(pics[0],x.title)+'</div>';offset=1}
   if(x.times&&k!=='rain')media+='<div class="shots">'+x.times.map((t,i)=>`<button data-t="${t}"><img loading="lazy" src="media/${k}${i+1}.webp" alt="成片截图">▶ ${formatTime(t)}</button>`).join('')+'</div>'
-  const method=k==='rain'?rainWorkflow():`<section id="workflow"><div class="flowhead"><small>${x.process||'制作方法'}</small><h3>工作流</h3><p>${x.tools.join('　/　')}</p></div><div>${x.client<3?roleLine(x.client)+campaign(x.client):''}${steps(x.steps)}</div></section>`
+  const method=k==='rain'?rainWorkflow():`<section id="workflow"><div class="flowhead"><small>${x.process||'制作方法'}</small><h3>工作流</h3><p>${x.tools.join('　/　')}</p></div><div>${x.client<3?roleLine(x.client)+campaign(x.client):''}${steps(x.type==='code'?x.steps.slice(1):x.steps)}</div></section>`
   display(head+media+method)
   if(k==='rain')bindRain(box)
   if(x.book)bookControls(x,mode)
@@ -295,7 +308,7 @@ function openProject(x,mode){
   if(k!=='rain')box.insertAdjacentHTML('beforeend',archiveLinks(x))
   if($('#copy'))$('#copy').onclick=copy
   if(x.credits?.length)box.insertAdjacentHTML('beforeend','<aside class="credits"><b>声音与素材</b>'+x.credits.map(c=>c.url?'<a target="_blank" rel="noopener" href="'+c.url+'">'+esc(c.text)+' ↗</a>':'<span>'+esc(c.text)+'</span>').join('')+'</aside>')
-  if(k==='mecha'||k==='arena')box.insertAdjacentHTML('beforeend','<a class="shared" href="#mecha-turn"><img src="media/mecha-turn.webp" loading="lazy" alt="共用机甲三视图">查看机甲设计与 WebUI 参数 ↗</a>')
+  if(k==='mecha'||k==='arena')box.insertAdjacentHTML('beforeend','<a class="shared" href="#mecha-turn"><img src="media/mecha-turn.webp" loading="lazy" alt="共用机甲三视图">机甲三视图与 WebUI 复刻建议 ↗</a>')
   if(related.length)box.insertAdjacentHTML('beforeend',linkGroup(related))
  }
  if(mode==='flow')scrollFlow()
@@ -311,7 +324,7 @@ $('#share').onclick=()=>{
  const leaf=box.querySelector('.reader select')?.value
  const step=$('#workflow')
  const flow=step&&step.getBoundingClientRect().top<100&&step.getBoundingClientRect().bottom>120
- const fragment=flow?'/flow':leaf&&leaf!=='1'?'/'+leaf:mode==='play'?'/play':''
+ const fragment=flow?'/flow':leaf&&leaf!=='1'?'/'+leaf:mode==='play'?'/play'+(location.hash.match(/^#[^/]+\/play(\/\d{1,5}(?:\.\d{1,3})?)$/)?.[1]||''):''
  copyContent(location.href.split('#')[0]+'#'+id+fragment,$('#share'))
 }
 box.addEventListener('click',e=>{

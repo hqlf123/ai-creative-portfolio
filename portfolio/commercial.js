@@ -2,7 +2,7 @@ const archive = [
   {
     "group": "小米澎程",
     "title": "LOL × 小米澎程汽车 AI 广告",
-    "desc": "将 LOL 角色置入汽车体验场景，以角色互动、多人乘坐与后备厢装载演绎空间卖点，落到“7 人 7 箱，一车全装”的创意表达。",
+    "desc": "蒙多第一个下车，紧接着，队友一个接一个走出来。这辆车能坐下七个人，还能装下他们的七只行李箱吗？",
     "cover": "lol-xiaomi-pengcheng-poster.jpg",
     "src": "lol-xiaomi-pengcheng.mp4",
     "duration": 44
@@ -10,7 +10,7 @@ const archive = [
   {
     "group": "小米澎程",
     "title": "奥特曼 × 小米澎程汽车 AI 广告",
-    "desc": "以奥特曼角色与战斗场景切入，将车辆外观、座舱体验和角色互动融入特摄风格的 AI 汽车广告。",
+    "desc": "街道尽头亮起一束光。倒在瓦砾里的奥特曼等来了增援，队友们是开着车来的。",
     "cover": "ultraman-xiaomi-pengcheng-poster.jpg",
     "src": "ultraman-xiaomi-pengcheng.mp4",
     "duration": 30
@@ -18,7 +18,7 @@ const archive = [
   {
     "group": "小米澎程",
     "title": "早春晴朗 · Flower × 小米澎程汽车",
-    "desc": "Flower 加班后带着行李和萨摩耶出发。跟着她上车，镜头从后备厢移到座舱，看同一排座椅怎样从办公切换到休息。",
+    "desc": "这支横版短剧从剧本到交付用了 6 天，我负责制作统筹。Flower 带着行李和萨摩耶上了车，办公室里没做完的事，还得在车上继续。",
     "cover": "early-spring-cabin.jpg",
     "src": "early-spring-xiaomi-pengcheng.mp4",
     "duration": 277
@@ -26,7 +26,7 @@ const archive = [
   {
     "group": "品牌影像",
     "title": "静域 · 头戴耳机品牌影像",
-    "desc": "以微距材质、精密结构与低照度氛围，建立高端头戴耳机的科技感与听觉想象。",
+    "desc": "一根白羽落在耳罩上，软垫轻轻弹回来。镜头穿过振膜，眼前换成一片安静的雪林。",
     "cover": "hero-headphones-poster.jpg",
     "src": "hero-headphones.mp4",
     "duration": 16
@@ -34,7 +34,7 @@ const archive = [
   {
     "group": "品牌影像",
     "title": "觉醒之躯 · 机甲创意玩具广告",
-    "desc": "机甲在山谷里迎战巨龙。镜头一退，山谷变成桌上的布景，一只手把肩甲转向镜头，接着换上长剑和步枪。",
+    "desc": "机甲在山谷里迎战巨龙。镜头一退，一只手伸进来转动它的肩甲。原来，整片山谷都是桌上的布景。",
     "cover": "mecha-toy-poster.jpg",
     "src": "mecha-toy.mp4",
     "duration": 33
@@ -42,7 +42,7 @@ const archive = [
   {
     "group": "品牌影像",
     "title": "青提序曲 · 气泡饮料品牌影像",
-    "desc": "用水汽、青提与罐身特写建立清爽口感，将色彩和声音节奏集中在一支短时产品片中。",
+    "desc": "银罐旁边挂着一串青提。水花一冲，果粒和冰块散开，镜头贴到罐口，能看见泡沫一层层漫出来。",
     "cover": "green-soda-poster.jpg",
     "src": "green-soda.mp4",
     "duration": 13
@@ -50,7 +50,7 @@ const archive = [
   {
     "group": "品牌影像",
     "title": "柿山居民宿品牌形象片",
-    "desc": "以克制、温暖的东方生活感组织空间镜头，让一座民宿从建筑变成可被向往的旅居体验。",
+    "desc": "在山谷里，远远就能看见柿山居的屋顶。风声一路跟到门前。进了屋，只听见窗帘轻轻响。",
     "cover": "shishanju-poster.jpg",
     "src": "shishanju.mp4",
     "duration": 23
@@ -58,7 +58,7 @@ const archive = [
   {
     "group": "品牌影像",
     "title": "旷野文旅氛围短片",
-    "desc": "以第一视角自然行走和舒缓节奏适配中年受众，传递远离喧嚣、回到旷野的旅行感受。",
+    "desc": "脚下是草，抬头是雪山。骑上马，耳朵尖还留在画面下沿。这趟草原之行，从白天走到夜里，一直用旅人的眼睛看。",
     "cover": "wilderness-journey-poster.jpg",
     "src": "wilderness-journey.mp4",
     "duration": 53
@@ -66,7 +66,7 @@ const archive = [
   {
     "group": "品牌影像",
     "title": "饺个朋友 · 水饺广告",
-    "desc": "从切馅、捏褶到下锅，镜头一路追着一只饺子，咬开的横截面接上包装上的品牌形象。",
+    "desc": "从菜刀落下到饺子出锅，镜头一直跟着这双手。最后咬开一口，让人看清里面的肉馅和汤汁。",
     "cover": "dumpling-brand-poster.jpg",
     "src": "dumpling-brand.mp4",
     "duration": 17
@@ -74,7 +74,7 @@ const archive = [
   {
     "group": "品牌影像",
     "title": "柔光肌理 · 裤袜时尚影像",
-    "desc": "通过开箱、材质与触感细节建立轻奢氛围，在短时长内完成产品质感表达。",
+    "desc": "黑色面料叠在盒子里，几乎不透光。穿上之后，同一束光照到膝侧，能看出细细的织纹。",
     "cover": "hosiery-poster.jpg",
     "src": "hosiery.mp4",
     "duration": 15
@@ -82,7 +82,7 @@ const archive = [
   {
     "group": "电商与投放",
     "title": "亚马逊 · SOLELUME 净履洗护袋",
-    "desc": "从家庭洗鞋难题切入，通过洗鞋袋装袋、机洗与清洁效果展示，串联生活情境、产品演示与英文行动引导。",
+    "desc": "鞋子能不能直接扔进洗衣机？这支亚马逊竖屏广告用了 28 秒，从一双脏鞋讲到洗护袋里的刷毛怎样碰到鞋面。",
     "cover": "amazon-shoe-wash-poster.jpg",
     "src": "amazon-shoe-wash.mp4",
     "duration": 28
@@ -90,7 +90,7 @@ const archive = [
   {
     "group": "电商与投放",
     "title": "LumaGo · 移动电源",
-    "desc": "以生活场景切入便携充电需求，用人物演示快速连接产品功能与真实使用情境。",
+    "desc": "一只手能握住，出门塞得进小包。15 秒里，这块移动电源先后跟手掌、咖啡杯和随身包比了比大小。",
     "cover": "power-bank-poster.jpg",
     "src": "power-bank.mp4",
     "duration": 15
@@ -98,7 +98,7 @@ const archive = [
   {
     "group": "电商与投放",
     "title": "柠馋馋 · 柠檬无骨凤爪",
-    "desc": "以夸张人物反应、口味提示与产品特写形成高密度节奏，强化零食的即时诱惑。",
+    "desc": "镜头挨着一桌柠檬凤爪，先看试吃的人咬下第一口。等表情有了变化，再切近，给辣椒和柠檬片一个满屏。",
     "cover": "chicken-feet-poster.jpg",
     "src": "chicken-feet.mp4",
     "duration": 15
@@ -106,7 +106,7 @@ const archive = [
   {
     "group": "电商与投放",
     "title": "怀旧掌机竖屏产品广告",
-    "desc": "以真人口播与掌机演示连接怀旧情绪和即玩卖点，形成轻快、直接的社交平台表达。",
+    "desc": "格斗、赛车、方块、横版闯关，四种游戏接连换了一遍。握掌机的两只手还在原处，拇指一直没离开按键。",
     "cover": "pocket-fighter-poster.jpg",
     "src": "pocket-fighter.mp4",
     "duration": 17
@@ -114,7 +114,7 @@ const archive = [
   {
     "group": "电商与投放",
     "title": "余烬车队 · 向废土进发",
-    "desc": "以直接冲突、即时反馈和升级爽点组织竖屏买量节奏，让信息在前三秒快速成立。",
+    "desc": "车顶正打得火热，车里的人却靠着椅背喝饮料。这支 15 秒游戏广告把最慢的一镜留给了车厢里。",
     "cover": "game-wholesale-poster.jpg",
     "src": "game-wholesale.mp4",
     "duration": 15
@@ -122,7 +122,7 @@ const archive = [
   {
     "group": "叙事与资讯",
     "title": "悬剑劫 · 仙侠短片",
-    "desc": "以荒漠、悬剑与江湖危机建立武侠世界观，完成长时叙事、镜头衔接与氛围统一。",
+    "desc": "林轩手边是一柄锈剑，头顶悬着天罚巨剑。《悬剑劫》用了两张 LibTV 画布，一张讲他的过去，另一张专门处理他倒下又站起来的那几秒。",
     "cover": "hanging-sword-cover-selected.jpg",
     "src": "hanging-sword.mp4",
     "duration": 172
@@ -130,7 +130,7 @@ const archive = [
   {
     "group": "叙事与资讯",
     "title": "虚幻竞技场 · 烬土回响",
-    "desc": "围绕废土竞技与机械生命建立高强度视觉世界，通过长时镜头组织强化电影化沉浸感。",
+    "desc": "两台机甲在废土上迎面冲撞。开火、冲刺和撞击分开生成，中间穿插驾驶舱视角，把三段动作接成一场对决。",
     "cover": "fantasy-arena-cover-selected.jpg",
     "src": "fantasy-arena.mp4",
     "duration": 110
@@ -138,7 +138,7 @@ const archive = [
   {
     "group": "叙事与资讯",
     "title": "温情家庭竖屏叙事短片",
-    "desc": "以温馨家庭叙事与生活细节承载情绪，在短视频语境里完成有起伏、有落点的小故事。",
+    "desc": "一家人围着饭桌，画面里很容易找到奶奶。她穿着一件黄上衣。等人都散了，那件黄上衣又回到窗边的藤椅上。",
     "cover": "warm-grandma-poster.jpg",
     "src": "warm-grandma.mp4",
     "duration": 38
@@ -146,7 +146,7 @@ const archive = [
   {
     "group": "叙事与资讯",
     "title": "AI 时代自媒体资讯视频",
-    "desc": "以报刊拼贴、资料画面和信息字幕构成新闻语法，提升复杂议题的观看节奏与可信感。",
+    "desc": "报纸、黑白照片和数据图表交替出现。画面换得快，我把字幕留在差不多的高度，读到下一句时，眼睛不用重新找位置。",
     "cover": "ai-news-poster.jpg",
     "src": "ai-news.mp4",
     "duration": 82
@@ -154,7 +154,7 @@ const archive = [
   {
     "group": "平面与 IP",
     "title": "饺个朋友品牌 IP 全案",
-    "desc": "把亲切的社交语义转化成可识别、可延展的饺子 IP，覆盖品牌策略、角色、语言与传播应用。",
+    "desc": "饺子顶上的褶边，我把它画成了头发。换表情、换动作，甚至缩到点单页的一枚小图标，还是能凭那几道褶认出它。",
     "cover": "dumpling-ip-cover.webp",
     "src": "",
     "caseId": "ip"
@@ -162,7 +162,7 @@ const archive = [
   {
     "group": "平面与 IP",
     "title": "VITARA X1 Pro 旗舰手机详情",
-    "desc": "围绕影像、性能与旗舰工艺重组信息层级，建立从首屏冲击到参数说服的完整电商叙事。",
+    "desc": "我把摄影棚搬到了月面。四张详情图里的手机时而完整、时而拆开，背后那条地平线始终没动。",
     "cover": "phone-v2-hero.png",
     "src": "",
     "caseId": "phone"
@@ -170,7 +170,7 @@ const archive = [
   {
     "group": "平面与 IP",
     "title": "Cold-X 冷萃咖啡机详情",
-    "desc": "围绕快速冷萃、大容量、易清洁和智能操作建立完整卖点链路，形成清晰的家电详情页节奏。",
+    "desc": "这 11 页从一杯冰咖啡开始。水怎么流，滤网怎么洗，哪台放得下自家的厨房台面，往下翻都能找到。",
     "cover": "coldx-cover.webp",
     "src": "",
     "pages": [
@@ -190,28 +190,28 @@ const archive = [
   {
     "group": "平面与 IP",
     "title": "AURORA M7 无线鼠标详情",
-    "desc": "从传感器性能、连接方式到握持体验与使用场景，完成一条兼顾科技感和购买说服的页面叙事。",
+    "desc": "白色鼠标放在深色岩石上。往下翻一屏，外壳抬起来，露出里面的传感器。三种连接方式、重量和续航排在后面，方便对照。",
     "cover": "mouse-detail.webp",
     "src": ""
   },
   {
     "group": "平面与 IP",
     "title": "柿山居民宿视觉提案",
-    "desc": "以居、憩、栖、浴、庭、食、途、望、读、归十个空间切片，构建温润安静的民宿视觉语言。",
+    "desc": "从“居”到“归”，柿山居的十段长页各用一个字起头。最先看到山里的整栋房子，最后看到木门前的一双拖鞋。",
     "cover": "homestay-visual.webp",
     "src": ""
   },
   {
     "group": "平面与 IP",
     "title": "事事如意东方杂志封面",
-    "desc": "以复古雕版、东方祝愿与当代版式构成高密度视觉封面，探索传统意象的现代转译。",
+    "desc": "兔子弓手站在右边，耳朵快碰到刊头了。左边一整条墨绿留给“事事如意”，四个字从上往下读。",
     "cover": "magazine-cover.webp",
     "src": ""
   },
   {
     "group": "平面与 IP",
     "title": "澄心东方书籍封面",
-    "desc": "以墨绿、橙色和静坐人物形成克制的精神气质，让东方内观主题在当代书籍语境中成立。",
+    "desc": "《澄心》只用墨绿、橙和白。衣袍是一整块橙色，到了脸上，橙色收成一根细线。",
     "cover": "book-cover.webp",
     "src": ""
   }
