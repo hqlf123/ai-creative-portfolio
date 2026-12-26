@@ -1,9 +1,11 @@
+const homeTitle=document.title
 const $=s=>document.querySelector(s), dialog=$('#case'), box=$('#inside'), zoom=$('#zoom')
 const outward='<i class="out"></i>', arrow='<i class="arrow"></i>'
 const features=[
+ ['sword','The Hanging Sword','仙侠短片　02:52','editions/sword.webp','66% 50%','悬剑劫，林轩面对云层中倒悬的巨剑'],
  ['weather','Human Weather','艺术集 · 第一期','plates/air-alt1.webp','75% 50%','荒漠中的白绢被风抬起，映出一个人的身影'],
  ['valley','First Train','轨道交通概念片','media/valley.webp?v=42','56% 48%','清晨，白色列车驶过山谷'],
- ['tide','Tide Interval','酒店品牌全案','plates/tide-01.webp','50% 0%','潮隙，海堤上穿红雨衣的旅人走向窗灯']
+ ['tide','Tide Interval','酒店品牌全案','plates/tide-coast.webp','50% 50%','潮隙，海堤上穿红雨衣的旅人走向窗灯']
 ]
 $('#slideTotal').textContent=pad(features.length)
 let slide=0
@@ -17,7 +19,7 @@ function show(n){
  else avif.removeAttribute('srcset')
  node.style.objectPosition=pos;node.src=src;node.alt=alt
  const f=$('#feature')
- f.href='#'+id;f.querySelector('h1 span').textContent=byId[id].title;f.querySelector('em').textContent=en;f.querySelector('.subject').textContent=sub
+ f.href='#'+id;f.querySelector('span').textContent=byId[id].cardTitle||byId[id].title;f.querySelector('em').textContent=sub
  $('#counter').textContent=pad(slide+1);$('.rail').style.setProperty('--at',(slide+1)*100/features.length+'%')
 }
 // The first cover is already requested by the document when opening the homepage.
@@ -75,20 +77,38 @@ function watchGrid(){
   else loadVisible(el)
  }
 }
+function plainCover(x,i){
+ return `<img data-file="${coverURL(x.cover)}" alt="" decoding="async" fetchpriority="${i<3?'auto':'low'}">`
+}
+function sceneCover(x){
+ return (x.id==='skin'?[0,1,2]:[0,1,3]).map(i=>`<img data-file="editions/${x.id}-${i}.webp" alt="" decoding="async">`).join('')
+}
 function card(x,i){
  const label=detailLabel(x)
- const link=x.href||'#'+x.id
+ const link=x.href||'#'+x.id+(x.videos?.length?'/play':'')
+ const editor=x.focus?[x.focus[0],x.focus[1]].join(' · '):x.subtitle+(x.threeD&&!x.subtitle.includes('AI')?'　·　AI 三维':'')
+ const strip=x.portrait&&reelShots[x.id]&&!listMode
+ const thumb=strip?sceneCover(x):plainCover(x,i)
  return `<article class="tile ${x.portrait?'vertical':''}">
- <a class="worklink" href="${link}" aria-label="${x.title}，${x.subtitle}"><div class="art"><img data-file="${coverURL(x.cover)}" alt="" decoding="async" fetchpriority="${i<3?'auto':'low'}">
+ <a class="worklink" href="${link}" aria-label="${x.title}，${x.subtitle}"><div class="art ${strip?'triptych':''}">${thumb}
  ${label?'<span class="timing">'+(x.videos?.length?'<i class="tinyplay"></i>':'')+label+'</span>':''}</div>
- <div class="titles"><h3>${x.title}</h3><span>${x.subtitle}${x.threeD&&!x.subtitle.includes('AI')?'　·　AI 三维':''}</span></div></a>
+ <div class="titles"><h3>${washIds.includes(x.id)?x.title:x.cardTitle||x.title}</h3><span>${editor}</span></div></a>
  <a class="flowlink" aria-label="${x.title}的工作流" href="#${x.id}/flow">工作流 ${outward}</a></article>`
 }
 function renderGrid(){
  const [label,items]=filters[category]||collections[category],q=query.value.toLowerCase().trim()
- $('#sectionTitle').textContent=q?'搜索':Object.hasOwn(collections,category)?label:'作品'
+ const inLane=Object.hasOwn(lanes,category)&&!q
+ document.body.classList.toggle('hasLane',inLane)
+ $('#sectionTitle').textContent=q?'搜索':inLane?(category==='commerce'?'更多作品':'本辑作品'):Object.hasOwn(collections,category)?label:'作品'
+ if(!inLane||$('#lane').dataset.route!==category){$('#lane').innerHTML=inLane?laneHtml(category):'';$('#lane').dataset.route=inLane?category:''}
+ for(const a of document.querySelectorAll('#directions a')){
+  if(inLane&&a.hash==='#'+category)a.setAttribute('aria-current','page')
+  else a.removeAttribute('aria-current')
+ }
+ if(!dialog.open)document.title=inLane?(label+' · 罗天翔 AIGC 编导'):homeTitle
+
  let results=items.filter(x=>!group||x.subtitle===group)
- if(q)results=ordered.filter(x=>[x.title,x.subtitle,x.process,...x.tools,x.desc,x.threeD?'AI 3D 三维 建模 渲染':'',x.id].join(' ').toLowerCase().includes(q))
+ if(q)results=ordered.filter(x=>[x.title,x.subtitle,x.keywords,x.process,...x.tools,x.desc,x.videos?.length?'AIGC AI视频 AI 视频 剪辑':'',x.tools.includes('ComfyUI')?'生图 节点工作流':'',x.threeD?'AI 3D 三维 建模 渲染':'',x.id].join(' ').toLowerCase().includes(q))
  $('#count').textContent=pad(results.length)
  $('#filters').innerHTML=btns(Object.entries(filters).map(([k,v])=>[k,v[0]]),q?'':category,'data-filter')
  const isClient=category==='commercial'&&!q
@@ -121,8 +141,18 @@ $('#filters').onclick=e=>{
  history.replaceState(null,'','#'+key)
  selectCategory(key)
  $('#filters [aria-pressed=true]').focus({preventScroll:true})
+ $('#works').scrollIntoView()
 }
 $('#scope').onclick=e=>{if(e.target.hasAttribute('data-group')){group=e.target.dataset.group;renderGrid()}}
+$('#lane').onclick=e=>{
+ const t=e.target.closest('[data-stage]')
+ if(!t)return
+ const n=Number(t.dataset.stage)
+ for(const a of document.querySelectorAll('[data-stage]'))a.setAttribute('aria-pressed',String(a===t))
+ $('#washCaption h4').textContent=washStory[n][0]
+ $('#washCaption p').textContent=washStory[n][1]
+ $('#moments').innerHTML=washStages(n)
+}
 function renderLab(){
  $('#tech').innerHTML=btns(Object.keys(techniques).map(t=>[t,t]),tech,'data-tech')
  const results=flowList.filter(techniques[tech])
@@ -206,7 +236,7 @@ function mediaControls(x,mode){
    if(video.readyState>=1)seek()
    else video.addEventListener('loadedmetadata',seek,{once:true})
   }
-  video.play().catch(()=>{})
+  video.play().catch(()=>{video.controls=true})
  }
 }
 const editionFile=(name,path)=>['far','near','directors','ridge','tide'].includes(name)?path+'?v=42':path
@@ -274,7 +304,7 @@ function openProject(x,mode){
  turnPage=null
  $('#share').textContent='复制链接'
  $('#jumpflow').hidden=x.id==='mj'
- document.title=x.title+' · 罗天翔 AIGC 设计师'
+ document.title=x.title+' · 罗天翔 AIGC 编导'
  const k=x.id, video=x.videos?.length, pics=x.images||[]
  const related=x.related||[]
  let offset=0
@@ -285,8 +315,8 @@ function openProject(x,mode){
   box.querySelector('#workflow').insertAdjacentHTML('beforebegin','<h3>设计拆解</h3>')
   box.insertAdjacentHTML('beforeend',linkGroup(k==='mecha-turn'?['mecha','arena']:visualKeys.filter(id=>id!==k)))
  }else{
-  const kind=x.client!=null?(x.client<3?'商业委托':'商业作品'):x.type==='code'?'互动作品':x.id==='library'||x.id==='senvo'||x.id==='vayro'?'视觉研究':'独立创作'
-  const [headline,context]=['mecha','spring'].includes(k)?x.title.split(' · '):[x.title]
+  const kind=x.focus?x.focus[1]:x.client!=null?(x.client<3?'商业委托':'商业作品'):x.type==='code'?'互动作品':x.id==='library'||x.id==='senvo'||x.id==='vayro'?'视觉研究':'独立创作'
+  const [headline,context]=x.focus?[k==='skin'?x.title:([ ...washIds,'xiaomi','ultraman'].includes(k)?x.title:x.cardTitle),x.focus[0]]:[x.title]
  const head=`<div class="detailhead"><div><small>${kind}　/　${context||x.subtitle}</small><h2>${headline}</h2></div><div>${x.threeD?'<strong>'+x.process+'</strong>':''}<p>${x.desc}</p></div></div>`
   let media=''
   if(video)media=videoHtml(x,mode)
@@ -294,8 +324,10 @@ function openProject(x,mode){
   else if(x.href)media='<a class="experience" href="'+x.href+'"><img src="'+x.cover+'" alt="">' + x.steps[0].title + ' ↗</a>'
   else if(pics.length){media='<div class="mainphoto">'+picture(pics[0],x.title)+'</div>';offset=1}
   if(x.times&&k!=='rain')media+='<div class="shots">'+x.times.map((t,i)=>`<button data-t="${t}"><img loading="lazy" src="media/${k}${i+1}.webp" alt="成片截图">▶ ${formatTime(t)}</button>`).join('')+'</div>'
-  const method=k==='rain'?rainWorkflow():`<section id="workflow"><div class="flowhead"><small>${x.process||'制作方法'}</small><h3>工作流</h3><p>${x.tools.join('　/　')}</p></div><div>${x.client<3?roleLine(x.client)+campaign(x.client):''}${steps(x.type==='code'?x.steps.slice(1):x.steps)}</div></section>`
-  display(head+media+method)
+  const method=k==='rain'?rainWorkflow():k==='skin'?skinProcess():`<section id="workflow"><div class="flowhead"><small>${x.process||'制作方法'}</small><h3>工作流</h3><p>${x.tools.join('　/　')}</p></div><div>${x.client<3?roleLine(x.client)+campaign(x.client):''}${steps(x.type==='code'?x.steps.slice(1):x.steps)}</div></section>`
+  const montage=timedStills(x)
+  const view=x.portrait&&montage?'<div class="upright"><div>'+media+'</div>'+montage+'</div>':media+montage
+  display(head+washNav(x)+view+method)
   if(k==='rain')bindRain(box)
   if(x.book)bookControls(x,mode)
   if(video)mediaControls(x,mode)
@@ -333,27 +365,50 @@ box.addEventListener('click',e=>{
  e.preventDefault();$('#zoom img').src=photo.href;$('#zoom img').alt=photo.querySelector('img').alt;zoom.showModal()
 })
 zoom.onclick=()=>zoom.close()
-const baseTitle=document.title
+const baseTitle=homeTitle
 function clearCase(){
  resetPlayer()
  if(zoom.open)zoom.close()
  if(dialog.open)dialog.close()
- box.replaceChildren();turnPage=null;document.title=baseTitle
+ box.replaceChildren();turnPage=null;document.title=lanes[category]?lanes[category].name+' · 罗天翔 AIGC 编导':baseTitle
  watchGrid()
 }
 function route(event){
  const [id,mode]=location.hash.slice(1).split('/')
+ if(id==='hooks'){openHooks();return}
  if(Object.hasOwn(byId,id)){openProject(byId[id],mode);return}
  const restore=dialog.open&&event?.type==='popstate'
  clearCase()
  if(restore)return
  if(id==='works'||Object.hasOwn(filters,id)||Object.hasOwn(collections,id)){
-  selectCategory(id==='works'?'selected':id);$('#works').scrollIntoView()
- }else if(id==='lab'||id==='about'||id==='top')$('#'+id).scrollIntoView()
+  selectCategory(id==='works'?'selected':id);$(Object.hasOwn(lanes,id)?'#directions':'#works').scrollIntoView()
+ }else if(id==='lab'||id==='about'||id==='top'||id==='directions')$('#'+id).scrollIntoView()
+}
+function openHooks(){
+ visibleMedia?.disconnect()
+ turnPage=null
+ $('#jumpflow').hidden=true
+ $('#share').textContent='复制链接'
+ document.title='前 3 秒开场试剪 · 罗天翔'
+ display(studyHtml())
+ const v=box.querySelector('video')
+ unloadPlayer=()=>{v.pause();v.removeAttribute('src');v.load()}
+ for(const b of box.querySelectorAll('[data-hook]'))b.onclick=()=>{
+  const key=b.dataset.hook
+  for(const x of box.querySelectorAll('[data-hook]'))x.setAttribute('aria-pressed',String(b===x))
+  $('#nowCut').textContent=key==='a'?'A · 先看夫妻争执':'B · 先看洗鞋袋'
+  v.pause()
+  v.poster='editions/amazon-'+(key==='a'?0:1)+'.webp'
+  v.src='editions/hook-'+key+'.mp4'
+  v.play().catch(()=>{})
+ }
 }
 function closeCase(){
  if(history.state?.caseOpen){history.back();return}
- clearCase();history.replaceState(null,'',location.pathname+location.search+'#works');$('#works').scrollIntoView()
+ const id=location.hash.slice(1).split('/')[0]
+ const lane=(id==='hooks'||washIds.includes(id)||id==='skin')?'commerce':(['spring','sword','rain','xiaomi','ultraman'].includes(id)?'story':['arena','mecha','gate','seaside','convoy'].includes(id)?'visual':'works')
+ history.replaceState(null,'',location.pathname+location.search+'#'+lane)
+ route()
 }
 $('#close').onclick=$('#cross').onclick=closeCase
 dialog.oncancel=e=>{e.preventDefault();closeCase()}
@@ -363,7 +418,7 @@ document.addEventListener('click',e=>{
  if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented)return
  const [id]=a.hash.slice(1).split('/')
  e.preventDefault()
- if(Object.hasOwn(byId,id)){
+ if(id==='hooks'||Object.hasOwn(byId,id)){
    if(dialog.open)history.replaceState(history.state,'',a.hash)
    else history.pushState({caseOpen:true},'',a.hash)
  }else history.replaceState(null,'',a.hash)

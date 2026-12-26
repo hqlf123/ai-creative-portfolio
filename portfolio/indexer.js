@@ -1,17 +1,17 @@
 const formatTime = n => [Math.floor(n/60),Math.floor(n%60)].map(pad).join(':')
 function pad(n){return String(n).padStart(2,'0')}
-const ids = ['xiaomi','ultraman','spring','headphones','mecha','soda','shishanju','journey','dumpling','hosiery','amazon','power','lemon','handheld','convoy','sword','arena','grandma','news','ip','phone','coldx','aurora','homestay','magazine','book']
+const ids = ['xiaomi','ultraman','spring','headphones','mecha','soda','shishanju','journey','dumpling','hosiery','amazon','power','lemon','handheld','convoy','sword','arena','grandma','news','ip','phone','coldx','aurora','homestay','magazine','book','wash-home','wash-es','skin']
 const imageItem=(src,caption='')=>({src,caption})
 const oldPics=(key,start,count)=>Array.from({length:count},(_,n)=>imageItem('media/'+key+(start+n)+'.webp'))
 const commercial=archive.map((item,i)=>{
  const id=ids[i], f=films[id], copy=data[id], cover='commercial/'+item.cover
  const tools=f?[oiiProjects[id]?'OiiOii':'LibTV','分镜','剪辑']:i===4?['WebUI','机甲设定']:i<3?['分镜','角色与场景','剪辑']:item.src?['镜头设计','剪辑']:['版面设计']
  const images=id==='spring'?[...oldPics('spring',1,3),imageItem('media/flow.webp','原项目画布，记录分镜、角色和场景之间的关系。')]:id==='phone'?oldPics('phone',0,4):id==='ip'?oldPics('ip',1,17):item.src?[]:(item.pages||[item.cover]).map(n=>imageItem('commercial/'+n))
- const source=f?.steps||copy?.[5]||analysisNotes[i]
+ const source=f?.steps||copy?.[5]||item.breakdown||analysisNotes[i]
  return {id,client:i,title:item.title,subtitle:item.group,desc:copy?.[4]||item.desc,tools,cover,images,
   videos:item.src?[{src:'commercial/'+item.src,title:item.title,poster:cover,duration:formatTime(item.duration)}]:[],
   steps:source,process:f?(oiiProjects[id]?'OiiOii 分镜与声音':'LibTV 节点与连线'):id==='spring'?'分镜与原项目画布':!copy?(item.src?'成片拆解':'版面拆解'):'设计过程',
-  type:item.src?'film':'design',portrait:[10,11,12,13,14,17,21,22,23,24].includes(i),board:!!f,
+  type:item.src?'film':'design',portrait:!!item.breakdown||[10,11,12,13,14,17,21,22,23,24].includes(i),board:!!f,
   related:({3:['shishanju'],4:['arena','mecha-turn'],6:['homestay'],8:['ip'],16:['mecha','mecha-turn'],19:['dumpling'],23:['shishanju']})[i]}
 })
 const classics=['rain','time','gate','seaside','alpine'].map(id=>{
@@ -31,7 +31,7 @@ const other=[{id:'mj',title:'同一列车，两种构图',subtitle:'提示词练
 const all=[...recent,...commercial,...classics,...studies,...interactives]
 const byId=Object.fromEntries([...all,...other].map(x=>[x.id,x]))
 const priority=(items,keys)=>[...new Set([...keys.map(k=>byId[k]).filter(x=>items.includes(x)),...items])]
-const picks=['rain','mecha','spring','tea','valley','air','weather','m07-rally','wind','mossen','fell','ridge'].map(k=>byId[k])
+const picks=['spring','amazon','mecha','sword','skin','rain','convoy','headphones','tea','arena','fell','tide'].map(k=>byId[k])
 const ordered=priority(all,picks.map(x=>x.id))
 const brandIds=new Set(['tide','gift','mossen','lito','ridge','air','ip','cat-coffee','indigo-bloom','homestay'])
 const brandProject=x=>brandIds.has(x.id)
@@ -45,9 +45,9 @@ const filters={
  code:['AI 创意编程',interactives],
  all:['全部',ordered]
 }
-// 专项入口由主导航和旧书签进入，不与制作方向混排。
+// Retain direct links for previous collections alongside the three screening routes.
 const collections={commercial:['商业项目',commercial],recent:['近期',priority(recent,['reel','valley','wind','tea','fell','weather','level','moon','space','ebb','m07-rally','same-moon'])]}
-const flowList=priority([...all,...other],['rain','mecha','spring','tide','valley','tea','m07-rally','amazon','shishanju','gate','weather','time','seaside','mj','mecha-turn'])
+const flowList=priority([...all,...other],['amazon','rain','spring','sword','mecha','seaside','skin','wash-home','wash-es','convoy','tide','valley','tea','m07-rally','shishanju','gate','weather','time','mj','mecha-turn'])
 const techniques={
  '全部':()=>true,'AI 三维':x=>x.threeD,'AI 视频制作':x=>x.videos?.length||x.id==='treatments',
  'AI 品牌设计':brandProject,'AI 视觉创作':x=>visualProject(x)||['mj','mecha-turn'].includes(x.id),

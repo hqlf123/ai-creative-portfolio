@@ -3,7 +3,7 @@ import fs from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
 test("Pages entry and scripts", () => {
-  assert.match(fs.readFileSync("docs/index.html", "utf8"), /罗天翔 · AIGC 设计师/);
+  assert.match(fs.readFileSync("docs/index.html", "utf8"), /罗天翔 · AIGC 编导与视觉设计/);
   for (const f of ["app.js", "records.js"]) new vm.Script(fs.readFileSync("docs/" + f, "utf8"));
   for (const f of ["style.css", "resume.pdf", "portfolio.pdf"]) assert.ok(fs.statSync("docs/" + f).size);
   assert.ok(fs.statSync("docs/portfolio.pdf").size < 300000000);
@@ -49,9 +49,9 @@ test("All project routes, page images, credits and process notes",()=>{
  new vm.Script(bundle.slice(0,end)).runInContext(ctx);
  const {all,recent,byId,flowList}=vm.runInContext("({all,recent,byId,flowList})",ctx);
  assert.equal(recent.length,24);
- assert.equal(all.length,62);
+ assert.equal(all.length,65);
  assert.equal(flowList.length,Object.keys(byId).length);
- assert.equal(all.flatMap(x=>x.videos||[]).length,37);
+ assert.equal(all.flatMap(x=>x.videos||[]).length,40);
  for(const id of ["ip","coldx","xiaomi","valley","fell","tea","weather"])assert.ok(byId[id]);
  const check=path=>assert.ok(fs.statSync("docs/"+path).size,path);
  for(const x of all){
@@ -72,7 +72,7 @@ test("All project routes, page images, credits and process notes",()=>{
  }
  for(const key of ["wind","valley","ebb"])assert.ok(byId[key].credits.some(c=>/Scott Buckley/.test(c.text)));
  const {picks,filters,rainShotLines,rainPrompt,rainParts,rainWorkflow}=vm.runInContext('({picks,filters,rainShotLines,rainPrompt,rainParts,rainWorkflow})',ctx);
- assert.equal(picks.slice(0,3).map(x=>x.id).join(','),'rain,mecha,spring');
+ assert.equal(picks.slice(0,3).map(x=>x.id).join(','),'spring,amazon,mecha');
  assert.equal(picks.some(x=>x.id==='xiaomi'),false);
  assert.ok(byId.spring.videos[0].duration==='04:37');
  assert.match(byId.mecha.title,/机甲创意玩具广告/);
@@ -116,15 +116,15 @@ test("All project routes, page images, credits and process notes",()=>{
  assert.ok(filters.brand[1].includes(byId.tide));
  assert.ok(filters.films[1].includes(byId.rain));
  assert.ok(filters.three[1].includes(byId['m07-rally']));
- assert.ok(fs.readFileSync('docs/app.js','utf8').match(/const features=\[\s*\['weather'[^\n]+\n\s*\['valley'[^\n]+\n\s*\['tide'/));
+ assert.ok(fs.readFileSync('docs/app.js','utf8').match(/const features=\[\s*\['sword'[^\n]+\n\s*\['weather'[^\n]+\n\s*\['valley'[^\n]+\n\s*\['tide'/));
  new vm.Script(fs.readFileSync('docs/hotel/stay.js','utf8'));
  assert.doesNotMatch(fs.readFileSync("docs/studio/index.html","utf8"),/潮汐来信|TIDAL MAIL/i);
  check("studio/index.html");check("plates/citations.html");
 })
 test("Full commercial archive and custom poster",()=>{
  const items=vm.runInNewContext(fs.readFileSync("docs/commercial.js","utf8")+"\narchive");
- assert.equal(items.length,26);
- assert.equal(items.filter(w=>w.src).length,19);
+ assert.equal(items.length,29);
+ assert.equal(items.filter(w=>w.src).length,22);
  assert.ok(items.slice(0,3).every(w=>w.src.includes("xiaomi-pengcheng")));
  for(const w of items)for(const f of [w.cover,w.src,...w.pages||[]].filter(Boolean))
    assert.equal(fs.statSync("docs/commercial/"+f).size,fs.statSync("public/assets/"+f).size);
@@ -164,3 +164,38 @@ test("Visual studies and shared WebUI turnaround",()=>{
  assert.ok(turnStudy.negative && fs.statSync("docs/media/"+turnStudy.asset+".webp").size)
 })
 
+
+test('Screening routes, original films, proof frames and short studies',()=>{
+ const bundle=fs.readFileSync('docs/portfolio.js','utf8')
+ const data=vm.runInNewContext(bundle.slice(0,bundle.lastIndexOf('// app.js\n'))+'\n;({lanes,all,byId,reelShots,collections,washIds})',{document:{addEventListener(){}}})
+ const {lanes,byId,reelShots,collections,washIds}=data
+ assert.equal(new Set(data.all.map(x=>x.id)).size,65)
+ for(const [id,lane] of Object.entries(lanes)){
+  assert.equal(collections[id][1].length,lane.items.length)
+  assert.ok(lane.items.every(k=>byId[k]))
+  assert.equal(lane.items.length,new Set(lane.items).size)
+  const pdf=fs.readFileSync('docs/editions/'+id+'.pdf')
+  assert.ok(pdf.length>100000 && pdf.length<10000000 && pdf.slice(0,5).toString()==='%PDF-')
+ }
+ for(const id of [...washIds,'skin']){
+  assert.ok(byId[id].portrait)
+  assert.equal(byId[id].focus[1],'AI 全流程独立制作')
+  assert.ok(collections.commercial[1].includes(byId[id]))
+ }
+ assert.equal(byId.amazon.videos[0].src,'commercial/amazon-shoe-wash.mp4')
+ assert.equal(byId.amazon.board,true)
+ assert.ok(byId.skin.desc.includes('AI 情景演绎'))
+ assert.ok(byId.skin.tools.includes('Seedance 2.0'))
+ assert.ok(byId.skin.tools.includes('Seedream 5.5'))
+ for(let i=0;i<7;i++)assert.ok(fs.statSync('docs/editions/skin-cut-'+i+'.webp').size)
+ for(const [id,times] of Object.entries(reelShots)){
+  const [m,s]=byId[id].videos[0].duration.split(':').map(Number)
+  assert.equal(times.length,4)
+  for(const [i,[t,caption]] of times.entries()){
+   assert.ok(t>=0&&t<=m*60+s+0.5&&caption)
+   assert.ok(!i||times[i-1][0]<t)
+   assert.ok(fs.statSync('docs/editions/'+id+'-'+i+'.webp').size)
+  }
+ }
+ for(const k of ['a','b'])assert.ok(fs.statSync('docs/editions/hook-'+k+'.mp4').size>200000)
+})

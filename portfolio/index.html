@@ -2,40 +2,48 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>罗天翔 · AIGC 设计师 | Luo Tianxiang</title>
-<meta name="description" content="罗天翔的 AIGC 设计作品集。收录动画、商业广告、品牌设计、AI 三维建模与渲染及创意编程，附分镜、原始提示词与制作记录。">
+<title>罗天翔 · AIGC 编导与视觉设计 | Luo Tianxiang</title>
+<meta name="description" content="罗天翔的 AIGC 作品集。AI 微短剧与漫剧、跨境电商与信息流广告、品牌与游戏视觉。看成片、分镜、原始提示词和制作画布。">
 <meta name="theme-color" content="#f7f7f3">
-<meta property="og:title" content="罗天翔 · AIGC 设计师">
-<meta property="og:image" content="https://hqlf123.github.io/ai-creative-portfolio/plates/air-alt1.webp">
+<meta property="og:title" content="罗天翔 · AIGC 编导与视觉设计">
+<meta property="og:image" content="https://hqlf123.github.io/ai-creative-portfolio/editions/sword.webp">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="style.css?v=16e62125000d">
 </head>
 <body>
-<a class="skip" href="#works">跳到作品</a>
-<header id="top" data-project="weather">
- <div class="backdrop"><picture><source id="weatherSource" type="image/avif"><img id="hero" alt="人间气候，荒漠中的白绢被风抬起，映出一个人的身影" style="object-position:75% 50%" fetchpriority="high"></picture></div>
+<a class="skip" href="#directions">跳到作品方向</a>
+<header id="top" data-project="sword">
+ <div class="backdrop"><picture><source id="weatherSource" type="image/avif"><img id="hero" alt="悬剑劫，林轩面对云层中倒悬的巨剑" style="object-position:66% 50%" fetchpriority="high"></picture></div>
  <script>
  if (!location.hash || location.hash==='#top') {
-   document.getElementById('weatherSource').srcset='quick/weather.avif'
-   document.getElementById('hero').src='plates/air-alt1.webp'
+   document.getElementById('hero').src='editions/sword.webp'
  }
  </script>
  <nav aria-label="主导航" id="nav">
   <a class="brand" href="#top" aria-label="罗天翔，回到首页"><svg viewBox="0 0 60 34" width="56" fill="currentColor" aria-hidden="true"><path d="M12 1h8L11 25h13l-3 8H0zM23 1h23l-3 8h-7l-8 22-4-10 5-12h-9zM46 10l4 5 6-6h4l-8 12 7 12h-9l-4-6-6 6h-9l11-13-4-7z"/></svg>
-  <span>罗天翔 <em>AIGC 设计师</em></span></a>
+  <span>罗天翔 <em>AIGC 编导</em></span></a>
   <div class="navlinks" id="navlinks"><a href="#works">作品</a><a href="#commercial">商业项目</a><a href="#lab">工作流</a><a href="#about">关于我</a></div>
-  <div class="endnav"><a href="portfolio.pdf?v=c27d477a80a4" target="_blank" rel="noopener">作品集 PDF <i class="out"></i></a><a href="resume.pdf?v=42" target="_blank" rel="noopener">简历 <i class="out"></i></a><button id="menu" aria-label="菜单" aria-controls="navlinks" aria-expanded="false"><i></i><i></i></button></div>
+  <div class="endnav"><a href="portfolio.pdf?v=4036ba4fb9dc" target="_blank" rel="noopener">作品集 PDF <i class="out"></i></a><a href="resume.pdf?v=9eeffa0439ba" target="_blank" rel="noopener">简历 <i class="out"></i></a><button id="menu" aria-label="菜单" aria-controls="navlinks" aria-expanded="false"><i></i><i></i></button></div>
  </nav>
- <div class="exhibit" aria-live="polite">
-  <a href="#weather" id="feature"><h1><span>人间气候</span><em>Human Weather</em></h1><span class="subject">艺术集 · 第一期</span><span class="enter">查看项目 <i class="out"></i></span></a>
+ <div class="exhibit">
+  <p class="mast">LUO TIANXIANG　 /　 SELECTED WORK　 2026</p>
+  <h1>AIGC 编导<span>与</span>视觉设计</h1>
+  <p class="experienceLine">参与交付 20 余条汽车、游戏与品牌作品。<br>从脚本、分镜到 AI 生成和后期，独立完成商业短片。</p>
+  <a href="#reel/play" class="reel"><i class="play"></i>播放导演选辑 <span id="runtime"></span></a>
  </div>
  <div class="deck">
-  <a href="#reel/play" class="reel"><i class="play"></i>导演选辑 <span id="runtime"></span></a>
-  <div class="arrows"><span id="counter">01</span><span class="rail"></span><span id="slideTotal">03</span><button id="prev" aria-label="上一个封面项目"><i class="arrow left"></i></button><button id="next" aria-label="下一个封面项目"><i class="arrow"></i></button></div>
+  <a href="#sword" id="feature"><span>悬剑劫</span><em>仙侠短片　02:52</em><i class="out"></i></a>
+  <div class="arrows"><span id="counter">01</span><span class="rail"></span><span id="slideTotal">04</span><button id="prev" aria-label="上一个封面项目"><i class="arrow left"></i></button><button id="next" aria-label="下一个封面项目"><i class="arrow"></i></button></div>
  </div>
 </header>
 <main>
+<section id="directions" aria-label="作品方向">
+ <a href="#story"><i>01</i><div><h2>AI 短剧与漫剧</h2><p>真人与 AI 短剧　/　水墨分镜</p></div><i class="arrow"></i></a>
+ <a href="#commerce"><i>02</i><div><h2>跨境电商与信息流</h2><p>英、西语字幕　/　开场试剪</p></div><i class="arrow"></i></a>
+ <a href="#visual"><i>03</i><div><h2>品牌、游戏与二次元</h2><p>品牌短片　/　机甲设定与场景生图</p></div><i class="arrow"></i></a>
+</section>
 <section id="works">
+ <div id="lane"></div>
  <div class="toolbar">
   <div class="sectiontitle"><h2 id="sectionTitle">作品</h2><span id="count"></span></div>
   <div id="filters" aria-label="作品分类"></div>
@@ -50,20 +58,21 @@
  <div id="more"></div>
 </section>
 <section id="lab">
- <div class="labhead"><div><span class="kicker">Process</span><h2>工作流</h2></div><p>选一件作品看它是怎么做的。《杉雨一线》有可灵首帧和原始提示词，《机械陀飞轮》可以下载渲染工程。</p></div>
+ <div class="labhead"><div><span class="kicker">Process</span><h2>工作流</h2></div><p>《洗鞋袋》可查 LibTV 画布，《杉雨一线》保留了首帧和原始提示词。打开《海风过站》可下载 ComfyUI 工作流。</p></div>
  <div id="tech" aria-label="工作流分类"></div><div id="rows"></div><button id="expand"></button>
 </section>
 <section id="about">
  <div class="portrait"><img loading="lazy" alt="风有形，夜色中亮起的白绢" data-file="plates/air-alt7.webp"></div>
- <article><span class="kicker">About</span><h2>罗天翔 <em>Luo Tianxiang</em></h2><h3>AIGC 设计师</h3>
- <p>做汽车广告时，我用一个俯拍，让人一眼数清后备厢里的七只行李箱。做耳机广告，我想拍的是羽毛碰到耳垫后，耳垫回弹的那一下。</p>
- <p>我毕业于西南石油大学广播电视编导专业。在广州头文科技做 AIGC 编导时，参与交付了 20 余条汽车、游戏等商业作品。现在我也用 AI 写脚本，在 Blender 里建模、调材质，做动画和渲染。</p>
- <div class="contact"><a href="resume.pdf?v=42" target="_blank" rel="noopener">查看简历 PDF <i class="out"></i></a><a href="portfolio.pdf?v=c27d477a80a4" download="罗天翔_AIGC设计师_作品集.pdf">下载作品集 ↓</a><a href="mailto:1158190818@qq.com">1158190818@qq.com <i class="out"></i></a></div></article>
+ <article><span class="kicker">About</span><h2>罗天翔 <em>Luo Tianxiang</em></h2><h3>AIGC 编导 · 西南石油大学广播电视编导专业</h3>
+ <p>拍汽车广告，七座空间有多大？我让乘客一个个下车，最后打开后备厢，把七只箱子排在一个镜头里。做洗鞋袋广告，我试了三种开头，让同一个产品在不同家庭和工作场景里出现。</p>
+ <p>在广州头文科技，我独立交付过两条各用 2 天完成的汽车 AI 广告，也用 6 天统筹了《早春晴朗》。在《英魂之刃》系列里，我负责剧情、脚本与分镜指导，核对角色关系和游戏设定。</p>
+ <p>我用可灵做动作分镜，用 LibTV 排角色和场景参考，也在 ComfyUI 里搭生图工作流。需要控制产品结构和运镜时，我会用 Blender 建模、渲染。</p>
+ <div class="contact"><a href="resume.pdf?v=9eeffa0439ba" target="_blank" rel="noopener">查看简历 PDF <i class="out"></i></a><a href="portfolio.pdf?v=4036ba4fb9dc" download="罗天翔_AIGC编导与视觉设计_作品集.pdf">下载作品集 ↓</a><a href="mailto:1158190818@qq.com">1158190818@qq.com <i class="out"></i></a></div></article>
 </section>
 </main>
 <footer><span>© 2026　Luo Tianxiang</span><a href="studio/index.html?v=ec99637c66">创意编程 ↗</a><a href="#top">回到顶部 ↑</a></footer>
 <dialog aria-label="项目详情" id="case"><div class="bar"><button id="close"><i class="arrow left"></i> 返回作品</button><button id="jumpflow">工作流 ↓</button><button id="share">复制链接</button><button id="cross" aria-label="关闭项目">×</button></div><div id="inside"></div></dialog>
 <dialog id="zoom" aria-label="查看大图"><button aria-label="关闭大图">×</button><img alt=""></dialog>
 <noscript>请开启 JavaScript 以浏览项目。<a href="resume.pdf">下载简历</a></noscript>
-<script src="records.js?v=42"></script><script src="commercial.js?v=4f03a2da44"></script><script src="boards.js?v=42"></script><script src="oiioii.js?v=0ad58078c7"></script><script src="process.js?v=333a4b814d"></script><script src="studies.js?v=93707ffb1a"></script><script src="projects.js?v=2019507ea6"></script><script src="collection.js?v=ceea05d81e"></script><script src="notes.js?v=85f9979339"></script><script src="indexer.js?v=e794b8e3bd"></script><script src="rain.js?v=5598dab383"></script><script src="app.js?v=ce7ff39ed7"></script>
+<script src="records.js?v=cfce6418dd29"></script><script src="commercial.js?v=34f668be5b1f"></script><script src="boards.js?v=6a8754f0fd2f"></script><script src="oiioii.js?v=0ad58078c79f"></script><script src="process.js?v=333a4b814d36"></script><script src="studies.js?v=93707ffb1af4"></script><script src="projects.js?v=2019507ea65a"></script><script src="collection.js?v=dbd5287b35a7"></script><script src="notes.js?v=58091b0e4bad"></script><script src="indexer.js?v=684aaa9bb87b"></script><script src="focus.js?v=825d57ca6fce"></script><script src="rain.js?v=5598dab383fb"></script><script src="app.js?v=1c720a6d7ef1"></script>
 </body></html>
